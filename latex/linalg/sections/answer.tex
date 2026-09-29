@@ -1,0 +1,75 @@
+\documentclass[12pt, a4paper]{article}
+
+% Required Packages
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{kotex}
+\usepackage{geometry}
+\geometry{a4paper, top=1.5cm, left=2.5cm, right=2.5cm, bottom=2.5cm}
+
+% Title
+\title{linear algebra Quiz 1}
+\author{5문제, 30분}
+\date{ 반번호이름 : \underline{\hspace{5cm}} }
+
+\begin{document}
+\vspace{-2cm}
+\maketitle 
+\begin{enumerate}
+    \item Prove the theorem. [10points]\\
+    $(a)\Rightarrow(b)\Rightarrow(c)\Rightarrow(d)\Rightarrow(a)$, which establishes that all four are equivalent. \\       
+
+    $(a)\Rightarrow(b)$: If $A$ is invertible and $A\mathbf{x}_0=\mathbf{0}$, multiplying by $A^{-1}$ gives $\mathbf{x}_0=A^{-1}\mathbf{0}=\mathbf{0}$ -- only the trivial solution. \\
+    
+    $(b)\Rightarrow(c)$: If $A\mathbf{x}=\mathbf{0}$ has only the trivial solution, Gauss--Jordan elimination reduces the augmented matrix $[A\mid\mathbf{0}]$ to $[I_n\mid\mathbf{0}]$ (each $x_i=0$); disregarding the zero last column, the reduced row echelon form of $A$ is $I_n$. \\
+    
+    $(c)\Rightarrow(d)$: If $A$ reduces to $I_n$ by elementary row operations, then by Theorem 1.5.1 there are elementary matrices $E_1,\dots,E_k$ with $E_k\cdots E_1A=I_n$. Each $E_i$ is invertible (Theorem 1.5.2), so $A=E_1^{-1}\cdots E_k^{-1}$ -- a product of elementary matrices. \\
+    
+    $(d)\Rightarrow(a)$: A product of elementary matrices is a product of invertible matrices (Theorem 1.5.2), hence invertible by Theorem 1.4.6. $\blacksquare$ \\
+    
+    $(a)\Rightarrow(f)$: $A(A^{-1}\mathbf{b})=\mathbf{b}$ shows $\mathbf{x}=A^{-1}\mathbf{b}$ is a solution. If $\mathbf{x}_0$ is any solution, then $A\mathbf{x}_0=\mathbf{b}$, and multiplying by $A^{-1}$ gives $\mathbf{x}_0=A^{-1}\mathbf{b}$ -- so it's the only one. $\blacksquare$ \\
+
+    $(f)\Rightarrow(e)$: Immediate, since having exactly one solution implies consistency. \\
+
+    $(e)\Rightarrow(a)$: Apply consistency to each of the systems $A\mathbf{x}=\mathbf{e}_1,\dots,A\mathbf{x}=\mathbf{e}_n$ (where $\mathbf{e}_i$ is the $i$th standard unit column). Taking solutions $\mathbf{x}_1,\dots,\mathbf{x}_n$ as columns of a matrix $C=[\mathbf{x}_1\mid\cdots\mid\mathbf{x}_n]$, then $AC=[A\mathbf{x}_1\mid\cdots\mid A\mathbf{x}_n]=[\mathbf{e}_1\mid\cdots\mid\mathbf{e}_n]=I$. By Theorem 1.6.3(b), $C=A^{-1}$, so $A$ is invertible. $\blacksquare$ \\
+
+    \item Prove the theorem. [10points]\\
+     For $A\mathbf{x}=\mathbf{b}$, exactly one of ``no solutions,'' ``exactly one,'' or ``more than one'' holds; it suffices to show the last case gives infinitely many. Suppose $\mathbf{x}_1,\mathbf{x}_2$ are distinct solutions and let $\mathbf{x}_0=\mathbf{x}_1-\mathbf{x}_2\ne\mathbf{0}$. Then $A\mathbf{x}_0=A\mathbf{x}_1-A\mathbf{x}_2=\mathbf{b}-\mathbf{b}=\mathbf{0}$, so for any scalar $k$,
+    \[A(\mathbf{x}_1+k\mathbf{x}_0)=A\mathbf{x}_1+k(A\mathbf{x}_0)=\mathbf{b}+k\mathbf{0}=\mathbf{b}\]
+    Since $\mathbf{x}_0\ne\mathbf{0}$ and $k$ ranges over infinitely many scalars, $A\mathbf{x}=\mathbf{b}$ has infinitely many solutions. $\blacksquare$
+
+    \item Prove the theorem. [10points]\\
+    ($\Rightarrow$) All four parts are restatements of matrix arithmetic properties from Theorem 1.4.1. \\
+    ($\Leftarrow$) Assume (i) and (ii). Using (10) and $\mathbf{x}=x_1\mathbf{e}_1+\cdots+x_n\mathbf{e}_n$,
+    \[T(\mathbf{x})=x_1T(\mathbf{e}_1)+\cdots+x_nT(\mathbf{e}_n)=A\mathbf{x},\quad A=[T(\mathbf{e}_1)\mid T(\mathbf{e}_2)\mid\cdots\mid T(\mathbf{e}_n)] \tag{13}\]
+     so $T=T_A$. $\blacksquare$
+
+    \item Write the adjoint matrix of A and prove the theorem. [10points]\\
+    The $(i,j)$ entry of $A\operatorname{adj}(A)$ is:
+    \begin{equation}
+    a_{i1}C_{j1}+a_{i2}C_{j2}+\cdots+a_{in}C_{jn} \tag{7}
+    \end{equation}
+    If $i=j$: this is the cofactor expansion of $\det(A)$ along row $i$.
+    If $i\neq j$: entries from row $i$ multiply cofactors from row $j$, giving $0$ (Example 5).
+    Therefore:
+    \begin{equation}
+    A\operatorname{adj}(A)=\begin{bmatrix}\det(A)&0&\cdots&0\\0&\det(A)&\cdots&0\\
+    \vdots&\vdots&\ddots&\vdots\\0&0&\cdots&\det(A)\end{bmatrix}=\det(A)\cdot I \tag{8}
+    \end{equation}
+    Since $\det(A)\neq 0$, we have $A\!\left[\tfrac{1}{\det(A)}\operatorname{adj}(A)\right]=I$,
+    so $A^{-1}=\tfrac{1}{\det(A)}\operatorname{adj}(A)$. $\blacksquare$
+
+    \item Prove the theorem. [10points] \\
+    Since $\det(A)\neq 0$, $A$ is invertible and
+    $\mathbf{x}=A^{-1}\mathbf{b}=\frac{1}{\det(A)}\operatorname{adj}(A)\mathbf{b}$.
+    The $j$th entry is:
+    \begin{equation}
+    x_j=\frac{b_1 C_{1j}+b_2 C_{2j}+\cdots+b_n C_{nj}}{\det(A)} \tag{9}
+    \end{equation}
+    Since $A_j$ differs from $A$ only in column $j$, the cofactors of that column in $A_j$
+    equal $C_{1j},\ldots,C_{nj}$ of $A$. Hence $\det(A_j)=b_1 C_{1j}+\cdots+b_n C_{nj}$,
+    giving $x_j=\det(A_j)/\det(A)$. $\blacksquare$
+
+
+\end{enumerate}
+\end{document}
