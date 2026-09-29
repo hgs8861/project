@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.18)  29 SEP 2026 14:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.18)  29 SEP 2026 14:14
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -292,27 +292,57 @@ Underfull \hbox (badness 10000) in paragraph at lines 34--35
 
  []
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 38--40
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 38--40
+
+ []
+
 [1
 
-{c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2] (./answer.aux)
+{c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+Underfull \hbox (badness 10000) in paragraph at lines 44--46
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--46
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 56--59
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 56--59
+
+ []
+
+[2] (./answer.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-07-20>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 2755 strings out of 468640
- 40753 string characters out of 5447806
+ 2753 strings out of 468640
+ 40693 string characters out of 5447806
  460388 words of memory out of 5000000
- 31797 multiletter control sequences out of 15000+600000
+ 31795 multiletter control sequences out of 15000+600000
  638237 words of font info for 80 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 58i,9n,65p,556b,255s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbb.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbc.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbd.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmd6.pfb>
-Output written on answer.pdf (2 pages, 404955 bytes).
+ 58i,9n,65p,542b,255s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmb9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbb.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbc.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmbd.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmc8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/nanumtype1/nanummjmd6.pfb>
+Output written on answer.pdf (2 pages, 395968 bytes).
 PDF statistics:
- 96 PDF objects out of 1000 (max. 8388607)
- 57 compressed objects within 1 object stream
+ 91 PDF objects out of 1000 (max. 8388607)
+ 54 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 
