@@ -16,7 +16,7 @@
        [["@RepresentaionTheory:extraDep", "00000000000006bb"]]],
       ["imports",
        [["RepThe.Basic transitive imports (legacy)", "d73ecd4ac5bf01bc"],
-        ["RepThe.Basic:importAllArts", "dbe7eb88decc18f5"]]]]],
+        ["RepThe.Basic:importAllArts", "09b2f2282dd0782d"]]]]],
     ["libs",
      [["import dynlibs", "00000000000006bb"],
       ["package external libraries", "00000000000006bb"],
@@ -31,4 +31,4 @@
   ["Module.name: RepThe", "0c61c1f949ba52c3"],
   ["Package.id?: (some RepresentaionTheory)", "7f314b84ba8d6520"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "d4163094d2abef35"}
+ "depHash": "685a8ff47eaf5846"}

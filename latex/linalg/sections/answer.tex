@@ -39,9 +39,11 @@
     Since $\mathbf{x}_0\ne\mathbf{0}$ and $k$ ranges over infinitely many scalars, $A\mathbf{x}=\mathbf{b}$ has infinitely many solutions. \\ \\
 
     \item Prove the theorem. [10points]\\
-    ($\Rightarrow$) All four parts are restatements of matrix arithmetic properties from Theorem 1.4.1. \\
-    ($\Leftarrow$) Assume (i) and (ii). Using (10) and $\mathbf{x}=x_1\mathbf{e}_1+\cdots+x_n\mathbf{e}_n$,
-    \[ T(\mathbf{x})=x_1T(\mathbf{e}_1)+\cdots+x_nT(\mathbf{e}_n)=A\mathbf{x},\quad A=[T(\mathbf{e}_1)\mid T(\mathbf{e}_2)\mid\cdots\mid T(\mathbf{e}_n)] \]
+    ($\Rightarrow$)  $T(u+v)=A(u+v)=Au+Av=T(u)+T(V)$ and $T(ku)=Aku=kAu=kT(u)$ so matix transformation is linear transformation \\
+    ($\Leftarrow$) $\mathbf{e}_1,\cdots, \mathbf{e}$ is standard basis of $R^n$ and $\mathbf{x}=x_1\mathbf{e}_1+\cdots+x_n\mathbf{e}_n$,
+    \[
+    T(\mathbf{x})=x_1T(\mathbf{e}_1)+\cdots+x_nT(\mathbf{e}_n)=A\mathbf{x},\quad A=[T(\mathbf{e}_1)\mid T(\mathbf{e}_2)\mid\cdots\mid T(\mathbf{e}_n)] 
+    \]
      so $T=T_A$. \\ \\
 
     \item Write the adjoint matrix of A and prove the theorem. [10points]\\

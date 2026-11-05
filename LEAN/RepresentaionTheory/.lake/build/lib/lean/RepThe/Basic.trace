@@ -1,9 +1,9 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
  "outputs":
- {"o": ["83503246d78bdffe.olean"],
+ {"o": ["3cf291ed255e3adb.olean"],
   "m": false,
-  "i": "6cf3ad2994377bc9.ilean",
+  "i": "cca1f37315a87cd0.ilean",
   "c": "2f9cec97c3484a07.c"},
  "log":
  [{"message":
@@ -11,6 +11,14 @@
    "level": "trace"},
   {"message":
    "RepThe/Basic.lean:109:49: This simp argument is unused:\n  TensorProduct.map_tmul\n\nHint: Omit it from the simp argument list.\n  simp ̵[̵T̵e̵n̵s̵o̵r̵P̵r̵o̵d̵u̵c̵t̵.̵m̵a̵p̵_̵t̵m̵u̵l̵]̵\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message": "RepThe/Basic.lean:245:6: declaration uses `sorry`",
+   "level": "warning"},
+  {"message": "RepThe/Basic.lean:291:8: declaration uses `sorry`",
+   "level": "warning"},
+  {"message": "RepThe/Basic.lean:349:8: declaration uses `sorry`",
+   "level": "warning"},
+  {"message": "RepThe/Basic.lean:358:8: declaration uses `sorry`",
    "level": "warning"}],
  "inputs":
  [["RepThe.Basic:deps",
@@ -28,10 +36,10 @@
   ["Lean 4.30.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622",
    "2f4703bb19086252"],
   ["C:\\Users\\USER\\Desktop\\project\\LEAN\\RepresentaionTheory\\RepThe\\Basic.lean",
-   "0a36e671d1e2d982"],
+   "9298f91c612e71f5"],
   ["options", "00000000000006bb"],
   ["isModule: false", "feefd2a0d3a1847e"],
   ["Module.name: RepThe.Basic", "feac425f048dd591"],
   ["Package.id?: (some RepresentaionTheory)", "7f314b84ba8d6520"],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "7bd391f2bd4c1a61"}
+ "depHash": "a6eef6b69085b043"}

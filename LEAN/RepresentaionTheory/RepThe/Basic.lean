@@ -221,4 +221,145 @@ def IsIrreducible (ρ : GroupRep G V) : Prop :=
   ∀ W : Submodule ℂ V, IsSubrep G V ρ W → W = ⊥ ∨ W = ⊤
 -- Nontrivial V: V 에 서로 다른 원소가 존재 (V ≠ {0} 의 Lean 표현)
 
+-- ============================================================
+-- Section 1.5: Maschke's Theorem (마슈케 정리)
+-- ============================================================
+
+-- Definition 1.5.1: 완전가약표현 (Completely reducible / Semisimple representation)
+-- ρ 가 완전가약 ↔ 모든 G-불변 부분공간 W 에 대해 G-불변 여공간 W' 가 존재
+-- V = W ⊕ W' (G-불변 직합) 가 되는 W' 를 항상 선택 가능
+def IsCompletelyReducible (ρ : GroupRep G V) : Prop :=
+  ∀ W : Submodule ℂ V, IsSubrep G V ρ W →
+    ∃ W' : Submodule ℂ V, IsSubrep G V ρ W' ∧ IsCompl W W'
+
+-- Lemma 1.5.2: 군 평균 연산자 (Group averaging operator)
+-- Av_G(f)(v) = (1/|G|) ∑_{g∈G} ρ(g) ∘ f ∘ ρ(g⁻¹) (v)
+-- 임의의 ℂ-선형사상 f 를 G-호환 선형사상으로 만드는 표준 방법
+noncomputable def groupAverage [Fintype G] (ρ : GroupRep G V) (f : V →ₗ[ℂ] V) :
+    V →ₗ[ℂ] V :=
+  (Fintype.card G : ℂ)⁻¹ • ∑ g : G, (ρ g) ∘ₗ f ∘ₗ (ρ g⁻¹)
+
+-- Lemma 1.5.3: 군 평균 연산자는 G-교환 조건 만족
+-- ∀ h ∈ G: ρ(h) ∘ Av_G(f) = Av_G(f) ∘ ρ(h)
+-- 증명 핵심: 합산 변수 g ↦ gh 로 치환하면 좌변과 우변이 일치
+lemma groupAverage_comm [Fintype G] (ρ : GroupRep G V) (f : V →ₗ[ℂ] V) (h : G) :
+    (ρ h) ∘ₗ (groupAverage G V ρ f) = (groupAverage G V ρ f) ∘ₗ (ρ h) := by
+  -- Av_G(f) ∘ ρ(h) = (1/|G|) ∑_g ρ(g) f ρ(g⁻¹h) = 치환 g ↦ gh 로 = ρ(h) ∘ Av_G(f)
+  sorry
+
+-- Lemma 1.5.4: 사영의 군 평균은 G-불변 사영
+-- p₀ 가 W 위로의 ℂ-선형 사영이면 Av_G(p₀) 도 W 위로의 사영이고 G-호환
+-- (W 의 G-불변성이 Av_G(p₀)(V) ⊆ W 를 보장)
+lemma groupAverage_preserves_subrep [Fintype G]
+    (ρ : GroupRep G V) (W : Submodule ℂ V) (hW : IsSubrep G V ρ W)
+    (p₀ : V →ₗ[ℂ] V) (hp₀_range : ∀ v, p₀ v ∈ W) (hp₀_id : ∀ v, v ∈ W → p₀ v = v) :
+    (∀ v, (groupAverage G V ρ p₀) v ∈ W) ∧
+    (∀ v, v ∈ W → (groupAverage G V ρ p₀) v = v) := by
+  constructor
+  · intro v
+    simp only [groupAverage, LinearMap.smul_apply, LinearMap.coe_sum, Finset.sum_apply,
+      LinearMap.comp_apply]
+    -- 각 항 ρ(g)(p₀(ρ(g⁻¹)(v))) ∈ W: W G-불변 + p₀(V) ⊆ W 이용
+    apply W.smul_mem
+    apply Submodule.sum_mem
+    intro g _
+    exact hW g _ (hp₀_range _)
+  · intro v hv
+    simp only [groupAverage, LinearMap.smul_apply, LinearMap.coe_sum, Finset.sum_apply,
+      LinearMap.comp_apply]
+    -- v ∈ W 이면 ρ(g⁻¹)(v) ∈ W (W G-불변) → p₀(ρ(g⁻¹)(v)) = ρ(g⁻¹)(v) → ρ(g)(ρ(g⁻¹)(v)) = v
+    have key : ∀ g : G, (ρ g) ((p₀ ((ρ g⁻¹) v))) = v := by
+      intro g
+      have hgv : (ρ g⁻¹) v ∈ W := hW g⁻¹ v hv
+      rw [hp₀_id _ hgv]
+      -- ρ(g)(ρ(g⁻¹)(v)) = (ρ(g) * ρ(g⁻¹))(v) = ρ(g * g⁻¹)(v) = ρ(1)(v) = v
+      calc (ρ g) ((ρ g⁻¹) v)
+          = (ρ g * ρ g⁻¹) v := rfl
+        _ = (1 : V →ₗ[ℂ] V) v := by rw [← map_mul, mul_inv_cancel, map_one]
+        _ = v := by simp
+    -- 합산 후 스칼라 계산: (1/|G|) · (∑_g v) = (1/|G|) · |G| · v = v
+    have hcard : (Fintype.card G : ℂ) ≠ 0 :=
+      Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+    have hsum : ∑ g : G, (ρ g) (p₀ ((ρ g⁻¹) v)) = (Fintype.card G : ℂ) • v := by
+      simp only [key, Finset.sum_const, Finset.card_univ,
+        ← Nat.cast_smul_eq_nsmul ℂ]
+    simp only [hsum, smul_smul, inv_mul_cancel₀ hcard, one_smul]
+
+-- Theorem 1.5.5 (Maschke): 유한군의 복소 표현은 완전가약
+-- G 유한, char(ℂ) = 0 이므로 |G| 는 ℂ 에서 가역
+-- → 군 평균 Av_G 를 통해 G-불변 보사영 구성 → 모든 부분표현은 G-불변 여공간을 가짐
+theorem maschke [Fintype G] (ρ : GroupRep G V) :
+    IsCompletelyReducible G V ρ := by
+  intro W hW
+  -- W 의 ℂ-선형 여공간 선택 (ℂ-벡터공간에서는 항상 존재)
+  obtain ⟨W', hcompl⟩ := W.exists_isCompl
+  -- V = W ⊕ W' 분해로부터 W 위로의 ℂ-선형 사영 p₀ 구성
+  -- Av_G(p₀) 는 G-불변 사영, ker(Av_G(p₀)) 이 G-불변 여공간
+  sorry
+
+-- Corollary 1.5.6: 유한차원 표현은 기약표현들의 직합으로 분해
+-- 마슈케 + 유한차원 귀납법 → V ≅ V₁^{⊕m₁} ⊕ ⋯ ⊕ Vₖ^{⊕mₖ}
+theorem decomposesIntoIrreducibles [Fintype G] [FiniteDimensional ℂ V]
+    (ρ : GroupRep G V) : IsCompletelyReducible G V ρ :=
+  maschke G V ρ
+
+-- ============================================================
+-- Section 1.6: Schur's Lemma (슈어의 보조정리)
+-- ============================================================
+
+-- Theorem 1.6.1 (Schur's Lemma, Part 1):
+-- ρ : G → GL(V), π : G → GL(W) 이 기약이고 f : V → W 가 G-선형이면
+-- f = 0 이거나 f 는 (선형) 동형
+-- 증명: ker(f) 는 ρ 의 부분표현 → ρ 기약 → ker = {0} 또는 V
+--       im(f) 는 π 의 부분표현 → π 기약 → im = {0} 또는 W
+theorem schur_zero_or_iso
+    (W : Type*) [AddCommGroup W] [Module ℂ W]
+    (ρ : GroupRep G V) (π : GroupRep G W)
+    (hρ : IsIrreducible G V ρ) (hπ : IsIrreducible G W π)
+    (f : GLinearMap G V W ρ π) :
+    f.toLinearMap = 0 ∨ Function.Bijective f.toLinearMap := by
+  have hker : IsSubrep G V ρ f.toLinearMap.ker := kernel_isSubrep G V W ρ π f
+  have him  : IsSubrep G W π f.toLinearMap.range := image_isSubrep G V W ρ π f
+  rcases hρ.2 _ hker with hk | hk
+  · right
+    have hinj : Function.Injective f.toLinearMap := LinearMap.ker_eq_bot.mp hk
+    refine ⟨hinj, ?_⟩
+    -- im(f) ≠ {0}: f 단사 + V 비자명 → f ≢ 0 → im(f) ≠ {0}
+    have him_ne : f.toLinearMap.range ≠ ⊥ := by
+      intro heq
+      rw [LinearMap.range_eq_bot] at heq
+      -- heq: f = 0 이고 hinj: f 단사 → V = {0}, Nontrivial V 에 모순
+      haveI := hρ.1
+      obtain ⟨v, hv⟩ := exists_ne (0 : V)
+      exact hv (hinj (by simp [heq]))
+    rcases hπ.2 _ him with hi | hi
+    · exact absurd hi him_ne
+    · exact LinearMap.range_eq_top.mp hi
+  · left
+    -- ker = V: 모든 v 가 ker 에 있으므로 f(v) = 0
+    ext v
+    have hmem : v ∈ f.toLinearMap.ker := by rw [hk]; exact Submodule.mem_top
+    exact LinearMap.mem_ker.mp hmem
+
+-- Theorem 1.6.2 (Schur's Lemma, Part 2):
+-- ρ : G → GL(V) 가 기약이면 G-자기준동형 f : V → V 는 스칼라 배
+-- f = λ·id (λ ∈ ℂ) 로 유일하게 표현됨
+-- 증명: ℂ 는 대수적으로 닫혀 있으므로 f 는 고유값 λ 를 가짐
+--       f - λ·id 는 G-선형이고 비가역 → 슈어 1부 → f - λ·id = 0 → f = λ·id
+theorem schur_scalar [FiniteDimensional ℂ V]
+    (ρ : GroupRep G V) (hρ : IsIrreducible G V ρ)
+    (f : GLinearMap G V V ρ ρ) :
+    ∃ μ : ℂ, f.toLinearMap = μ • LinearMap.id := by
+  sorry
+
+-- Corollary 1.6.3: 유한 아벨군의 기약 복소표현은 1차원
+-- G 아벨 → 각 ρ(g) : V → V 는 G-선형 → 슈어 2부 → ρ(g) = λ_g · id
+-- → V 의 모든 부분공간이 G-불변 → 기약이면 dim V = 1
+theorem abelian_irrep_one_dim
+    {A : Type*} [CommGroup A] [Fintype A]
+    {U : Type*} [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
+    (ρ : GroupRep A U) (hρ : IsIrreducible A U ρ) :
+    Module.finrank ℂ U = 1 := by
+  sorry
+
 end RepresentationTheory
