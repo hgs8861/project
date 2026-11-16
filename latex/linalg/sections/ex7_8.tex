@@ -1,0 +1,926 @@
+% !TeX program = xelatex
+\documentclass{article}
+\usepackage{kotex}
+\usepackage[a4paper,left=3cm, right=3cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\usepackage{wrapfig}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{longtable}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{1.1 Introduction to Systems of Linear Equations}
+\date{}
+\author{}
+\setstretch{1.3}
+
+\titleformat{name=\section, numberless}
+  {\normalfont\large\bfseries\color{blue}}
+  {}
+  {0pt}
+  {}
+\geometry{a4paper, margin=1in}
+
+% Red subheading style (matches the textbook's red section headers)
+\newcommand{\redheading}[1]{{\vspace{2mm}\noindent\Large\bfseries\color{red!55!black} #1\par}\vspace{2mm}}
+
+\newtheoremstyle{mystyle}
+  {}{}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{mystyle}
+
+% Macro for the pseudo-3D "plane" parallelograms used in Figure 1.1.2
+\newcommand{\planeA}[3]{
+\begin{scope}[shift={(#1,#2)},rotate=#3]
+\fill[cyan!12,draw=black,thick] (-1,-0.55) -- (1,-0.55) -- (1.3,0.55) -- (-0.7,0.55) -- cycle;
+\end{scope}}
+
+
+\begin{document}
+\section*{Exercise Set 7.1}
+
+\noindent\textit{In Exercises 1--4, determine whether the matrix is orthogonal, and if
+so find its inverse.}
+
+\begin{enumerate}
+
+\item
+\textbf{a.}\ $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$
+\hspace{20pt}
+\textbf{b.}\ $\begin{bmatrix}\tfrac{1}{\sqrt{2}}&-\tfrac{1}{\sqrt{2}}\\[4pt]\tfrac{1}{\sqrt{2}}&\tfrac{1}{\sqrt{2}}\end{bmatrix}$
+
+\item[3.]
+\textbf{a.}\ $\begin{bmatrix}0&1&\tfrac{1}{\sqrt{2}}\\[4pt]1&0&0\\[4pt]0&0&\tfrac{1}{\sqrt{2}}\end{bmatrix}$
+\hspace{15pt}
+\textbf{b.}\ $\begin{bmatrix}-\tfrac{1}{\sqrt{2}}&\tfrac{1}{\sqrt{6}}&\tfrac{1}{\sqrt{3}}\\[4pt]0&-\tfrac{2}{\sqrt{6}}&\tfrac{1}{\sqrt{3}}\\[4pt]\tfrac{1}{\sqrt{2}}&\tfrac{1}{\sqrt{6}}&\tfrac{1}{\sqrt{3}}\end{bmatrix}$
+
+\noindent\textit{In Exercises 5--6, show that the matrix is orthogonal three ways:
+by computing $A^TA$, by using Theorem~7.1.1(b), and by using Theorem~7.1.1(c).}
+
+\item[5.] $A = \begin{bmatrix}\tfrac{4}{5}&0&-\tfrac{3}{5}\\[4pt]-\tfrac{9}{25}&\tfrac{4}{5}&-\tfrac{12}{25}\\[4pt]\tfrac{12}{25}&\tfrac{3}{5}&\tfrac{16}{25}\end{bmatrix}$
+
+\item[7.] Let $T_A\colon\mathbb{R}^3\to\mathbb{R}^3$ be multiplication by the orthogonal
+matrix in Exercise~5. Find $T_A(\mathbf{x})$ for $\mathbf{x}=(-2,3,5)$, and confirm
+that $\|T_A(\mathbf{x})\|=\|\mathbf{x}\|$ with the Euclidean inner product on $\mathbb{R}^3$.
+
+\item[9.] Are the standard matrices for the reflections in Tables 1 and 2 of Section~1.8
+orthogonal?
+
+\item[11.] What conditions must $a$ and $b$ satisfy for the matrix
+$\begin{bmatrix}a+b&b-a\\a-b&b+a\end{bmatrix}$
+to be orthogonal?
+
+\item[12.] Under what conditions will a diagonal matrix be orthogonal?
+
+\noindent\textit{Exercises 13--14: find coordinates after rotation of axes.}
+
+\item[13.] A rectangular $x'y'$-system is obtained by rotating the $xy$-system
+counterclockwise through $\theta=\pi/3$.
+
+\textbf{a.}\ Find the $x'y'$-coordinates of the point with $xy$-coordinates $(-2,6)$.
+
+\textbf{b.}\ Find the $xy$-coordinates of the point with $x'y'$-coordinates $(5,2)$.
+
+\item[15.] A rectangular $x'y'z'$-system is obtained by rotating the $xyz$-system
+counterclockwise about the $z$-axis through $\theta=\pi/4$.
+
+\textbf{a.}\ Find the $x'y'z'$-coordinates of the point with $xyz$-coordinates $(-1,2,5)$.
+
+\textbf{b.}\ Find the $xyz$-coordinates of the point with $x'y'z'$-coordinates $(1,6,-3)$.
+
+\item[21.] A linear operator on $\mathbb{R}^2$ is called \emph{rigid} if it does not
+change lengths of vectors, and \emph{angle preserving} if it does not change the angle
+between nonzero vectors.
+
+\textbf{a.}\ Identify two different types of linear operators on $\mathbb{R}^2$ that are rigid.
+
+\textbf{b.}\ Identify two different types that are angle preserving.
+
+\textbf{c.}\ Are there any linear operators on $\mathbb{R}^2$ that are rigid but not angle
+preserving? Justify your answer.
+
+\item[24.] The sets $S=\{1,\,x\}$ and $S'=\bigl\{\tfrac{1}{\sqrt{2}}(1+x),\,\tfrac{1}{\sqrt{2}}(1-x)\bigr\}$
+are orthonormal bases for $P_1$ with the standard inner product. Find the transition
+matrix $P$ from $S$ to $S'$, and verify that the conclusion of Theorem~7.1.5 holds for $P$.
+
+\item[25.] Prove that if $\mathbf{x}$ is an $n\times 1$ matrix, then
+\[
+  A = I_n - \frac{2}{\mathbf{x}^T\mathbf{x}}\,\mathbf{x}\mathbf{x}^T
+\]
+is both orthogonal and symmetric.
+
+\item[26.] Prove that a $2\times 2$ orthogonal matrix $A$ has exactly two possible
+forms:
+\[
+  A = \begin{bmatrix}\cos\theta & -\sin\theta\\\sin\theta & \cos\theta\end{bmatrix}
+  \quad\text{or}\quad
+  A = \begin{bmatrix}\cos\theta & \sin\theta\\\sin\theta & -\cos\theta\end{bmatrix}
+\]
+for some $0\le\theta<2\pi$. [\textit{Hint:} Start with a general $2\times 2$ matrix $A$
+and use the fact that the column vectors form an orthonormal set in $\mathbb{R}^2$.]
+
+\item[30.] Prove the equivalence of statements (a) and (c) in Theorem~7.1.1.
+
+\end{enumerate}
+
+\section*{Exercise Set 7.2}
+
+\noindent\textit{In Exercises 1--6, find the characteristic equation of the given
+symmetric matrix, then determine by inspection the dimensions of the eigenspaces.}
+
+\begin{enumerate}
+
+\item $\begin{bmatrix}1&2\\2&4\end{bmatrix}$
+
+\item[3.] $\begin{bmatrix}1&1&1\\1&1&1\\1&1&1\end{bmatrix}$
+
+\item[4.] $\begin{bmatrix}4&2&2\\2&4&2\\2&2&4\end{bmatrix}$
+
+\noindent\textit{In Exercises 7--14, find a matrix $P$ that orthogonally diagonalizes $A$,
+and determine $P^{-1}AP$.}
+
+\item[7.] $A = \begin{bmatrix}6&2\sqrt{3}\\2\sqrt{3}&7\end{bmatrix}$
+
+\item[9.] $A = \begin{bmatrix}-2&0&-36\\0&-3&0\\-36&0&-23\end{bmatrix}$
+
+\item[11.] $A = \begin{bmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{bmatrix}$
+
+\item[12.] $A = \begin{bmatrix}1&1&0\\1&1&0\\0&0&0\end{bmatrix}$
+
+\noindent\textit{In Exercises 15--18, find the spectral decomposition of the matrix.}
+
+\item[15.] $\begin{bmatrix}3&1\\1&3\end{bmatrix}$
+
+\item[17.] $\begin{bmatrix}-3&1&2\\1&-3&2\\2&2&0\end{bmatrix}$
+
+\noindent\textit{In Exercises 19--20, determine whether there exists a $3\times 3$
+symmetric matrix whose eigenvalues are $\lambda_1=-1$, $\lambda_2=3$, $\lambda_3=7$ and
+for which the corresponding eigenvectors are as stated. Find the matrix if it exists; if
+not, explain why.}
+
+\item[19.] $\mathbf{x}_1=\begin{bmatrix}0\\1\\-1\end{bmatrix}$,\quad
+$\mathbf{x}_2=\begin{bmatrix}1\\0\\0\end{bmatrix}$,\quad
+$\mathbf{x}_3=\begin{bmatrix}0\\1\\1\end{bmatrix}$
+
+\item[21.] Let $A$ be a diagonalizable matrix with the property that eigenvectors
+corresponding to distinct eigenvalues are orthogonal. Must $A$ be symmetric? Explain.
+
+\item[22.] Assuming $b\neq 0$, find a matrix $A$ that orthogonally diagonalizes
+$\begin{bmatrix}a&b\\b&a\end{bmatrix}$.
+
+\noindent\textit{In Exercise 23, let $T_A\colon\mathbb{R}^2\to\mathbb{R}^2$ be
+multiplication by $A$. Find two orthogonal unit vectors $\mathbf{u}_1$ and $\mathbf{u}_2$
+such that $T_A(\mathbf{u}_1)$ and $T_A(\mathbf{u}_2)$ are orthogonal.}
+
+\item[23.] \textbf{a.}\ $A=\begin{bmatrix}-1&1\\1&1\end{bmatrix}$
+\hspace{20pt}
+\textbf{b.}\ $A=\begin{bmatrix}1&2\\2&1\end{bmatrix}$
+
+\noindent\textit{\textbf{Working with Proofs}}
+
+\item[25.] Prove that if $A$ is any $m\times n$ matrix, then $A^T A$ has an orthonormal
+set of $n$ eigenvectors.
+
+\item[28.]
+\textbf{a.}\ If $\mathbf{v}$ is any $n\times 1$ matrix and $I$ is the $n\times n$
+identity matrix, prove that $I - \mathbf{v}\mathbf{v}^T$ is orthogonally diagonalizable.
+
+\textbf{b.}\ Find a matrix $P$ that orthogonally diagonalizes $I - \mathbf{v}\mathbf{v}^T$ if
+\[
+  \mathbf{v} = \begin{bmatrix}1\\0\\1\end{bmatrix}
+\]
+
+\item[29.] Prove that if $A$ is a symmetric orthogonal matrix, then $1$ and $-1$ are
+the only possible eigenvalues.
+
+\end{enumerate}
+
+\section*{Exercise Set 7.3}
+
+\noindent\textit{In Exercises 1--2, express the quadratic form in the matrix notation
+$\mathbf{x}^T A\mathbf{x}$, where $A$ is symmetric.}
+
+\begin{enumerate}
+
+\item \textbf{a.}\ $3x_1^2+7x_2^2$
+\hspace{20pt}
+\textbf{b.}\ $4x_1^2-9x_2^2-6x_1x_2$
+
+\quad\textbf{c.}\ $9x_1^2-x_2^2+4x_3^2+6x_1x_2-8x_1x_3+x_2x_3$
+
+\noindent\textit{In Exercises 3--4, find a formula for the quadratic form that does not use
+matrices.}
+
+\item[3.] $[x\;\;y]\begin{bmatrix}2&-3\\-3&5\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}$
+
+\noindent\textit{In Exercises 5--8, find an orthogonal change of variables that eliminates the
+cross product terms in $Q$, and express $Q$ in terms of the new variables.}
+
+\item[5.] $Q = 2x_1^2+2x_2^2-2x_1x_2$
+
+\item[7.] $Q = 3x_1^2+4x_2^2+5x_3^2+4x_1x_2-4x_2x_3$
+
+\noindent\textit{In Exercises 9--10, express the quadratic equation in the matrix form
+$\mathbf{x}^T A\mathbf{x}+K\mathbf{x}+f=0$, where $\mathbf{x}^T A\mathbf{x}$ is the associated
+quadratic form and $K$ is an appropriate matrix.}
+
+\item[9.] \textbf{a.}\ $2x^2+xy+x-6y+2=0$
+\hspace{20pt}
+\textbf{b.}\ $y^2+7x-8y-5=0$
+
+\noindent\textit{In Exercises 11--12, identify the conic section represented by the equation.}
+
+\item[11.] \textbf{a.}\ $2x^2+5y^2=20$
+\hspace{20pt}
+\textbf{b.}\ $x^2-y^2-8=0$
+\hspace{20pt}
+\textbf{c.}\ $7y^2-2x=0$
+
+\noindent\textit{In Exercises 13--16, identify the conic section by rotating axes to place it in
+standard position. Find the equation in the rotated coordinates and the angle of rotation.}
+
+\item[13.] $2x^2-4xy-y^2+8=0$
+
+\item[16.] $x^2+xy+y^2=\tfrac{1}{2}$
+
+\noindent\textit{In Exercises 17--18, determine by inspection whether the matrix is positive
+definite, negative definite, indefinite, positive semidefinite, or negative semidefinite.}
+
+\item[17.]
+\textbf{a.}\ $\begin{bmatrix}1&0\\0&2\end{bmatrix}$
+\hspace{15pt}
+\textbf{b.}\ $\begin{bmatrix}-1&0\\0&-2\end{bmatrix}$
+\hspace{15pt}
+\textbf{c.}\ $\begin{bmatrix}-1&0\\0&2\end{bmatrix}$
+\hspace{15pt}
+\textbf{d.}\ $\begin{bmatrix}1&0\\0&0\end{bmatrix}$
+\hspace{15pt}
+\textbf{e.}\ $\begin{bmatrix}0&0\\0&-2\end{bmatrix}$
+
+\noindent\textit{In Exercises 19--24, classify the quadratic form as positive definite, negative
+definite, indefinite, positive semidefinite, or negative semidefinite.}
+
+\item[19.] $x_1^2+x_2^2$
+
+\item[22.] $-(x_1-x_2)^2$
+
+\noindent\textit{In Exercises 25--26, show that $A$ is positive definite first by using
+Theorem 7.3.2 and then by using Theorem 7.3.4.}
+
+\item[25.] \textbf{a.}\ $A=\begin{bmatrix}5&-2\\-2&5\end{bmatrix}$
+\hspace{20pt}
+\textbf{b.}\ $A=\begin{bmatrix}2&-1&0\\-1&2&0\\0&0&5\end{bmatrix}$
+
+\item[26.] \textbf{a.}\ $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$
+\hspace{20pt}
+\textbf{b.}\ $A=\begin{bmatrix}3&-1&0\\-1&2&0\\0&0&5\end{bmatrix}$
+
+\noindent\textit{In Exercises 27--28, use Theorem 7.3.4 to classify the matrix as positive
+definite, negative definite, or indefinite.}
+
+\item[27.] \textbf{a.}\ $A=\begin{bmatrix}3&1&2\\1&-1&3\\2&3&2\end{bmatrix}$
+\hspace{20pt}
+\textbf{b.}\ $A=\begin{bmatrix}-3&2&0\\2&-3&0\\0&0&-5\end{bmatrix}$
+
+\noindent\textit{In Exercises 29--30, find all values of $k$ for which the quadratic form is
+positive definite.}
+
+\item[29.] $5x_1^2+x_2^2+kx_3^2+4x_1x_2-2x_1x_3-2x_2x_3$
+
+\noindent\textit{\textbf{Working with Proofs}}
+
+\item[31.] Let $\mathbf{x}^T A\mathbf{x}$ be a quadratic form in $x_1,\ldots,x_n$, and define
+$T\colon R^n\to R$ by $T(\mathbf{x})=\mathbf{x}^T A\mathbf{x}$.
+
+\textbf{a.}\ Show that $T(\mathbf{x}+\mathbf{y})=T(\mathbf{x})+2\mathbf{x}^T A\mathbf{y}+T(\mathbf{y})$.
+
+\textbf{b.}\ Show that $T(c\mathbf{x})=c^2T(\mathbf{x})$.
+
+\item[33.] In statistics, the \emph{sample mean} and \emph{sample variance} of $\mathbf{x}=(x_1,\ldots,x_n)$ are
+\[
+  \bar{x}=\tfrac{1}{n}(x_1+\cdots+x_n),\quad
+  s_x^2=\tfrac{1}{n-1}\bigl[(x_1-\bar{x})^2+\cdots+(x_n-\bar{x})^2\bigr]
+\]
+\textbf{a.}\ Express $s_x^2$ in matrix notation $\mathbf{x}^T A\mathbf{x}$ where $A$ is symmetric.
+
+\textbf{b.}\ Is $s_x^2$ a positive definite quadratic form? Explain.
+
+\item[36.] Prove: if $b\neq0$, the cross product term in $ax^2+2bxy+cy^2=k$ can be eliminated by
+rotating through an angle $\theta$ satisfying $\cot 2\theta=\dfrac{a-c}{2b}$.
+
+\end{enumerate}
+
+\section*{Exercise Set 7.4}
+
+\noindent\textit{In Exercises 1--4, find the maximum and minimum values of the quadratic
+form subject to the constraint $x^2+y^2=1$, and determine the values of $x$ and $y$ at
+which the maximum and minimum occur.}
+
+\begin{enumerate}
+
+\item $5x^2-y^2$
+
+\item[2.] $xy$
+
+\item[3.] $3x^2+7y^2$
+
+\noindent\textit{In Exercises 5--6, find the maximum and minimum values of the quadratic
+form subject to the constraint $x^2+y^2+z^2=1$, and determine the values of $x$, $y$, $z$
+at which the maximum and minimum occur.}
+
+\item[5.] $9x^2+4y^2+3z^2$
+
+\noindent\textit{In Exercises 7--8, use the method of Example 2 to find the maximum and
+minimum values of the given quadratic form subject to the stated constraint.}
+
+\item[7.] $xy$; \; $4x^2+8y^2=16$
+
+\item[8.] $x^2+xy+2y^2$; \; $x^2+3y^2=16$
+
+\noindent\textit{In Exercises 9--10, draw the unit circle and the level curves of the
+quadratic form corresponding to the constrained maximum and minimum. Show that the unit
+circle intersects each of these curves in exactly two places, label those intersection
+points, and verify that the constrained extrema occur at those points.}
+
+\item[10.] $xy$
+
+\noindent\textit{In Exercises 11--12, (a) show that the given function has critical points
+at the stated locations, and (b) use the Hessian form of the second derivative test to
+show the stated classification.}
+
+\item[11.] $f(x,y)=4xy-x^4-y^4$
+
+\textbf{a.}\ Critical points at $(0,0)$, $(1,1)$, and $(-1,-1)$.
+
+\textbf{b.}\ $f$ has relative maxima at $(1,1)$ and $(-1,-1)$, and a saddle point at $(0,0)$.
+
+\item[12.] $f(x,y)=x^3-6xy-y^3$
+
+\textbf{a.}\ Critical points at $(0,0)$ and $(-2,2)$.
+
+\textbf{b.}\ $f$ has a relative maximum at $(-2,2)$ and a saddle point at $(0,0)$.
+
+\noindent\textit{In Exercises 13--16, find the critical points of $f$, if any, and classify
+them as relative maxima, relative minima, or saddle points.}
+
+\item[13.] $f(x,y) = x^3-3xy-y^3$
+
+\item[15.] $f(x,y) = x^2+2y^2-x^2y$
+
+\item[16.] $f(x,y) = x^3+y^3-3x-3y$
+
+\item[17.] A rectangle whose center is at the origin and whose sides are parallel to the
+coordinate axes is to be inscribed in the ellipse $x^2+25y^2=25$. Use the method of
+Example 2 to find nonneg\-ative values of $x$ and $y$ that produce the inscribed rectangle
+with maximum area.
+
+\item[18.] Suppose $\mathbf{x}$ is a unit eigenvector of a matrix $A$ corresponding to an
+eigenvalue $\lambda=2$. What is the value of $\mathbf{x}^T A\mathbf{x}$?
+
+\noindent\textit{\textbf{Working with Proofs}}
+
+\item[21.] Suppose $A$ is an $n\times n$ symmetric matrix and $q(\mathbf{x})=\mathbf{x}^T A\mathbf{x}$,
+where $\mathbf{x}$ is a vector in $R^n$ expressed in column form. What can you say about
+the value of $q$ if $\mathbf{x}$ is a unit eigenvector corresponding to an eigenvalue
+$\lambda$ of $A$?
+
+\item[22.] Prove: If $\mathbf{x}^T A\mathbf{x}$ is a quadratic form whose minimum and maximum
+values subject to the constraint $\|\mathbf{x}\|=1$ are $m$ and $M$, respectively, then for
+each number $c$ in the interval $m\le c\le M$ there is a unit vector $\mathbf{x}_c$ such
+that $\mathbf{x}_c^T A\mathbf{x}_c=c$.
+
+[$Hint$: In the case $m<M$, let $\mathbf{u}_m$ and $\mathbf{u}_M$ be unit eigenvectors of
+$A$ such that $\mathbf{u}_m^T A\mathbf{u}_m=m$ and $\mathbf{u}_M^T A\mathbf{u}_M=M$, and let
+\[
+  \mathbf{x}_c = \sqrt{\frac{M-c}{M-m}}\,\mathbf{u}_m + \sqrt{\frac{c-m}{M-m}}\,\mathbf{u}_M
+\]
+Show that $\mathbf{x}_c^T A\mathbf{x}_c=c$.]
+
+\end{enumerate}
+
+
+\section*{Exercise Set 7.5}
+
+\noindent\textit{In Exercises 1--2, find $A^*$.}
+
+\begin{enumerate}
+  \item[(1)] $A = \begin{bmatrix} 2i & 1-i \\ 4 & 3+i \\ 5+i & 0 \end{bmatrix}$
+
+  \item[(3)] Substitute numbers for the $\times$'s so that $A$ is Hermitian:
+  $A = \begin{bmatrix} 1 & i & 2-3i \\ \times & -3 & 1 \\ \times & \times & 2 \end{bmatrix}$
+
+  \item[(5)] \textbf{a.} Show that $A$ is not Hermitian for any choice of the $\times$'s:
+  $A = \begin{bmatrix} 1 & i & 2-3i \\ -i & -3 & \times \\ 2-3i & \times & \times \end{bmatrix}$
+
+  \item[(7)] Verify that the eigenvalues of the Hermitian matrix are real and that
+  eigenvectors from different eigenspaces are orthogonal (see Theorem~7.5.2):
+  $A = \begin{bmatrix} 3 & 2-3i \\ 2+3i & -1 \end{bmatrix}$
+
+  \item[(9)] Show that $A$ is unitary and find $A^{-1}$:
+  $A = \begin{bmatrix} \tfrac{3}{5} & \tfrac{4}{5}i \\ -\tfrac{4}{5} & \tfrac{3}{5}i \end{bmatrix}$
+
+  \item[(11)] Show that $A$ is unitary and find $A^{-1}$:
+  $A = \dfrac{1}{2\sqrt{2}}\begin{bmatrix} \sqrt{3}+i & 1-i\sqrt{3} \\ 1+i\sqrt{3} & i-\sqrt{3} \end{bmatrix}$
+\end{enumerate}
+
+\noindent\textit{In Exercises 13--18, find a unitary matrix $P$ that diagonalizes $A$, and determine $P^{-1}AP$.}
+
+\begin{enumerate}
+  \item[(13)] $A = \begin{bmatrix} 4 & 1-i \\ 1+i & 5 \end{bmatrix}$
+
+  \item[(15)] $A = \begin{bmatrix} 6 & 2+2i \\ 2-2i & 4 \end{bmatrix}$
+
+  \item[(17)] $A = \begin{bmatrix} 5 & 0 & 0 \\ 0 & -1 & -1+i \\ 0 & -1-i & 0 \end{bmatrix}$
+\end{enumerate}
+
+\noindent\textit{In Exercise 19, substitute numbers for the $\times$'s so that $A$ is skew-Hermitian.}
+
+\begin{enumerate}
+  \item[(19)] $A = \begin{bmatrix} 0 & i & 2-3i \\ \times & 0 & 1 \\ \times & \times & 4i \end{bmatrix}$
+\end{enumerate}
+
+\noindent\textit{In Exercise 23, verify that the eigenvalues of the skew-Hermitian matrix are pure imaginary.}
+
+\begin{enumerate}
+  \item[(23)] $A = \begin{bmatrix} 0 & -1+i \\ 1+i & i \end{bmatrix}$
+\end{enumerate}
+
+\noindent\textit{In Exercise 25, show that $A$ is normal.}
+
+\begin{enumerate}
+  \item[(25)] $A = \begin{bmatrix} 1+2i & 2+i & -2-i \\ 2+i & 1+i & -i \\ -2-i & -i & 1+i \end{bmatrix}$
+\end{enumerate}
+
+\begin{enumerate}
+  \item[(27)] Let $A$ be any $n\times n$ matrix with complex entries, and define
+  $B = \tfrac{1}{2}(A+A^*)$ and $C = \tfrac{1}{2i}(A-A^*)$.
+  \begin{enumerate}
+    \item[(a)] Show that $B$ and $C$ are Hermitian.
+    \item[(b)] Show that $A = B+iC$ and $A^* = B-iC$.
+    \item[(c)] What condition must $B$ and $C$ satisfy for $A$ to be normal?
+  \end{enumerate}
+
+  \item[(28)] Show that if $A$ is an $n\times n$ matrix with complex entries and
+  $\mathbf{u},\mathbf{v}\in\mathbb{C}^n$ are column vectors, then
+  \[A\mathbf{u}\cdot\mathbf{v} = \mathbf{u}\cdot A^*\mathbf{v} \qquad\text{and}\qquad \mathbf{u}\cdot A\mathbf{v} = A^*\mathbf{u}\cdot\mathbf{v}\]
+
+  \item[(33)] Under what conditions is the matrix
+  $A = \begin{bmatrix} a & 0 & 0 \\ 0 & 0 & c \\ 0 & b & 0 \end{bmatrix}$
+  normal?
+
+  \item[(35)] Find a $2\times 2$ matrix that is both Hermitian and unitary and whose entries are not all real numbers.
+\end{enumerate}
+
+\section*{Exercise Set 8.1}
+
+\noindent\textit{In Exercises 1--2, suppose $T$ is a mapping whose domain is the vector
+space $M_{22}$. Determine whether $T$ is a linear transformation, and if so, find its kernel.}
+
+\begin{enumerate}
+
+  \item \textbf{a.} $T(A) = A^2$ \quad \textbf{b.} $T(A) = \mathrm{tr}(A)$ \quad
+        \textbf{c.} $T(A) = A + A^T$
+
+  \item[3.] $T : R^3 \to R$, where $T(\mathbf{u}) = \|\mathbf{u}\|$.
+
+  \item[4.] $T : R^3 \to R^3$, where $\mathbf{v}_0$ is a fixed vector in $R^3$ and
+        $T(\mathbf{u}) = \mathbf{u}\times\mathbf{v}_0$.
+
+  \item[5.] $T : M_{22} \to M_{23}$, where $B$ is a fixed $2\times 3$ matrix and $T(A) = AB$.
+
+  \item[7.] $T : P_2 \to P_2$, where \\
+        \textbf{a.} $T(a_0+a_1x+a_2x^2) = a_0 + a_1(x+1) + a_2(x+1)^2$\\
+        \textbf{b.} $T(a_0+a_1x+a_2x^2) = (a_0+1)+(a_1+1)x+(a_2+1)x^2$
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 10--11, $T : P_2 \to P_3$ is defined by $T(p(x)) = xp(x)$.}
+
+\begin{enumerate}
+  \item[10.] Which of the following are in $\ker(T)$?
+        \quad \textbf{a.}~$x^2$ \quad \textbf{b.}~$0$ \quad \textbf{c.}~$1+x$ \quad \textbf{d.}~$-x$
+
+  \item[11.] Which of the following are in $R(T)$?
+        \quad \textbf{a.}~$x+x^2$ \quad \textbf{b.}~$1+x$ \quad \textbf{c.}~$3-x^2$ \quad \textbf{d.}~$-x$
+
+  \item[12.] Let $V$ be any vector space and $T : V \to V$ defined by $T(\mathbf{v}) = 3\mathbf{v}$.\\
+        \textbf{a.} What is $\ker(T)$? \quad \textbf{b.} What is $R(T)$?
+
+  \item[13.] Use the given information to find the nullity of $T$.\\
+        \textbf{a.} $T : R^5 \to P_5$ has rank 3. \quad
+        \textbf{b.} $T : P_4 \to P_3$ has rank 1. \quad
+        \textbf{c.} The range of $T : M_{mn} \to R^3$ is $R^3$.\\
+        \textbf{d.} $T : M_{22} \to M_{22}$ has rank 3.
+
+  \item[15.] Let $T : M_{22} \to M_{22}$ be the dilation operator with factor $k = 3$.\\
+        \textbf{a.} Find $T\!\left(\begin{bmatrix}1&2\\-4&3\end{bmatrix}\right)$.
+        \quad \textbf{b.} Find the rank and nullity of $T$.
+
+  \item[17.] Let $T : P_2 \to R^3$ be the evaluation transformation at
+        $x_1=-1$, $x_2=0$, $x_3=1$.\\
+        \textbf{a.} Find $T(x^2)$. \quad
+        \textbf{b.} Find $\ker(T)$. \quad
+        \textbf{c.} Find $R(T)$.
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 19--22, consider the basis $S = \{\mathbf{v}_1, \mathbf{v}_2\}$
+(or $S=\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}$) as given, and find a formula for
+$T(x_1,x_2)$ (or $T(x_1,x_2,x_3)$) using the stated images.}
+
+\begin{enumerate}
+  \item[19.] $S = \{\mathbf{v}_1,\mathbf{v}_2\}$ for $R^2$: $\mathbf{v}_1=(1,1)$,
+        $\mathbf{v}_2=(1,0)$; $T : R^2 \to R^2$ linear with
+        $T(\mathbf{v}_1)=(1,-2)$, $T(\mathbf{v}_2)=(-4,1)$. Find $T(5,-3)$.
+
+  \item[21.] $S=\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}$ for $R^3$:
+        $\mathbf{v}_1=(1,1,1)$, $\mathbf{v}_2=(1,1,0)$, $\mathbf{v}_3=(1,0,0)$;
+        $T : R^3 \to R^3$ linear with $T(\mathbf{v}_1)=(2,-1,4)$,
+        $T(\mathbf{v}_2)=(3,0,1)$, $T(\mathbf{v}_3)=(-1,5,1)$.
+        Find $T(x_1,x_2,x_3)$ and $T(2,4,-1)$.
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 23--24, let $T_A : R^n \to R^3$ be multiplication by $A$.
+Find (a) a basis for the range of $T$, (b) a basis for the kernel of $T$,
+(c) the rank and nullity of $T$, (d) the rank and nullity of $A$.}
+
+\begin{enumerate}
+  \item[23.] $A = \begin{bmatrix}1&-1&3\\5&6&-4\\7&4&2\end{bmatrix}$
+
+  \item[24.] $A = \begin{bmatrix}2&0&-1\\4&0&-2\\20&0&0\end{bmatrix}$
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 27--28, determine whether $T$ is linear, find a basis for
+the kernel, and find a basis for the range.}
+
+\begin{enumerate}
+  \item[27.] $T : P_3 \to P_2$ defined by
+        $T(a_0+a_1x+a_2x^2+a_3x^3) = 5a_0 + a_3x^2$.\\
+        \textbf{a.} Show $T$ is linear. \quad
+        \textbf{b.} Find a basis for $\ker(T)$. \quad
+        \textbf{c.} Find a basis for $R(T)$.
+
+  \item[28.] $T : P_2 \to P_2$ defined by
+        $T(a_0+a_1x+a_2x^2) = 3a_0+a_1x+(a_0+a_1)x^2$.\\
+        \textbf{a.} Show $T$ is linear. \quad
+        \textbf{b.} Find a basis for $\ker(T)$. \quad
+        \textbf{c.} Find a basis for $R(T)$.
+
+  \item[32.] Let $T : M_{nn} \to R$ be defined by $T(A) = \mathrm{tr}(A)$, where $A$ is
+        an $n\times n$ matrix with real entries.
+        Determine the dimension of the range of $T$.
+
+  \item[35.] Let $\mathbf{v}_1$, $\mathbf{v}_2$, $\mathbf{v}_3$ be vectors in a vector space
+        $V$, and let $T : V \to R^3$ be a linear transformation for which
+        \[
+          T(\mathbf{v}_1)=(1,-1,2),\quad T(\mathbf{v}_2)=(0,3,2),\quad T(\mathbf{v}_3)=(-3,1,2)
+        \]
+        Find $T(2\mathbf{v}_1-3\mathbf{v}_2+4\mathbf{v}_3)$.
+
+\end{enumerate}
+
+\noindent\textit{Working with Proofs}
+
+\begin{enumerate}
+  \item[36.] Let $\{\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_n\}$ be a basis for $V$ and
+        $T : V \to W$ a linear transformation. Prove: if $T(\mathbf{v}_1)=T(\mathbf{v}_2)
+        =\cdots=T(\mathbf{v}_n)=\mathbf{0}$, then $T$ is the zero transformation.
+
+  \item[38.] Prove: if $\{\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_n\}$ is a basis for $V$
+        and $\mathbf{w}_1,\mathbf{w}_2,\ldots,\mathbf{w}_n$ are any vectors in $W$
+        (not necessarily distinct), then there exists a unique linear transformation
+        $T : V \to W$ such that $T(\mathbf{v}_k)=\mathbf{w}_k$ for $k=1,2,\ldots,n$.
+
+\end{enumerate}
+
+\section*{Exercise Set 8.2}
+
+\noindent\textit{In Exercises 1--2, determine whether the stated matrix operator is one-to-one.}
+
+\begin{enumerate}
+  \item \textbf{a.} The orthogonal projection onto the $x$-axis in $R^2$.\\
+        \textbf{b.} The reflection about the $y$-axis in $R^2$.\\
+        \textbf{c.} The reflection about the line $y=x$ in $R^2$.
+
+  \item[2.] \textbf{a.} A rotation about the $z$-axis in $R^3$.\\
+        \textbf{b.} A reflection about the $xy$-plane in $R^3$.\\
+        \textbf{c.} An orthogonal projection onto the $xz$-plane in $R^3$.
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 3--4, determine whether $T$ is one-to-one by finding its kernel
+and applying Theorem~8.2.1.}
+
+\begin{enumerate}
+  \item[3.] \textbf{a.} $T : R^2 \to R^2$, $T(x,y)=(y,x)$.\\
+        \textbf{b.} $T : R^2 \to R^3$, $T(x,y)=(x,y,x+y)$.\\
+        \textbf{c.} $T : R^3 \to R^2$, $T(x,y,z)=(x+y+z,\,x-y-z)$.
+
+  \item[4.] \textbf{a.} $T : R^2 \to R^3$, $T(x,y)=(x-y,\,y-x,\,2x-2y)$.\\
+        \textbf{b.} $T : R^2 \to R^2$, $T(x,y)=(0,2x+3y)$.\\
+        \textbf{c.} $T : R^2 \to R^2$, $T(x,y)=(x+y,\,x-y)$.
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 5--6, use Theorem~8.2.3 to determine whether $T_A$ is
+one-to-one, onto, both, or neither.}
+
+\begin{enumerate}
+  \item[5.] \textbf{a.} $A = \begin{bmatrix}1&-2\\2&-4\\-3&6\end{bmatrix}$
+        \quad \textbf{b.} $A = \begin{bmatrix}1&3&1&7\\2&7&2&4\\-1&-3&0&0\end{bmatrix}$
+
+  \item[7.] Use the given information to determine whether $T$ is one-to-one.\\
+        \textbf{a.} $T : V \to W$; $\text{nullity}(T) = 0$.\\
+        \textbf{b.} $T : V \to W$; $\text{rank}(T) = \dim(V)$.\\
+        \textbf{c.} $T : V \to W$; $\dim(W) < \dim(V)$.
+
+  \item[8.] Use the given information to determine whether the linear operator $T : V \to V$
+        is one-to-one, onto, both, or neither.\\
+        \textbf{a.} $T : V \to V$; $\text{nullity}(T) = 0$.\\
+        \textbf{b.} $T : V \to V$; $\text{rank}(T) < \dim(V)$.
+
+  \item[11.] Let $\mathbf{a}$ be a fixed vector in $R^3$. Does $T(\mathbf{v}) = \mathbf{a}\times\mathbf{v}$
+        define a one-to-one linear operator on $R^3$? Explain.
+
+  \item[12.] Let $E$ be a fixed $2\times 2$ elementary matrix. Does $T(A) = EA$ define a
+        one-to-one linear operator on $M_{22}$? Explain.
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 13--14, use Theorem~8.2.3 to determine whether multiplication
+by $A$ is one-to-one, onto, both, or neither.}
+
+\begin{enumerate}
+  \item[13.] \textbf{a.} $A = \begin{bmatrix}1&2\\3&5\end{bmatrix}$
+        \quad \textbf{b.} $A = \begin{bmatrix}1&3&1&1\\1&4&0&0\end{bmatrix}$
+        \quad \textbf{c.} $A = \begin{bmatrix}5&4\\1&1\end{bmatrix}$
+
+  \item[15.] In words, describe the inverse of each operator.\\
+        \textbf{a.} Reflection about the $x$-axis in $R^2$.\\
+        \textbf{b.} Rotation about the origin through $\pi/4$ in $R^2$.
+
+  \item[17.] Use matrix inversion to confirm the stated result in $R^2$.\\
+        \textbf{a.} The inverse of a reflection about $y=x$ is a reflection about $y=x$.\\
+        \textbf{b.} The inverse of a rotation through $\theta$ is a rotation through $-\theta$.
+
+  \item[19.] Let $T : P_1 \to R^2$ be defined by $T(p(x)) = (p(0), p(1))$.\\
+        \textbf{a.} Find $T(1-2x)$.\\
+        \textbf{b.} Show $T$ is a linear transformation.\\
+        \textbf{c.} Show $T$ is one-to-one.\\
+        \textbf{d.} Find $T^{-1}(2,3)$ and sketch its graph.
+
+  \item[20.] Determine whether $T : R^n \to R^n$ is one-to-one; if so, find $T^{-1}$.\\
+        \textbf{a.} $T(x_1,\ldots,x_n) = (0,x_1,x_2,\ldots,x_{n-1})$.\\
+        \textbf{b.} $T(x_1,x_2,\ldots,x_n) = (x_n,x_{n-1},\ldots,x_2,x_1)$.
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 23--24, compute $(T_2 \circ T_1)(x,y)$.}
+
+\begin{enumerate}
+  \item[23.] $T_1(x,y) = (2x,3y)$, $T_2(x,y) = (x-y,\,x+y)$.
+
+  \item[24.] $T_1(x,y) = (2x,-3y,x+y)$, $T_2(x,y,z) = (x-y,\,y+z)$.
+
+  \item[25.] Let $T_1 : P_2 \to P_2$ and $T_2 : P_2 \to P_3$ be given by
+        $T_1(p(x)) = p(x+1)$ and $T_2(p(x)) = xp(x)$.
+        Find $(T_2\circ T_1)(a_0+a_1x+a_2x^2)$.
+
+  \item[26.] Let $T_1 : P_n \to P_n$ and $T_2 : P_n \to P_n$ be defined by
+        $T_1(p(x)) = p(x-1)$ and $T_2(p(x)) = p(x+1)$.
+        Find $(T_1\circ T_2)(p(x))$ and $(T_2\circ T_1)(p(x))$.
+
+  \item[27.] Let $T_1 : M_{22} \to R$ and $T_2 : M_{22} \to M_{22}$ be defined by
+        $T_1(A) = \mathrm{tr}(A)$ and $T_2(A) = A^T$.\\
+        \textbf{a.} Find $(T_1\circ T_2)(A)$ where $A = \begin{bmatrix}a&b\\c&d\end{bmatrix}$.\\
+        \textbf{b.} Can you find $(T_2\circ T_1)(A)$? Explain.
+
+  \item[32.] Let $T_1 : R^2 \to R^2$ and $T_2 : R^2 \to R^2$ be the operators
+        $T_1(x,y)=(x+y,\,x-y)$ and $T_2(x,y)=(2x+y,\,x-2y)$.\\
+        \textbf{a.} Show $T_1$ and $T_2$ are one-to-one.\\
+        \textbf{b.} Find $T_1^{-1}(x,y)$, $T_2^{-1}(x,y)$, and $(T_2\circ T_1)^{-1}(x,y)$.\\
+        \textbf{c.} Verify $(T_2\circ T_1)^{-1} = T_1^{-1}\circ T_2^{-1}$.
+
+  \item[35.] Let $T : R^3 \to R^3$ be orthogonal projection onto the $xy$-plane.
+        Show $T\circ T = T$.
+
+  \item[38.] \textit{(Calculus required)} Let $D : P_n \to P_{n-1}$ by $D(p(x)) = p'(x)$
+        and $J : P_{n-1} \to P_n$ by $J(p(x)) = \displaystyle\int_0^x p(t)\,dt$.\\
+        \textbf{a.} Show $D$ and $J$ are linear.\\
+        \textbf{b.} Explain why $J$ is not the inverse of $D$.\\
+        \textbf{c.} Can the domains/codomains of $D$ and $J$ be restricted so they are
+        inverse linear transformations?
+
+\end{enumerate}
+
+\noindent\textit{Working with Proofs}
+
+\begin{enumerate}
+  \item[44.] Prove: if there is an onto linear transformation $T : V \to W$, then
+        $\dim(V) \geq \dim(W)$.
+
+  \item[45.] Prove: if $T : V \to W$ is a one-to-one linear transformation, then
+        $T^{-1} : R(T) \to V$ is also a one-to-one linear transformation.
+
+  \item[46.] Using Formula~(6), prove:\\
+        \textbf{a.} $T_3\circ T_2\circ T_1$ is a linear transformation.\\
+        \textbf{b.} $T_3\circ T_2\circ T_1 = (T_3\circ T_2)\circ T_1$.\\
+        \textbf{c.} $T_3\circ T_2\circ T_1 = T_3\circ(T_2\circ T_1)$.
+
+  \item[47.] Let $V$ and $W$ be finite-dimensional and $T : V \to W$ linear. Prove:\\
+        \textbf{a.} If $\dim(V) > \dim(W)$, then $T$ cannot be one-to-one.\\
+        \textbf{b.} If $\dim(V) < \dim(W)$, then $T$ cannot be onto.
+
+\end{enumerate}
+
+\section*{Exercise Set 8.3}
+
+\noindent\textit{In Exercises 1--8, state whether the transformation is an isomorphism.
+No proof required.}
+
+\begin{enumerate}
+  \item $c_0 + c_1 x \;\longmapsto\; (c_0 - c_1,\, c_1)$ from $P_1$ to $R^2$.
+
+  \item[3.] $a + bx + cx^2 + dx^3 \;\longmapsto\; \begin{bmatrix}a&b\\c&d\end{bmatrix}$
+        from $P_3$ to $M_{22}$.
+
+  \item[5.] $(a,b,c,d) \;\longmapsto\; a + bx + cx^2 + (d+1)x^3$ from $R^4$ to $P_3$.
+
+  \item[6.] $A \;\longmapsto\; A^T$ from $M_{nn}$ to $M_{nn}$.
+
+  \item[7.] $c_1\sin x + c_2\cos x \;\longmapsto\; (c_1, c_2)$ from the subspace of
+        $C(-\infty,\infty)$ spanned by $\{\sin x, \cos x\}$ to $R^2$.
+
+\end{enumerate}
+
+\begin{enumerate}
+  \item[9.] \textbf{a.} Find an isomorphism between the vector space of all $3\times 3$
+        symmetric matrices and $R^6$.\\
+        \textbf{b.} Find two different isomorphisms between the vector space of all
+        $2\times 2$ matrices and $R^4$.
+
+  \item[10.] \textbf{a.} Find an isomorphism between the vector space of all polynomials
+        in $P_3$ satisfying $p(0) = 0$ and $R^3$.
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 11--12, use Theorem 8.2.2 to determine whether
+$T_A : R^3 \to R^3$ is an isomorphism.}
+
+\begin{enumerate}
+  \item[11.] $A = \begin{bmatrix}0&1&-1\\1&0&2\\-1&1&0\end{bmatrix}$
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 13--14, find the dimension $n$ of the solution space $W$
+of $A\mathbf{x} = \mathbf{0}$, then construct an isomorphism between $W$ and $R^n$.}
+
+\begin{enumerate}
+  \item[13.] $A = \begin{bmatrix}1&1&1&1\\2&2&2&2\\3&3&3&3\end{bmatrix}$
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 15--16, determine whether the transformation is an isomorphism
+from $M_{22}$ to $R^4$.}
+
+\begin{enumerate}
+  \item[15.] $\begin{bmatrix}a&b\\c&d\end{bmatrix} \;\longmapsto\;
+        \begin{pmatrix}a \\ a+b \\ a+b+c \\ a+b+c+d\end{pmatrix}$
+
+\end{enumerate}
+
+\begin{enumerate}
+  \item[17.] Is $R^2$ isomorphic to the $xy$-plane in $R^3$? Justify your answer.
+
+  \item[19.] Let $T : P_2 \to M_{22}$ be defined by
+        \[
+          T(p(x)) = \begin{bmatrix}p(0) & p(1)\\p(1) & p(0)\end{bmatrix}
+        \]
+        Is $T$ an isomorphism? Justify your answer.
+
+\end{enumerate}
+
+\noindent\textit{Working with Proofs}
+
+\begin{enumerate}
+  \item[22.] Prove: if $T : V \to W$ is an isomorphism, then $T^{-1} : W \to V$ is also
+        an isomorphism.
+
+  \item[25.] Prove that an inner product space isomorphism preserves angles and
+        distances: the angle between $T(\mathbf{u})$ and $T(\mathbf{v})$ in $W$ equals
+        the angle between $\mathbf{u}$ and $\mathbf{v}$ in $V$, and
+        $\|T(\mathbf{u}) - T(\mathbf{v})\|_W = \|\mathbf{u} - \mathbf{v}\|_V$.
+
+\end{enumerate}
+
+\section*{Exercise Set 8.4}
+
+\noindent\textit{In Exercises 1--8, find the matrix for the linear transformation relative
+to the indicated bases.}
+
+\begin{enumerate}
+  \item Let $T : P_2 \to P_3$ be defined by $T(p(x)) = xp(x)$.\\
+        \textbf{a.} Find the matrix for $T$ relative to the standard bases
+        $B = \{\mathbf{u}_1,\mathbf{u}_2,\mathbf{u}_3\} = \{1,x,x^2\}$ and
+        $B' = \{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3,\mathbf{v}_4\} = \{1,x,x^2,x^3\}$.\\
+        \textbf{b.} Verify that $[T]_{B',B}$ satisfies Formula~(5) for every
+        $\mathbf{x} = c_0+c_1x+c_2x^2$ in $P_2$.
+
+  \item[3.] Let $T : P_2 \to P_2$ be the linear operator defined by
+        $T(a_0+a_1x+a_2x^2) = a_0+a_1(x-1)+a_2(x-1)^2$.\\
+        \textbf{a.} Find the matrix for $T$ relative to the standard basis $B = \{1,x,x^2\}$.\\
+        \textbf{b.} Verify that $[T]_B$ satisfies Formula~(8) for every
+        $\mathbf{x} = a_0+a_1x+a_2x^2$ in $P_2$.
+
+  \item[4.] Let $T : R^2 \to R^2$ be the linear operator defined by
+        $T\!\left(\begin{bmatrix}x_1\\x_2\end{bmatrix}\right)
+        = \begin{bmatrix}x_1-x_2\\x_1+x_2\end{bmatrix}$,
+        and let $B = \{\mathbf{u}_1,\mathbf{u}_2\}$ where
+        $\mathbf{u}_1 = \begin{bmatrix}1\\1\end{bmatrix}$,
+        $\mathbf{u}_2 = \begin{bmatrix}-1\\0\end{bmatrix}$.\\
+        \textbf{a.} Find $[T]_B$.\\
+        \textbf{b.} Verify that $[T]_B$ satisfies Formula~(8) for every vector $\mathbf{x}$ in $R^2$.
+
+  \item[7.] Let $T : P_2 \to P_2$ be the linear operator $T(p(x)) = p(2x+1)$, that is,
+        $T(c_0+c_1x+c_2x^2) = c_0+c_1(2x+1)+c_2(2x+1)^2$.\\
+        \textbf{a.} Find $[T]_B$ with respect to the basis $B = \{1,x,x^2\}$.\\
+        \textbf{b.} Use the three-step procedure to compute $T(2-3x+4x^2)$.\\
+        \textbf{c.} Check the result in (b) by computing $T(2-3x+4x^2)$ directly.
+
+\end{enumerate}
+
+\noindent\textit{In Exercises 9--11, the matrix $A$ for $T$ relative to a given basis is
+provided; find $T$ explicitly.}
+
+\begin{enumerate}
+  \item[9.] Let $\mathbf{v}_1 = \begin{bmatrix}1\\3\end{bmatrix}$ and
+        $\mathbf{v}_2 = \begin{bmatrix}-1\\4\end{bmatrix}$, and let
+        $A = \begin{bmatrix}1&3\\-2&5\end{bmatrix}$ be the matrix for
+        $T : R^2 \to R^2$ relative to $B = \{\mathbf{v}_1,\mathbf{v}_2\}$.\\
+        \textbf{a.} Find $[T(\mathbf{v}_1)]_B$ and $[T(\mathbf{v}_2)]_B$.\\
+        \textbf{b.} Find $T(\mathbf{v}_1)$ and $T(\mathbf{v}_2)$.\\
+        \textbf{c.} Find a formula for $T\!\left(\begin{bmatrix}x_1\\x_2\end{bmatrix}\right)$.\\
+        \textbf{d.} Use the formula in (c) to compute $T\!\left(\begin{bmatrix}1\\1\end{bmatrix}\right)$.
+
+  \item[11.] Let $A = \begin{bmatrix}1&3&-1\\2&0&5\\6&-2&4\end{bmatrix}$ be the matrix for
+        $T : P_2 \to P_2$ with respect to the basis $B = \{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}$,
+        where $\mathbf{v}_1 = 3x+3x^2$, $\mathbf{v}_2 = -1+3x+2x^2$, $\mathbf{v}_3 = 3+7x+2x^2$.\\
+        \textbf{a.} Find $[T(\mathbf{v}_1)]_B$, $[T(\mathbf{v}_2)]_B$, and $[T(\mathbf{v}_3)]_B$.\\
+        \textbf{b.} Find $T(\mathbf{v}_1)$, $T(\mathbf{v}_2)$, and $T(\mathbf{v}_3)$.\\
+        \textbf{c.} Find a formula for $T(a_0+a_1x+a_2x^2)$.\\
+        \textbf{d.} Use the formula in (c) to compute $T(1+x^2)$.
+
+\end{enumerate}
+
+\begin{enumerate}
+  \item[12.] Let $T_1 : P_1 \to P_2$ be defined by $T_1(p(x)) = xp(x)$ and let
+        $T_2 : P_2 \to P_2$ be defined by $T_2(p(x)) = p(2x+1)$.
+        Let $B = \{1,x\}$ and $B' = \{1,x,x^2\}$ be the standard bases for $P_1$ and $P_2$.\\
+        \textbf{a.} Find $[T_2\circ T_1]_{B',B}$, $[T_2]_{B'}$, and $[T_1]_{B',B}$.\\
+        \textbf{b.} State a formula relating the matrices in part~(a).\\
+        \textbf{c.} Verify that the matrices in part~(a) satisfy the formula in~(b).
+
+  \item[14.] Let $B = \{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3,\mathbf{v}_4\}$ be a basis
+        for a vector space $V$. Find the matrix with respect to $B$ for the linear operator
+        $T : V \to V$ defined by
+        $T(\mathbf{v}_1) = \mathbf{v}_2$, $T(\mathbf{v}_2) = \mathbf{v}_3$,
+        $T(\mathbf{v}_3) = \mathbf{v}_4$, $T(\mathbf{v}_4) = \mathbf{v}_1$.
+
+  \item[17.] \textit{(Calculus required)} Let $D : P_2 \to P_2$ be the differentiation
+        operator $D(\mathbf{p}) = p'(x)$.\\
+        \textbf{a.} Find the matrix for $D$ relative to the basis
+        $B = \{p_1, p_2, p_3\}$ where $p_1=1$, $p_2=x$, $p_3=x^2$.\\
+        \textbf{b.} Use the matrix in (a) to compute $D(6-6x+24x^2)$.
+
+  \item[21.] In each part, fill in the missing subscript.\\
+        \textbf{a.} $[T_2\circ T_1]_{B',B} = [T_2]_{\phantom{B',B''}} [T_1]_{B'',B}$\\
+        \textbf{b.} $[T_3\circ T_2\circ T_1]_{B',B} = [T_3]_{\phantom{B',B'''}}\,
+        [T_2]_{B''',B''}\,[T_1]_{B'',B}$
+
+\end{enumerate}
+
+\noindent\textit{Working with Proofs}
+
+\begin{enumerate}
+  \item[22.] Prove: if $T : V \to W$ is the zero transformation, then the matrix for $T$
+        with respect to any bases for $V$ and $W$ is a zero matrix.
+
+  \item[23.] Prove: if $B$ and $B'$ are the standard bases for $R^n$ and $R^m$
+        respectively, then the matrix for a linear transformation $T : R^n \to R^m$
+        relative to $B$ and $B'$ is the standard matrix for $T$.
+
+\end{enumerate}
+
+
+\end{document}
