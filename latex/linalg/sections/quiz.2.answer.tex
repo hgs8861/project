@@ -1,0 +1,176 @@
+\documentclass[12pt, a4paper]{article}
+
+% Required Packages
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{kotex}
+\usepackage{geometry}
+\geometry{a4paper, top=1.5cm, left=2.5cm, right=2.5cm, bottom=2.5cm}
+
+% Title
+\title{linear algebra Quiz 1}
+\author{5문제, 30분}
+\date{ 반번호이름 : \underline{\hspace{5cm}} }
+
+\begin{document}
+\vspace{-2cm}
+\maketitle 
+\begin{enumerate}
+\item Prove the theorem. [10points]\\
+    If $A$ is an $n\times n$ matrix, the following are equivalent:
+    \begin{enumerate}
+      \item[(a)] $A$ is orthogonal.
+      \item[(b)] $\|A\mathbf{x}\| = \|\mathbf{x}\|$ for all $\mathbf{x}$ in $\mathbb{R}^n$.
+      \item[(c)] $A\mathbf{x}\cdot A\mathbf{y} = \mathbf{x}\cdot\mathbf{y}$ for all $\mathbf{x}$ and $\mathbf{y}$ in $\mathbb{R}^n$.
+    \end{enumerate}
+
+\textit{Proof.} We prove $(a)\Rightarrow(b)\Rightarrow(c)\Rightarrow(a)$.
+\textbf{$(a)\Rightarrow(b)$} Assume $A^T A = I$. By Formula (26) of Section 3.2:
+\[
+  \|A\mathbf{x}\| = (A\mathbf{x}\cdot A\mathbf{x})^{1/2}
+                  = (\mathbf{x}\cdot A^T A\mathbf{x})^{1/2}
+                  = (\mathbf{x}\cdot\mathbf{x})^{1/2} = \|\mathbf{x}\|
+\]
+
+\textbf{$(b)\Rightarrow(c)$} Assume $\|A\mathbf{x}\|=\|\mathbf{x}\|$ for all $\mathbf{x}$. By Theorem 3.2.7:
+\[
+  A\mathbf{x}\cdot A\mathbf{y}
+  = \tfrac{1}{4}\|A\mathbf{x}+A\mathbf{y}\|^2 - \tfrac{1}{4}\|A\mathbf{x}-A\mathbf{y}\|^2
+  = \tfrac{1}{4}\|A(\mathbf{x}+\mathbf{y})\|^2 - \tfrac{1}{4}\|A(\mathbf{x}-\mathbf{y})\|^2
+  = \tfrac{1}{4}\|\mathbf{x}+\mathbf{y}\|^2 - \tfrac{1}{4}\|\mathbf{x}-\mathbf{y}\|^2
+  = \mathbf{x}\cdot\mathbf{y}
+\]
+
+\textbf{$(c)\Rightarrow(a)$} Assume $A\mathbf{x}\cdot A\mathbf{y}=\mathbf{x}\cdot\mathbf{y}$ for all $\mathbf{x},\mathbf{y}$. By Formula (26) of Section 3.2,
+\[
+  \mathbf{x}\cdot\mathbf{y} = \mathbf{x}\cdot A^T A\mathbf{y}
+  \quad\Longrightarrow\quad
+  \mathbf{x}\cdot(A^T A-I)\mathbf{y} = 0
+  \quad\text{for all } \mathbf{x},\mathbf{y}.
+\]
+Setting $\mathbf{x}=(A^T A-I)\mathbf{y}$:
+\[
+  (A^T A-I)\mathbf{y}\cdot(A^T A-I)\mathbf{y} = 0
+  \quad\Longrightarrow\quad (A^T A-I)\mathbf{y}=\mathbf{0}
+\]
+Since this holds for every $\mathbf{y}$, we have $A^T A - I = 0$, i.e., $A^T A = I$. $\blacksquare$
+
+
+\item Prove the theorem. [10points]\\
+    Let $A$ be a symmetric $n\times n$ matrix whose eigenvalues in decreasing order are
+    $\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n$. Then:
+    \begin{enumerate}
+      \item[(a)] $\mathbf{x}^T A\mathbf{x}$ has a maximum value of $\lambda_1$ and a minimum
+                 value of $\lambda_n$, both attained on the set $\|\mathbf{x}\|=1$.
+      \item[(b)] The maximum value of $\mathbf{x}^T A\mathbf{x}$ occurs at a unit eigenvector
+                 corresponding to $\lambda_1$.
+      \item[(c)] The minimum value of $\mathbf{x}^T A\mathbf{x}$ occurs at a unit eigenvector
+                 corresponding to $\lambda_n$.
+    \end{enumerate}
+    
+\textit{Proof.} By the Principal Axes Theorem (7.3.1), there is an orthogonal change of
+variable $\mathbf{x}=P\mathbf{y}$ with the column vectors of $P$ ordered so that
+$\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n$, giving
+\begin{equation}
+  \mathbf{x}^T A\mathbf{x} = \lambda_1y_1^2+\lambda_2y_2^2+\cdots+\lambda_ny_n^2 \tag{6}
+\end{equation}
+Since $P$ is orthogonal it is length-preserving, so $\|\mathbf{y}\|=\|\mathbf{x}\|=1$, i.e.,
+\begin{equation}
+  y_1^2+y_2^2+\cdots+y_n^2=1 \tag{7}
+\end{equation}
+From (7) and $\lambda_1\ge\cdots\ge\lambda_n$:
+\[
+  \lambda_n = \lambda_n(y_1^2+\cdots+y_n^2)
+  \le \lambda_1y_1^2+\cdots+\lambda_ny_n^2
+  \le \lambda_1(y_1^2+\cdots+y_n^2) = \lambda_1
+\]
+and by (6), $\lambda_n\le\mathbf{x}^T A\mathbf{x}\le\lambda_1$ for all $\|\mathbf{x}\|=1$.
+
+If $\mathbf{x}$ is a unit eigenvector corresponding to $\lambda_1$, then
+$\mathbf{x}^T A\mathbf{x}=\mathbf{x}^T(\lambda_1\mathbf{x})=\lambda_1\|\mathbf{x}\|^2=\lambda_1$,
+so the maximum $\lambda_1$ is achieved. Similarly, if $\mathbf{x}$ is a unit eigenvector
+corresponding to $\lambda_n$, then $\mathbf{x}^T A\mathbf{x}=\lambda_n$, so the minimum
+$\lambda_n$ is achieved. $\blacksquare$
+    
+
+\item Prove the theorem. [10points]\\
+If $T : V \to W$ is a linear transformation, the following are equivalent:
+\begin{enumerate}
+  \item[(a)] $T$ is one-to-one.
+  \item[(b)] $\ker(T) = \{\mathbf{0}\}$.
+\end{enumerate}
+
+\textit{Proof.}
+\textbf{Proof $(a)\Rightarrow(b)$.} Since $T$ is linear, $T(\mathbf{0}) = \mathbf{0}$.
+Since $T$ is one-to-one, no other vector maps to $\mathbf{0}$, so $\ker(T) = \{\mathbf{0}\}$.
+\textbf{Proof $(b)\Rightarrow(a)$.} Suppose $\ker(T) = \{\mathbf{0}\}$ and $\mathbf{u},\mathbf{v}$
+are distinct vectors in $V$, so $\mathbf{u}-\mathbf{v} \neq \mathbf{0}$. If $T(\mathbf{u}-\mathbf{v})
+= \mathbf{0}$, then $\mathbf{u}-\mathbf{v}$ would be in $\ker(T)$, a contradiction. So
+$T(\mathbf{u}) - T(\mathbf{v}) = T(\mathbf{u}-\mathbf{v}) \neq \mathbf{0}$, meaning $T$ is
+one-to-one. $\blacksquare$
+
+
+\item  Prove the theorem. [10points]\\
+If $V$ and $W$ are finite-dimensional vector spaces with $\dim(V)=\dim(W)$, and
+$T : V \to W$ is a linear transformation, the following are equivalent:
+\begin{enumerate}
+  \item[(a)] $T$ is one-to-one.
+  \item[(b)] $\ker(T) = \{\mathbf{0}\}$.
+  \item[(c)] $T$ is onto $[R(T) = W]$.
+\end{enumerate}
+
+\textit{Proof.} Parts (a) and (b) are equivalent by Theorem~8.2.1. The equivalence of
+(b) and (c) follows by applying Theorem~8.1.4 with $\dim(V)=n$: since
+$\text{rank}(T)+\text{nullity}(T) = n$, we have $\text{nullity}(T)=0$ if and only if
+$\text{rank}(T)=n = \dim(W)$, which means $R(T) = W$. $\blacksquare$
+
+
+\item Prove the theorem. [10points] \\
+If $S = \{\mathbf{v}_1, \mathbf{v}_2, \ldots, \mathbf{v}_n\}$ is an ordered orthonormal
+basis for a real $n$-dimensional inner product space $V$, then the coordinate map
+$\mathbf{u} \xrightarrow{T} (\mathbf{u})_S$ is an inner product space isomorphism between
+$V$ and $R^n$ with the Euclidean inner product.
+
+\textit{Proof.}
+$\mathbf{u},\mathbf{v}\in V$ 를
+\[
+\mathbf{u}=\sum_{i=1}^n a_i\mathbf{v}_i,\qquad
+\mathbf{v}=\sum_{j=1}^n b_j\mathbf{v}_j
+\]
+로 쓰면 $(\mathbf{u})_S=(a_1,\dots,a_n)$, $(\mathbf{v})_S=(b_1,\dots,b_n)$ 이다.
+
+\medskip
+\noindent\textbf{(1) 선형성.}
+$k\in\mathbb{R}$ 에 대하여
+$k\mathbf{u}+\mathbf{v}=\sum_{i=1}^n (ka_i+b_i)\mathbf{v}_i$ 이므로
+\[
+T(k\mathbf{u}+\mathbf{v})=(ka_1+b_1,\dots,ka_n+b_n)=kT(\mathbf{u})+T(\mathbf{v}).
+\]
+
+\medskip
+\noindent\textbf{(2) 전단사.}
+$S$ 가 기저이므로 각 $\mathbf{u}\in V$ 는 위와 같은 일차결합으로 유일하게 표현된다.
+따라서 $T$ 는 단사이다.
+또한 임의의 $(a_1,\dots,a_n)\in\mathbb{R}^n$ 에 대하여
+$\mathbf{u}=\sum a_i\mathbf{v}_i$ 가 그 원상이므로 $T$ 는 전사이다.
+(혹은 $\dim V=n=\dim\mathbb{R}^n$ 과 단사성으로부터 전사를 얻을 수도 있다.)
+
+\medskip
+\noindent\textbf{(3) 내적 보존.}
+$S$ 가 정규직교이므로 $\langle\mathbf{v}_i,\mathbf{v}_j\rangle=\delta_{ij}$ 이다.
+내적의 쌍선형성에 의해
+\[
+\langle\mathbf{u},\mathbf{v}\rangle
+=\Big\langle \sum_{i=1}^n a_i\mathbf{v}_i,\ \sum_{j=1}^n b_j\mathbf{v}_j\Big\rangle
+=\sum_{i=1}^n\sum_{j=1}^n a_ib_j\langle\mathbf{v}_i,\mathbf{v}_j\rangle
+=\sum_{i=1}^n a_ib_i
+=(\mathbf{u})_S\cdot(\mathbf{v})_S .
+\]
+즉 $\langle\mathbf{u},\mathbf{v}\rangle=\langle(\mathbf{u})_S,(\mathbf{v})_S\rangle_{\mathbb{R}^n}$ 이다.
+
+\medskip
+(1)--(3)에 의해 $T$ 는 내적을 보존하는 선형 전단사, 즉 내적공간 동형사상이다.
+
+
+\end{enumerate}
+\end{document}
