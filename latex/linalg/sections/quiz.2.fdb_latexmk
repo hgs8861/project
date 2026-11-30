@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796011795.33241 "c:/Users/USER/Desktop/project/latex/linalg/sections/quiz.2.tex" "quiz.2.pdf" "quiz.2" 1796011795.79272 0
-  "c:/Users/USER/Desktop/project/latex/linalg/sections/quiz.2.tex" 1796011794 2563 364f2a55464f08811c950adeeee85aa0 ""
+["pdflatex"] 1796012009.22526 "c:/Users/USER/Desktop/project/latex/linalg/sections/quiz.2.tex" "quiz.2.pdf" "quiz.2" 1796012009.69314 0
+  "c:/Users/USER/Desktop/project/latex/linalg/sections/quiz.2.tex" 1796012008 2561 84dd2dce3050c33e4c912c1c2cefecc2 ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1787039022 1004 54797486969f23fa377b128694d548df ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1787039022 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1787039022 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -72,8 +72,8 @@
   "c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1787041554 253595 32802d76f24dec3a2b7a6c2c29f2df3b ""
   "c:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1787039501 2985462 03da07625fb161a54549fb3a1f0e3f2b ""
   "c:/texlive/2026/texmf.cnf" 1787039430 713 e69b156964470283e0530f5060668171 ""
-  "quiz.2.aux" 1796011795 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
-  "quiz.2.tex" 1796011794 2563 364f2a55464f08811c950adeeee85aa0 ""
+  "quiz.2.aux" 1796012009 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "quiz.2.tex" 1796012008 2561 84dd2dce3050c33e4c912c1c2cefecc2 ""
   (generated)
   "quiz.2.aux"
   "quiz.2.log"
