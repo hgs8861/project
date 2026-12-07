@@ -16,15 +16,27 @@ variable (V : Type*) [AddCommGroup V] [Module ℂ V]
 -- Example 1.1.1: C4 의 2차원 표현
 -- 생성원 µ 를 M = [[0,-1],[1,0]] 으로 대응시키면 M^4 = I₂ 이므로
 -- ρ : C4 → GL₂(ℤ), ρ(µ^k) = M^k 는 군 준동형 (표현)
-example : (!![0,-1;1,0] : Matrix (Fin 2) (Fin 2) ℤ) ^ 4 = 1 := by decide
+example : (!![0,-1;1,0] : Matrix (Fin 2) (Fin 2) ℤ) ^ 4 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
 
 -- Example 1.1.2: Klein four-group C2×C2 의 2차원 표현
 -- σ ↦ S = [[1,-2],[0,-1]], τ ↦ T = [[-1,2],[0,1]] 로 대응
 -- S² = I, T² = I, ST = TS 를 모두 확인
-example : (!![1,-2;0,-1] : Matrix (Fin 2) (Fin 2) ℤ) ^ 2 = 1 := by decide
-example : (!![(-1:ℤ),2;0,1] : Matrix (Fin 2) (Fin 2) ℤ) ^ 2 = 1 := by decide
+example : (!![1,-2;0,-1] : Matrix (Fin 2) (Fin 2) ℤ) ^ 2 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+example : (!![(-1:ℤ),2;0,1] : Matrix (Fin 2) (Fin 2) ℤ) ^ 2 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
 example : (!![1,-2;0,-1] : Matrix (Fin 2) (Fin 2) ℤ) * !![(-1:ℤ),2;0,1] =
-          !![(-1:ℤ),2;0,1] * !![1,-2;0,-1] := by decide
+          !![(-1:ℤ),2;0,1] * !![1,-2;0,-1] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 -- Definition 1.1.3: n차원 행렬 표현
 -- 군 준동형 ρ : G → GLₙ(ℂ) (→* 가 준동형 조건 ρ(gh) = ρ(g)ρ(h) 를 자동 보장)
@@ -106,7 +118,7 @@ noncomputable def tensorProductRep
     G →* (TensorProduct ℂ V W →ₗ[ℂ] TensorProduct ℂ V W) :=
   { toFun := fun g => TensorProduct.map (ρ g) (π g)
     map_one' := by
-      apply TensorProduct.ext'; intro v w; simp [TensorProduct.map_tmul]
+      apply TensorProduct.ext'; intro v w; simp
     map_mul' := fun g h => by
       apply TensorProduct.ext'; intro v w; simp [TensorProduct.map_tmul, map_mul] }
 
