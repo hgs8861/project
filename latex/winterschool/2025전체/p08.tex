@@ -1,0 +1,108 @@
+\section{고려대학교(자연계열-오후) 수시 — 개수 제한이 있는 중복조합}\label{sec:p08}
+
+\subsection{기출문제}
+\univhead{고려대학교(자연계열-오후) 수시}
+{함수의 극한, 미분가능성, 급수, 중복조합, 평면벡터}
+{국어, 수학, 영어, 탐구(상위 1과목) 4개 영역 등급의 합이 8 이내 및 한국사 4등급 이내 (탐구영역은 반드시 과학탐구 2개 과목에 응시하고, 서로 다른 2개 분야에 응시하는 경우만 인정)}
+{수학 (4문항, 10문제)}
+{80분}
+
+\begin{jesi}
+\textbf{[문항 4]} 다음 글을 읽고 물음에 답하시오. (20점)
+
+파란색 공이 $n$개, 노란색 공이 $2n-1$개, 진홍색 공이 $2n+2$개 있을 때, $2n$개의 공을 택하는 경우의 수를 $a_n$이라고 하자. (단, $n$은 자연수이고, 같은 색의 공은 서로 구별하지 않는다.)
+\end{jesi}
+
+\textbf{[문제 4-1]} (5점) $a_2$를 구하고, 그 이유를 설명하시오.
+\solspace[5cm]
+
+\textbf{[문제 4-2]} (10점) $a_n$을 구하고, 그 이유를 설명하시오.
+\solspace[7cm]
+
+\textbf{[문제 4-3]} (5점) $\displaystyle\sum_{n=1}^{\infty}\frac{1}{a_n+8n+15}$을 구하고, 그 이유를 설명하시오.
+\solspace[5cm]
+
+\src{2025 수리논술나침반 XVII, 15. 고려대학교(자연계열-오후) 수시. [문항 1]$\sim$[문항 3](매개변수 곡선·적분·벡터)은 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름} — 4-1, 4-2
+\begin{flow}
+\item 파랑 $b$, 노랑 $y$, 진홍 $r$개를 고르면 $b+y+r=2n$, $0\le b\le n$, $0\le y\le2n-1$, $0\le r\le2n+2$.
+\item 진홍의 상한 $2n+2$는 저절로 만족(합이 $2n$). 따라서 제한 없는 해 $\Hh3{2n}$에서 ``$b\ge n+1$''과 ``$y=2n$''을 뺀다.
+\item $b\ge n+1$: $b'=b-(n+1)$로 놓으면 $\Hh3{n-1}$가지. $y=2n$: $1$가지. 두 경우는 동시에 일어날 수 없다(합이 $3n+1>2n$).
+\item $a_n=\Hh3{2n}-\Hh3{n-1}-1=\C{2n+2}2-\C{n+1}2-1=\frac{3n^2+5n}{2}$. $a_2=15-3-1=11$.
+\end{flow}
+\textbf{논리 흐름} — 4-3
+\begin{flow}
+\item $a_n+8n+15=\frac32(n+2)(n+5)$ $\Rightarrow$ 부분분수 $\frac{2}{9}\left(\frac1{n+2}-\frac1{n+5}\right)$.
+\item 부분합이 망원(telescoping)되어 $\frac29\left(\frac13+\frac14+\frac15\right)=\frac{47}{270}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 중복조합, 방정식의 정수해와 상한 조건, 여사건(포함배제), 부분분수와 급수의 합.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``같은 색은 구별하지 않는다'' $\Rightarrow$ 택하는 방법은 $(b,y,r)$로 결정된다는 문장을 첫 줄에 쓴다.
+\item 상한 조건이 \textbf{저절로 만족되는 것}(진홍)과 \textbf{빼야 하는 것}(파랑, 노랑)을 구분해 쓰고, 뺄 두 경우가 배반임을 근거와 함께 밝힌다. 배반이 아니면 포함배제로 겹친 부분을 다시 더해야 한다.
+\item 직접 세는 방법도 검산으로 좋다: $b=k$ ($0\le k\le n$)일 때 $y+r=2n-k$, $y\le 2n-1$이므로 $2n-k+1$가지(단 $k=0$이면 $2n$가지). 합은 $\sum_{k=0}^n(2n-k+1)-1=\frac{3n^2+5n}2$.
+\item 4-3에서 $\sum_{n=1}^\infty$의 망원합은 \textbf{부분합의 극한}으로 써야 엄밀하다: $S_N=\frac29\left(\frac13+\frac14+\frac15-\frac1{N+3}-\frac1{N+4}-\frac1{N+5}\right)$.
+\item 검산: $n=1,\dots,6$에서 전수 계산 $4,11,21,34,50,69$가 공식과 일치한다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{중복조합}{H-p08}
+서로 다른 $n$종류에서 중복을 허락하여 $r$개를 택하는 조합의 수 $\Hh nr=\C{n+r-1}{r}$. 같은 종류를 구별하지 않는 물건을 고르는 수, 또는 $x_1+\cdots+x_n=r$의 음이 아닌 정수해의 개수와 같다.\\
+\src{정석 p.54 / 논증 p.38}
+\end{defn}
+
+\begin{thm}{상한이 있는 정수해 — 여사건으로 빼기}{upper-p08}
+$x_1+\cdots+x_k=r$, $0\le x_i\le u_i$의 해의 개수는 제한 없는 해 $\Hh kr$에서 ``어떤 $x_i\ge u_i+1$''인 해를 포함배제로 빼서 얻는다. $x_i\ge u_i+1$인 해는 $x_i'=x_i-(u_i+1)$로 치환하여 $\Hh{k}{r-u_i-1}$개.\\
+\src{정석 p.54 / 논증 p.38}
+\end{thm}
+
+\begin{thm}{부분분수와 망원급수}{tel-p08}
+$\dfrac{1}{(n+a)(n+b)}=\dfrac{1}{b-a}\left(\dfrac1{n+a}-\dfrac1{n+b}\right)$ ($a\ne b$). $b-a=m$인 자연수이면
+\[\sum_{n=1}^\infty\frac{1}{(n+a)(n+a+m)}=\frac1m\left(\frac1{a+1}+\cdots+\frac1{a+m}\right).\]
+\src{정석(미적분) — 급수}
+\end{thm}
+
+\subsection{더 알아보기}
+\begin{deeper}{생성함수로 세기}
+파랑을 $0\sim n$개 고르는 것을 다항식 $1+t+\cdots+t^n$으로 나타내면, 세 색을 고르는 방법의 수는
+\[(1+\cdots+t^n)(1+\cdots+t^{2n-1})(1+\cdots+t^{2n+2})\]
+에서 $t^{2n}$의 계수이다. $1+\cdots+t^m=\frac{1-t^{m+1}}{1-t}$와 $\frac1{(1-t)^3}=\sum\Hh3k t^k$를 쓰면
+\[a_n=[t^{2n}]\frac{(1-t^{n+1})(1-t^{2n})(1-t^{2n+3})}{(1-t)^3}=\Hh3{2n}-\Hh3{n-1}-\Hh30,\]
+즉 포함배제가 다항식 전개로 자동으로 나온다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제 4-1] (5점, 단계별 배점은 가정)}]
+같은 색의 공은 구별하지 않으므로 택하는 방법은 파랑, 노랑, 진홍의 개수 $(b,y,r)$로 정해진다. $n=2$이면 파랑 $2$개, 노랑 $3$개, 진홍 $6$개에서 $4$개를 택하므로 $b+y+r=4$, $b\le2$, $y\le3$이다($r\le6$은 저절로 성립). \pts{2점}
+
+개수 제한이 없을 때의 수는 $\Hh34=\C64=15$이다. 이 중 $b\ge3$인 경우는 $(3,1,0),(3,0,1),(4,0,0)$의 $3$가지, $y=4$인 경우는 $(0,4,0)$의 $1$가지이고 둘은 동시에 일어나지 않으므로 $a_2=15-3-1=11$. \pts{3점}
+\end{answer}
+
+\begin{answer}[{[문제 4-2] (10점, 단계별 배점은 가정)}]
+택한 파랑, 노랑, 진홍의 개수를 $b,y,r$라 하면 $a_n$은
+\[b+y+r=2n,\quad 0\le b\le n,\quad 0\le y\le2n-1,\quad 0\le r\le2n+2\]
+의 정수해의 개수이다. $r\le2n<2n+2$이므로 진홍의 조건은 저절로 성립한다. \pts{3점}
+
+제한 없는 음이 아닌 정수해는 $\Hh3{2n}$개이다. 이 중 $b\ge n+1$인 해는 $b'=b-(n+1)$로 놓으면 $b'+y+r=n-1$의 해이므로 $\Hh3{n-1}$개, $y\ge2n$인 해는 $y=2n$, $b=r=0$의 $1$개이다. $b\ge n+1$과 $y=2n$이 동시에 성립하면 $b+y\ge3n+1>2n$이므로 두 경우는 배반이다. \pts{4점}
+
+따라서
+\[a_n=\Hh3{2n}-\Hh3{n-1}-1=\C{2n+2}{2}-\C{n+1}{2}-1=(n+1)(2n+1)-\frac{n(n+1)}2-1=\frac{3n^2+5n}{2}.\] \pts{3점}
+\end{answer}
+
+\begin{answer}[{[문제 4-3] (5점, 단계별 배점은 가정)}]
+$a_n+8n+15=\frac12(3n^2+21n+30)=\frac32(n+2)(n+5)$이므로
+\[\frac1{a_n+8n+15}=\frac{2}{3(n+2)(n+5)}=\frac29\left(\frac1{n+2}-\frac1{n+5}\right).\] \pts{2점}
+
+부분합은
+\[S_N=\frac29\sum_{n=1}^N\left(\frac1{n+2}-\frac1{n+5}\right)=\frac29\left(\frac13+\frac14+\frac15-\frac1{N+3}-\frac1{N+4}-\frac1{N+5}\right)\]
+이고, $N\to\infty$일 때
+\[\sum_{n=1}^\infty\frac1{a_n+8n+15}=\frac29\cdot\frac{47}{60}=\frac{47}{270}.\] \pts{3점}
+\end{answer}

@@ -1,0 +1,139 @@
+\section{인하대학교(의예과) 수시 — 공평한 함수와 순열}\label{sec:p15}
+
+\subsection{기출문제}
+\univhead{인하대학교(의예과) 수시}
+{연속함수, 사잇값 정리, 정적분, 부분적분법, 경우의 수, 귀류법, 함수, 일대일대응}
+{국어, 수학, 영어, 과학탐구(2과목) 중 3개 영역 각 1등급, 과학탐구는 2개 과목 평균 적용}
+{수학(3문항, 8문제)}
+{120분}
+
+\textbf{[문제 3]} (35점) 다음 제시문을 읽고 물음에 답하시오.
+\begin{jesi}
+(가) [곱의 법칙] 두 사건 A, B에서 사건 A가 일어나는 경우의 수가 $m$이고, 그 각각의 경우에 대하여 사건 B가 일어나는 경우의 수가 $n$일 때, 사건 A에 잇달아 사건 B가 일어나는 경우의 수는 $m\times n$이다.
+
+(나) 일대일대응 $f:\{1,2,\dots,n\}\to\{1,2,\dots,n\}$에 대하여 $\sum_{i=1}^nf(i)=\dfrac{n(n+1)}2$이다.
+
+(다) 어떤 명제가 참임을 증명할 때, 명제의 결론을 부정하여 가정한 사실 또는 이미 알려진 사실에 모순이 생김을 보이면 된다. 이처럼 증명하는 방법을 귀류법이라 한다.
+\end{jesi}
+(※) $n$은 $3$ 이상의 정수이다. 한 변의 길이가 $1$인 정$n$각형 $\mathrm P_1\mathrm P_2\cdots\mathrm P_n$의 각 꼭짓점 $\mathrm P_i$ 위에 동전 $R_i$가 놓여있다. 함수 $f:\{1,2,\dots,n\}\to\{1,2,\dots,n\}$에 대하여 다음의 시행을 한다.
+\begin{jesi}
+모든 $1\le i\le n$에 대하여 동전 $R_i$를 정$n$각형 $\mathrm P_1\mathrm P_2\cdots\mathrm P_n$의 둘레를 따라 시계 방향으로 $f(i)$만큼 옮긴다.
+\end{jesi}
+예를 들어, $n=4$일 때, $f(1)=3$, $f(2)=4$, $f(3)=1$, $f(4)=1$이면 동전 $R_1,R_2,R_3,R_4$는 시행 후 각각 $\mathrm P_4,\mathrm P_2,\mathrm P_4,\mathrm P_1$로 이동한다. 함수 $f$가 다음 조건을 만족하면 $f$를 `공평한 함수'라 하자.
+\begin{jesi}
+(조건) 시행 후 정$n$각형 $\mathrm P_1\mathrm P_2\cdots\mathrm P_n$의 각 꼭짓점에는 정확히 하나의 동전이 놓인다.
+\end{jesi}
+예를 들어, $n=4$일 때, $f(1)=2$, $f(2)=4$, $f(3)=1$, $f(4)=1$이면 동전 $R_1,R_2,R_3,R_4$는 시행 후 각각 $\mathrm P_3,\mathrm P_2,\mathrm P_4,\mathrm P_1$로 이동하므로 $f$는 공평한 함수이다.
+
+(3-1) 공평한 함수의 개수를 $n$의 식으로 나타내시오. [10점]
+\solspace[4cm]
+
+(3-2) (a) $f:\{1,2,\dots,n\}\to\{1,2,\dots,n\}$이 공평한 함수이고, 모든 $k=1,2,\dots,n$에 대하여 $f(k)\le n-1$일 때, $g(x)=f(x)+1$로 정의된 함수 $g:\{1,2,\dots,n\}\to\{1,2,\dots,n\}$도 공평한 함수임을 보이시오. [5점]
+\solspace[3cm]
+
+(b) 공평한 함수 $f:\{1,2,\dots,9\}\to\{1,2,\dots,9\}$의 치역이 $\{a,b\}$ $(1\le a<b\le9)$라 하자. $5$ 이상의 자연수 중 $b-a$의 값으로 가능한 것을 모두 찾으시오. [10점]
+\solspace[6cm]
+
+(3-3) $n$이 짝수일 때 공평한 일대일대응 $f$가 존재하지 않음을 보이시오. [10점]
+\solspace[5cm]
+
+\src{2023 수리논술나침반 XV, 35. 인하대학교(의예과) 수시. [문제 1], [문제 2](미적분)는 생략. 원문 (3-2)(a)의 ``함수 $f:\{1,\dots,n\}\to\cdots$''는 문맥상 $g$의 오타}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름 — (3-1)}
+\begin{flow}
+\item $R_i$의 도착 위치는 $i+f(i)$를 $n$으로 나눈 나머지(나머지 $0$은 $\mathrm P_n$)로 정해진다. $f(i)\in\{1,\dots,n\}$이므로 $f(i)$를 바꾸면 도착점이 $n$곳을 \textbf{한 번씩} 지난다.
+\item 공평 $\iff$ 도착 위치들이 모두 다름. $f(1),f(2),\dots$를 차례로 정하면 $n,n-1,\dots,1$가지 $\Rightarrow$ 곱의 법칙 $n!$.
+\end{flow}
+\textbf{논리 흐름 — (3-2)}
+\begin{flow}
+\item (a) $g$로 옮기는 것 $=$ $f$로 옮긴 뒤 모든 동전을 한 칸씩 더 돌린 것(회전). 회전은 겹침을 만들지 않는다. $f(k)\le n-1$은 $g$의 공역 조건을 위한 것.
+\item (b) (a)를 반복하면 치역 $\{a,b\}$를 $\{a+9-b,9\}$로 평행이동할 수 있다(차 $b-a$는 불변). $9$만큼 이동 $=$ 제자리.
+\item 따라서 ``일부는 제자리, 나머지는 $a$칸 이동''이 공평한 경우를 찾으면 된다. 제자리 동전 $R$ 바로 다음 동전 $R'$이 $a$칸 이동한다고 두면 연쇄적으로 $R'_{+a},R'_{+2a},\dots$도 이동해야 한다.
+\item $\gcd(a,9)=1$ ($a=1,2,4$)이면 연쇄가 결국 $\mathrm P_9$의 제자리 동전과 충돌 $\Rightarrow$ 불가능. $a=3$이면 $\{1,4,7\}$만 $3$칸 이동하는 예가 존재 $\Rightarrow$ $b-a=6$.
+\end{flow}
+\textbf{논리 흐름 — (3-3)}
+\begin{flow}
+\item 귀류법: 공평한 일대일대응이 있다고 가정. 각 $i$에 대해 $i+f(i)\equiv(\text{도착 번호})\pmod n$.
+\item 모두 더하면 $\sum i+\sum f(i)\equiv\sum k\pmod n$, 즉 $\sum f(i)=\frac{n(n+1)}2\equiv0\pmod n$.
+\item $n$ 짝수이면 $\frac{n(n+1)}{2}=\frac n2\cdot n+\frac n2\equiv\frac n2\not\equiv0$ $\Rightarrow$ 모순.
+\end{flow}
+
+\textbf{사용 개념}\quad 곱의 법칙, 순열($n!$), 함수(일대일대응), 나머지(합동식), 귀류법, 불변량.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (3-1) 곱의 법칙을 쓰려면 ``\textbf{앞에서 무엇을 정했든 다음 단계의 가짓수가 일정}''함을 말해야 한다. $f(i)$가 $n$개 값을 가지면 도착점도 $n$곳 모두 가능하므로, 이미 쓰인 $i-1$곳을 피하는 방법이 정확히 $n-i+1$가지.
+\item 공평한 함수는 ``도착 위치의 배열''이라는 \textbf{순열}과 일대일 대응한다는 관점으로 설명하면 구술에서 깔끔하다.
+\item (3-2)(b)는 $\mathbb Z_9$에서 $a$를 더하는 연쇄가 \textbf{$\gcd(a,9)$에 따라} 한 바퀴를 다 도는지($a=1,2,4$) 세 칸마다 닫히는지($a=3$)의 문제이다. 존재하는 예는 반드시 구체적으로 제시해야 만점.
+\item (3-3)은 전형적인 \textbf{불변량(합의 나머지)} 논증. 홀수 $n$이면 $f(i)=i$ 같은 예(도착 $2i$)가 존재해 대비가 된다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{thm}{곱의 법칙}{prod-p15}
+단계 $1,2,\dots,k$를 차례로 정할 때, 앞 단계의 선택과 관계없이 단계 $j$의 선택지가 항상 $m_j$가지이면 전체 경우의 수는 $m_1m_2\cdots m_k$이다.\\
+\src{정석 p.7 / 논증 p.7}
+\end{thm}
+
+\begin{defn}{순열}{perm-p15}
+서로 다른 $n$개에서 $r$개를 택하여 일렬로 나열하는 것을 순열이라 하고 그 수는 ${}_n\mathrm P_r=\dfrac{n!}{(n-r)!}$. 특히 집합 $X$ ($|X|=n$)에서 자기 자신으로의 일대일대응의 개수는 $n!$이다.\\
+\src{정석 p.33 / 논증 p.18}
+\end{defn}
+
+\begin{thm}{합동식의 덧셈}{mod-p15}
+$a\equiv b$, $c\equiv d\pmod n$이면 $a+c\equiv b+d\pmod n$. 따라서 $\sum_i x_i\equiv\sum_iy_i\pmod n$ (각 $x_i\equiv y_i$).
+\end{thm}
+\begin{proof}
+$n\mid a-b$, $n\mid c-d$이면 $n\mid(a+c)-(b+d)$.
+\end{proof}
+
+\begin{thm}{$\mathbb Z_n$에서 덧셈의 궤도}{orbit-p15}
+$0,a,2a,3a,\dots$를 $n$으로 나눈 나머지는 주기 $\dfrac{n}{\gcd(a,n)}$으로 반복되며, $\gcd(a,n)$의 배수인 나머지만 모두 지난다.
+\end{thm}
+\begin{proof}
+$ja\equiv0\pmod n\iff\frac{n}{\gcd(a,n)}\mid j$이므로 최소 주기는 $\frac{n}{\gcd(a,n)}$이고, 그 사이의 값들은 서로 다르다. 따라서 $\frac n{\gcd(a,n)}$개의 서로 다른 값(모두 $\gcd(a,n)$의 배수)을 지난다.
+\end{proof}
+\textbf{적용}\quad $n=9$: $a=1,2,4$이면 $\gcd=1$이라 연쇄가 $9$개 꼭짓점을 모두 지나 제자리 동전과 충돌. $a=3$이면 $\{1,4,7\}$처럼 $3$개씩 닫힌 고리가 생긴다.
+
+\subsection{더 알아보기}
+\begin{deeper}{완전 사상(complete mapping)과 라틴 방진}
+(3-3)의 공평한 일대일대응은 군 $\mathbb Z_n$의 \textbf{완전 사상}(또는 orthomorphism)과 같다: 순열 $\sigma$에 대해 $x\mapsto x+\sigma(x)$도 순열. 홀 정리(Hall--Paige, 1955 추측, 2009 증명)에 의해 유한군이 완전 사상을 가질 필요충분조건은 ``실로우 $2$-부분군이 자명하거나 순환군이 아님''이다. $\mathbb Z_n$ ($n$ 짝수)은 실로우 $2$-부분군이 비자명한 순환군이라 완전 사상이 없다 — 이 문제의 결론과 일치한다. 완전 사상은 서로 직교하는 라틴 방진의 구성에 쓰인다.
+\end{deeper}
+
+\begin{deeper}{$n$-퀸 문제와의 관계}
+$n\times n$ 판의 ``토러스(가장자리를 이어 붙인) $n$-퀸 문제''의 해는 $i\mapsto\sigma(i)$와 $i\mapsto\sigma(i)\pm i$가 모두 순열인 $\sigma$이다. 이런 해는 $\gcd(n,6)=1$일 때만 존재한다(폴리아). (3-3)은 그 절반($+$ 방향)만으로도 $n$이 짝수면 불가능함을 보인 것이다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{(3-1) [10점]}]
+동전 $R_i$가 시행 후 놓이는 꼭짓점은 $i+f(i)$를 $n$으로 나눈 나머지 $r$에 대해 $\mathrm P_r$ ($r=0$이면 $\mathrm P_n$)이다. $f(i)$가 $1,2,\dots,n$의 값을 가지면 $i+f(i)$는 연속한 $n$개의 정수이므로 $R_i$의 도착점은 $n$개의 꼭짓점에 하나씩 대응한다. \pts{4점}
+
+$f(1),f(2),\dots,f(n)$을 차례로 정하자. $f(1)$은 $n$가지. $f(1),\dots,f(i-1)$이 정해지면 $R_1,\dots,R_{i-1}$의 도착점 $i-1$곳을 피해야 하므로 $f(i)$는 앞의 선택과 관계없이 $n-i+1$가지이다. 곱의 법칙에 의해 공평한 함수의 개수는 $n\times(n-1)\times\cdots\times1=n!$. \pts{6점}
+\end{answer}
+
+\begin{answer}[{(3-2) (a) [5점]}]
+$f(k)\le n-1$이므로 $g(k)=f(k)+1\in\{2,\dots,n\}$이고 $g$는 $\{1,\dots,n\}$으로의 함수이다. $g$로 시행하면 각 동전은 $f$로 옮긴 위치에서 시계 방향으로 $1$만큼 더 간 곳에 놓인다. $f$로 시행한 뒤 각 꼭짓점에 동전이 하나씩 있으므로, 모든 동전을 한 칸씩 회전해도 각 꼭짓점에 하나씩 놓인다. 따라서 $g$는 공평한 함수이다. \pts{5점}
+\end{answer}
+
+\begin{answer}[{(3-2) (b) [10점]}]
+치역이 $\{a,b\}$인 공평한 함수에 (a)를 $9-b$번 적용하면 치역이 $\{a+9-b,\,9\}$인 공평한 함수를 얻고 차 $b-a$는 변하지 않는다. 따라서 $b=9$, $b-a\ge5$, 즉 $a\in\{1,2,3,4\}$인 경우만 보면 된다. $9$만큼 옮기는 것은 제자리이므로, 일부 동전은 제자리에 있고 나머지(적어도 하나)는 $a$만큼 옮기는 경우이다. \pts{3점}
+
+둘레를 따라 보면 제자리 동전 바로 다음에 $a$만큼 옮기는 동전이 있다. 번호를 회전하여 $f(9)=9$, $f(1)=a$라 하자. $R_1$이 $\mathrm P_{1+a}$로 가므로 $\mathrm P_{1+a}$의 동전은 떠나야 하고 $f(1+a)=a$, 같은 이유로 $f(1+2a)=a,\dots$이다. 즉 $1,1+a,1+2a,\dots$의 동전이 모두 $a$칸씩 이동한다.\\
+$a=1$: $R_8\to\mathrm P_9$, $a=2$: $R_1\to\mathrm P_3\to\cdots$, $R_7\to\mathrm P_9$, $a=4$: $R_1\to\mathrm P_5$, $R_5\to\mathrm P_9$. 모두 제자리에 있는 $R_9$와 $\mathrm P_9$에서 겹치므로 불가능하다. \pts{5점}
+
+$a=3$이면 $f(k)=3$ ($k=1,4,7$), $f(k)=9$ (그 외)는 $R_1\to\mathrm P_4$, $R_4\to\mathrm P_7$, $R_7\to\mathrm P_1$이고 나머지는 제자리이므로 공평한 함수이다. 따라서 가능한 값은 $b-a=6$뿐이다. \pts{2점}
+\end{answer}
+
+\begin{answer}[{(3-3) [10점]}]
+귀류법을 쓴다. $n$이 짝수일 때 공평한 일대일대응 $f$가 존재한다고 가정하자. \pts{1점}
+
+$R_i$의 도착점을 $\mathrm P_{k_i}$라 하면 $i+f(i)-k_i$는 $n$의 배수이다. 공평하므로 $k_1,\dots,k_n$은 $1,\dots,n$의 재배열이다. 모두 더하면
+\[\sum_{i=1}^n(i+f(i)-k_i)=\sum_{i=1}^ni+\sum_{i=1}^nf(i)-\sum_{k=1}^nk=\sum_{i=1}^nf(i)\]
+은 $n$의 배수이다. \pts{5점}
+
+한편 $f$가 일대일대응이므로 제시문 (나)에 의해 $\sum f(i)=\dfrac{n(n+1)}2=\dfrac n2\cdot n+\dfrac n2$이고, 이를 $n$으로 나눈 나머지는 $\dfrac n2$ ($0<\frac n2<n$)이므로 $n$의 배수가 아니다. 모순이므로 공평한 일대일대응은 존재하지 않는다. \pts{4점}
+\end{answer}

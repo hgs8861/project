@@ -1,0 +1,89 @@
+\section{한양대학교(오후1) 수시 — 3선승제 시합 횟수의 기댓값}\label{sec:p24}
+
+\subsection{기출문제}
+\univhead{한양대학교(오후1) 수시}
+{삼각함수의 극한, 정적분과 급수의 합, 확률의 덧셈정리, 곱셈정리, 이산 확률 변수의 기댓값, 타원(장축, 단축), 접선의 방정식, 점과 직선 사이의 거리, 합성함수 미분법, 부분적분법}
+{2022년 수능 면제}
+{수학Ⅰ, 수학Ⅱ, 확률과 통계, 미적분, 기하}
+{90분}
+
+[문제 2] 다음 물음에 답하시오. (50점)
+
+1. 두 팀 $\mathrm A$와 $\mathrm B$가 배구 시합을 반복하여 어느 한 팀이 $3$승을 거두면 우승팀으로 결정된다. 각 시합은 팀 $\mathrm A$가 승리할 확률이 $p$인 독립시행이고 무승부는 없다고 가정할 때, 우승팀이 결정될 때까지 실시한 시합 횟수의 기댓값을 $p$에 대한 식으로 나타내시오.
+\solspace[11cm]
+
+\src{2022 수리논술나침반 XIV, 44. 한양대학교(오후1) 수시. [문제 1](극한), [문제 2]의 2, 3(타원·적분)은 생략. 소문항 배점 비공개}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 시합 횟수 $X\in\{3,4,5\}$. $q=1-p$로 둔다.
+\item 마지막 시합은 우승팀의 승리. $X=n$이면 앞의 $n-1$경기에서 우승팀이 정확히 $2$승.
+\begin{itemize}[label=--,itemsep=0pt,topsep=0pt]
+\item $\Prob(X=3)=p^3+q^3$
+\item $\Prob(X=4)=\C32p^3q+\C32q^3p=3pq(p^2+q^2)$
+\item $\Prob(X=5)=\C42p^3q^2+\C42q^3p^2=6p^2q^2$
+\end{itemize}
+\item $\E(X)=3(p^3+q^3)+12pq(p^2+q^2)+30p^2q^2$. $s=pq$로 두면 $p^3+q^3=1-3s$, $p^2+q^2=1-2s$에서 $\E(X)=3+3s+6s^2$.
+\end{flow}
+
+\textbf{사용 개념}\quad 독립시행의 확률, 이산확률변수의 확률분포와 기댓값, 대칭식의 변형.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 확률분포표를 만들고 $\sum\Prob(X=n)=1$을 확인하면 검산이 된다: $(1-3s)+3s(1-2s)+6s^2=1$.
+\item 최종 답은 $p$의 식으로: $\E(X)=3+3p(1-p)+6p^2(1-p)^2=6p^4-12p^3+3p^2+3p+3$.
+\item 구술 확장: $\E(X)$는 $s=pq\le\frac14$에 대해 증가하므로 $p=\frac12$일 때 최대 $\frac{33}8$, $p\to0$ 또는 $1$이면 $3$에 가까워진다. ``두 팀의 실력이 비슷할수록 시리즈가 길어진다''는 직관과 일치.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{thm}{독립시행의 확률}{indep-p24}
+성공 확률 $p$인 시행을 $n$번 독립적으로 할 때 정확히 $r$번 성공할 확률은 $\C nrp^r(1-p)^{n-r}$이다.\\
+\src{정석 p.126 / 논증 p.64}
+\end{thm}
+
+\begin{defn}{이산확률변수의 기댓값}{ev-p24}
+이산확률변수 $X$의 확률분포가 $\Prob(X=x_i)=p_i$ ($i=1,\dots,n$)일 때
+\[\E(X)=\sum_{i=1}^nx_ip_i.\]
+\src{정석 p.142, 146 / 논증 p.102}
+\end{defn}
+
+\begin{thm}{꼬리확률로 쓰는 기댓값}{tail-p24}
+자연수 값을 갖는 확률변수 $X$에 대하여 $\E(X)=\sum_{k\ge1}\Prob(X\ge k)$.
+\end{thm}
+\begin{proof}
+$\sum_{k\ge1}\Prob(X\ge k)=\sum_{k\ge1}\sum_{n\ge k}\Prob(X=n)=\sum_{n\ge1}\Prob(X=n)\cdot\#\{k:1\le k\le n\}=\sum_nn\Prob(X=n)$.
+\end{proof}
+\noindent 이 문제에서는 $\Prob(X\ge1)=\Prob(X\ge2)=\Prob(X\ge3)=1$, $\Prob(X\ge4)=1-(p^3+q^3)=3s$, $\Prob(X\ge5)=6s^2$이므로 $\E(X)=3+3s+6s^2$이 바로 나온다.
+
+\subsection{더 알아보기}
+\begin{deeper}{$k$선승제의 기댓 시합 수}
+$k$선승제(최대 $2k-1$경기)에서 $p=\frac12$이면
+\[\E(X)=\sum_{n=k}^{2k-1}n\cdot2\C{n-1}{k-1}\left(\frac12\right)^n.\]
+$k$가 커지면 $\E(X)\approx2k-\sqrt{\frac{4k}{\pi}}$이다. 최대 경기 수 $2k-1$보다 대략 $\sqrt k$만큼 짧게 끝난다는 뜻으로, 단순무작위행보가 원점에서 멀어지는 정도($\sqrt n$)와 관련된다.
+\end{deeper}
+
+\begin{deeper}{실제 데이터와의 비교}
+MLB 월드시리즈(7전 4선승제)에서 $p=\frac12$로 가정하면 $7$차전까지 갈 확률은 $\C63/2^6=\frac{5}{16}\approx0.31$이다. 실제 기록과 비교해 차이가 있다면 ``각 경기가 독립이고 승률이 일정하다''는 가정을 의심해 볼 수 있다. 이렇게 확률 모형을 실제 자료와 비교하는 것은 통계적 검정(적합도 검정)의 출발점이다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제 2]} 1. (배점 비공개, 15점 가정)]
+진행한 시합 횟수를 확률변수 $X$라 하고 $q=1-p$라 하자. 어느 한 팀이 $3$승을 하면 끝나므로 $X$의 값은 $3,4,5$이다. $X=n$이면 $n$번째 시합은 우승팀이 이기고, 앞의 $n-1$번의 시합에서 우승팀이 정확히 $2$번 이긴다. 각 시합은 독립이므로 \pts{3점}
+\[\Prob(X=3)=p^3+q^3,\quad \Prob(X=4)=\C32p^2q\cdot p+\C32q^2p\cdot q=3pq(p^2+q^2),\]
+\[\Prob(X=5)=\C42p^2q^2\cdot p+\C42q^2p^2\cdot q=6p^2q^2(p+q)=6p^2q^2.\]
+\pts{6점}
+따라서
+\[\E(X)=3(p^3+q^3)+12pq(p^2+q^2)+30p^2q^2.\]
+$p+q=1$이므로 $s=pq$라 하면 $p^2+q^2=1-2s$, $p^3+q^3=(p+q)^3-3pq(p+q)=1-3s$이고
+\[\E(X)=3(1-3s)+12s(1-2s)+30s^2=3+3s+6s^2.\]
+\pts{4점}
+즉, 구하는 기댓값은
+\[\E(X)=3+3p(1-p)+6p^2(1-p)^2=6p^4-12p^3+3p^2+3p+3.\]
+\pts{2점}
+\end{answer}

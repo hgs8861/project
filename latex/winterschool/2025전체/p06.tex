@@ -1,0 +1,97 @@
+\section{고려대학교(자연계) 모의 — 비복원추출의 대칭성과 기댓값의 선형성}\label{sec:p06}
+
+\subsection{기출문제}
+\univhead{고려대학교(자연계) 모의}
+{사인법칙과 코사인법칙, 함수의 극한, 미분가능성과 연속성, 접선의 방정식, 함수의 증가와 감소, 극대와 극소, 함수의 그래프의 개형, 삼각함수의 덧셈정리, 삼각함수의 극한, 정적분과 급수의 합의 관계, 확률의 덧셈정리, 이산확률변수의 기댓값과 표준편차, 벡터, 위치벡터, 평면벡터와 좌표의 대응, 벡터의 내적}
+{국어, 수학, 영어, 탐구(1과목) 4개 영역 등급의 합이 8 이내 및 한국사 4등급 이내}
+{수학(4문항, 10문제)}
+{80분}
+
+\begin{jesi}
+\textbf{[문항 4]} 다음 글을 읽고 물음에 답하시오. (15점)
+
+상금 당첨 행사에서 진홍색 공 $4$개와 파란색 공 $5$개가 든 상자가 준비되어 있다. 네 번의 공을 뽑을 기회가 주어진다. 뽑은 공은 다시 상자에 넣지 않는다.
+\end{jesi}
+
+4-1) 네 번째 기회에서 진홍색 공을 뽑을 확률을 구하고, 그 이유를 설명하시오. (6점)
+\solspace[6cm]
+
+4-2) 첫 번째 기회에서 진홍색 공을 뽑는 경우 $100$만 원, 네 번째 기회에서 진홍색 공을 뽑는 경우 $200$만 원의 상금을 준다. 상자에서 공을 네 번 뽑았을 때 얻게 되는 총상금액을 확률변수 $X$라고 하자. 이때 $X$의 기댓값을 구하고, 그 이유를 설명하시오. (예를 들어, 첫 번째와 네 번째 기회 둘 다 진홍색 공을 뽑으면 상금은 $300$만 원이다.) (9점)
+\solspace[8cm]
+
+\src{2025 수리논술나침반 XVII, 13. 고려대학교(자연계) 모의. [문항 1]$\sim$[문항 3](미분가능성·삼차함수·벡터)은 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름} — 4-1
+\begin{flow}
+\item 공 $9$개에 번호를 붙이면 네 번 뽑는 결과는 ${}_9\mathrm P_4$가지로 모두 같은 확률.
+\item 네 번째가 진홍색: 네 번째 자리에 진홍색 $4$가지, 나머지 세 자리에 남은 $8$개 중 ${}_8\mathrm P_3$가지.
+\item $\dfrac{4\times{}_8\mathrm P_3}{{}_9\mathrm P_4}=\dfrac49$ — 첫 번째에 뽑을 확률과 같다(대칭성).
+\end{flow}
+\textbf{논리 흐름} — 4-2
+\begin{flow}
+\item $X$의 값은 $0,100,200,300$. 각 확률을 곱셈정리(또는 개수)로 구한다: $\mathrm P(X=100)=\mathrm P(X=200)=\frac{20}{72}$, $\mathrm P(X=300)=\frac{12}{72}$.
+\item $\E(X)=100\cdot\frac{20}{72}+200\cdot\frac{20}{72}+300\cdot\frac{12}{72}=\frac{400}{3}$ (만 원).
+\item (검산) $X=100I_1+200I_4$ ($I_k$: $k$번째가 진홍색이면 $1$)로 쓰면 $\E(X)=100\cdot\frac49+200\cdot\frac49=\frac{400}3$.
+\end{flow}
+
+\textbf{사용 개념}\quad 순열, 수학적 확률, 비복원추출에서의 대칭성, 확률의 곱셈정리, 이산확률변수의 기댓값, 기댓값의 선형성.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 4-1에서 ``답이 $\frac49$로 첫 번째와 같은 이유''를 묻는 구술 질문이 자주 나온다. 공을 모두 일렬로 늘어놓는 무작위 순열로 보면 네 번째 자리에 어떤 공이 올 확률도 $\frac19$로 같다는 설명이 가장 깔끔하다.
+\item 4-2는 확률분포 표를 그리는 방법(대학 답안)과 지시확률변수의 합으로 쓰는 방법이 있다. 후자는 $I_1$, $I_4$가 독립이 아니어도 $\E(I_1+I_4)=\E(I_1)+\E(I_4)$가 성립한다는 점을 강조하면 좋다.
+\item $\mathrm P(X=0)=\frac{5\cdot4}{9\cdot8}=\frac{20}{72}$을 함께 구해 합이 $1$인지 확인하는 습관.
+\item 단위(만 원)를 답에 쓴다: $\frac{400}{3}$만 원 $\approx1{,}333{,}333$원.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{순열}{perm-p06}
+서로 다른 $n$개에서 $r$개를 택하여 일렬로 나열하는 순열의 수는 ${}_n\mathrm P_r=n(n-1)\cdots(n-r+1)=\dfrac{n!}{(n-r)!}$.\\
+\src{정석 p.33 / 논증 p.18}
+\end{defn}
+
+\begin{defn}{이산확률변수의 기댓값}{ex-p06}
+확률변수 $X$가 값 $x_1,\dots,x_n$을 확률 $p_1,\dots,p_n$으로 가질 때 $\E(X)=\sum_{i=1}^n x_ip_i$.\\
+\src{정석 p.146 / 논증 p.102}
+\end{defn}
+
+\begin{thm}{기댓값의 선형성}{lin-p06}
+두 확률변수 $X,Y$와 상수 $a,b$에 대하여 $\E(aX+bY)=a\E(X)+b\E(Y)$. $X,Y$가 독립일 필요는 없다.\\
+\src{정석 p.146 / 논증 p.102}
+\end{thm}
+\begin{proof}
+같은 표본공간의 근원사건 $\omega$의 확률을 $p(\omega)$라 하면 $\E(aX+bY)=\sum_\omega(aX(\omega)+bY(\omega))p(\omega)=a\sum_\omega X(\omega)p(\omega)+b\sum_\omega Y(\omega)p(\omega)$.
+\end{proof}
+
+\subsection{더 알아보기}
+\begin{deeper}{교환가능성(exchangeability)}
+비복원추출에서 $k$번째 공의 색의 분포는 $k$와 무관하다. 더 강하게, $(\text{1번째},\text{4번째})$의 결합분포는 $(\text{1번째},\text{2번째})$의 결합분포와 같다. 그래서
+\[\mathrm P(X=300)=\mathrm P(\text{1번째, 4번째 모두 진홍})=\frac49\cdot\frac38=\frac{12}{72}\]
+을 ``처음 두 번 연속 진홍''처럼 계산해도 된다. 이 성질이 초기하분포의 평균 $n\cdot\frac{K}{N}$을 쉽게 얻게 해 준다: $n$번 중 진홍색 개수의 기댓값은 $\sum\E(I_k)=n\cdot\frac{4}{9}$.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문항 4] 4-1 (6점, 단계별 배점은 가정)}]
+$9$개의 공을 모두 구별하면 네 번 뽑는 결과는 ${}_9\mathrm P_4=9\times8\times7\times6$가지이고, 각 결과가 일어날 가능성은 같다. \pts{2점}
+
+네 번째에 진홍색 공을 뽑는 결과는 네 번째 공을 진홍색 $4$개 중에서 고르고, 첫째$\sim$셋째 공을 나머지 $8$개 중에서 순서대로 고르는 ${}_8\mathrm P_3=8\times7\times6$가지를 곱한 수이므로
+\[\frac{4\times8\times7\times6}{9\times8\times7\times6}=\frac49.\] \pts{4점}
+\end{answer}
+
+\begin{answer}[{[문항 4] 4-2 (9점, 단계별 배점은 가정)}]
+$X$가 가질 수 있는 값은 $0,100,200,300$ (만 원)이다. 4-1과 같은 방법으로
+\begin{align*}
+\mathrm P(X=100)&=\mathrm P(\text{첫째 진홍, 넷째 파랑})=\frac{4\times7\times6\times5}{9\times8\times7\times6}=\frac{20}{72},\\
+\mathrm P(X=200)&=\mathrm P(\text{첫째 파랑, 넷째 진홍})=\frac{5\times7\times6\times4}{9\times8\times7\times6}=\frac{20}{72},\\
+\mathrm P(X=300)&=\mathrm P(\text{첫째 진홍, 넷째 진홍})=\frac{4\times7\times6\times3}{9\times8\times7\times6}=\frac{12}{72}
+\end{align*}
+이다. (이때 $\mathrm P(X=0)=\frac{5\times7\times6\times4}{9\times8\times7\times6}=\frac{20}{72}$이고 합은 $1$이다.) \pts{6점}
+
+따라서
+\[\E(X)=100\times\frac{20}{72}+200\times\frac{20}{72}+300\times\frac{12}{72}=\frac{9600}{72}=\frac{400}{3}\ (\text{만 원}).\] \pts{3점}
+\end{answer}

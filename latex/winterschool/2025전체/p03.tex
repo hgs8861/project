@@ -1,0 +1,139 @@
+\section{경북대학교(자연계열Ⅰ) 모의 — 짝짓기의 수와 $\ln n!$의 크기}\label{sec:p03}
+
+\subsection{기출문제}
+\univhead{경북대학교(자연계열Ⅰ) 모의}
+{경우의 수, 정적분, 수열의 극한, 미분법, 그래프의 개형}
+{없음 (단, 간호학과 국어, 수학, 영어, 사탐(1과목)/과탐(1과목) 중 3개영역 등급 합 6이내)}
+{수학(2문항, 7문제), 교과목 통합(2문항, 5문제)}
+{100분}
+
+\begin{jesi}
+\textbf{[문항 1]} 다음 글을 읽고 물음에 답하시오.
+
+(가) 계승 $n!=n\times(n-1)\times(n-2)\times\cdots\times3\times2\times1$, $0!=1$\\
+(1) 서로 다른 $n$개에서 $r$개를 택하는 순열의 수는 ${}_n\mathrm{P}_r=\dfrac{n!}{(n-r)!}$ (단, $0\le r\le n$)\\
+(2) 서로 다른 $n$개에서 $r$개를 택하는 조합의 수는 $\C nr=\dfrac{n!}{r!\,(n-r)!}$ (단, $0\le r\le n$)
+
+(나) $\displaystyle\int\ln x\,dx=x\ln x-x+C$ (단, $C$는 적분상수)
+
+(다) 두 수열 $\{a_n\}$, $\{b_n\}$이 각각 수렴하고 $\lim\limits_{n\to\infty}a_n=\alpha$, $\lim\limits_{n\to\infty}b_n=\beta$일 때, 수열 $\{c_n\}$이 모든 자연수 $n$에 대하여 $a_n\le c_n\le b_n$이고 $\alpha=\beta$이면 수열 $\{c_n\}$은 수렴하고 $\lim\limits_{n\to\infty}c_n=\alpha$
+\end{jesi}
+
+※ 모든 문항에서 풀이 과정을 반드시 기술하시오.
+
+자연수 $n$에 대하여 집합 $X=\{x\mid 1\le x\le 2n,\ x\text{는 자연수}\}$라 할 때, 다음 조건을 만족시키는 일대일 대응 $f:X\to X$의 개수를 $a_n$이라 하자.
+\begin{center}
+모든 $x\in X$에 대하여, $f(x)\ne x$이고 $(f\circ f)(x)=x$이다.
+\end{center}
+다음 물음에 답하시오.
+
+1-1) $a_2,\ a_3,\ a_4$의 값을 각각 구하시오. (30점)
+\solspace[6cm]
+
+1-2) 모든 자연수 $n$에 대하여, 다음의 부등식이 성립함을 보이시오. (30점)
+\[\int_1^n\ln x\,dx\le\ln(n!)\]
+\solspace[5cm]
+
+1-3) 두 수열 $\{b_n\}$, $\{c_n\}$이 모든 자연수 $n$에 대하여
+\[b_n=\frac{(2n)!}{2^n a_n}\ \text{이고}\ \sqrt{\frac{n!}{3^n}}\le c_n\le\sqrt{n!\,3^n}\]
+일 때, $\lim\limits_{n\to\infty}\dfrac{\ln c_n}{\ln b_n}$의 값을 구하시오. (60점)
+\solspace[7cm]
+
+\src{2025 수리논술나침반 XVII, 05. 경북대학교(자연계열Ⅰ) 모의. [문항 2](미분법·그래프)와 교과목 통합 문항은 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름} — 1-1
+\begin{flow}
+\item $f(k)=l$이면 $f(l)=f(f(k))=k$이고 $k\ne l$ $\Rightarrow$ $X$의 원소가 $\{k,l\}$ 꼴의 쌍으로 나뉜다.
+\item 역으로 $X$를 $2$개씩 $n$쌍으로 나누면 ``짝에게 보내는'' 함수가 조건을 만족한다 $\Rightarrow$ $a_n$ = $2n$개를 $2$개씩 짝짓는 방법의 수.
+\item 짝을 순서 있게 뽑은 뒤 쌍의 순서를 지운다: $a_n=\dfrac{\C{2n}{2}\C{2n-2}{2}\cdots\C22}{n!}=\dfrac{(2n)!}{2^n n!}$.
+\item $a_2=3$, $a_3=15$, $a_4=105$.
+\end{flow}
+\textbf{논리 흐름} — 1-2, 1-3
+\begin{flow}
+\item 1-2: $\ln x$는 증가함수이므로 $[k,k+1]$에서 $\ln x\le\ln(k+1)$, 적분해서 더하면 $\int_1^n\ln x\,dx\le\sum_{k=2}^n\ln k=\ln n!$.
+\item 1-3: $a_n=\frac{(2n)!}{2^nn!}$이므로 $b_n=n!$.
+\item $\ln c_n$을 $\frac12\ln n!\pm\frac n2\ln3$으로 끼우고 $\ln b_n=\ln n!$으로 나눈다.
+\item 1-2와 (나)에서 $\ln n!\ge n\ln n-n+1$ $\Rightarrow$ $\frac{n\ln3}{2\ln n!}\to0$ $\Rightarrow$ 극한 $\frac12$ (조임 정리).
+\end{flow}
+
+\textbf{사용 개념}\quad 일대일 대응, 조합, 분할(짝짓기)의 수와 나눗셈 원리, 정적분과 급수의 대소, 조임 정리.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 1-1은 ``$f$ $\leftrightarrow$ 짝짓기''가 \textbf{일대일 대응}임을 양방향으로 쓰는 것이 핵심이다. 대학 답안은 한 방향만 써 있으니 ``역으로 짝짓기가 주어지면 $f$가 하나 정해진다''를 덧붙이자.
+\item $n!$으로 나누는 이유(쌍들 사이의 순서를 지움)를 말로 설명해야 한다. 다른 계산: $1$의 짝을 고르는 $2n-1$가지, 남은 것 중 가장 작은 수의 짝 $2n-3$가지, … $\Rightarrow a_n=(2n-1)(2n-3)\cdots3\cdot1$.
+\item 1-3에서 $n=1$이면 $\ln b_1=0$이라 식이 정의되지 않는다. 극한에는 영향이 없지만 ``$n\ge2$에서''라고 밝히면 깔끔하다.
+\item 대학 예시답안 1-1의 마지막 식은 $a_4$인데 $a_3$로 오타가 나 있다. 채점 기준표의 $\sum_{k=1}^{\infty}$도 $\sum_{k=1}^{n}$의 오타이다.
+\item 검산: $n=1,\dots,4$에 대해 조건을 만족하는 순열을 전수 조사하여 $1,3,15,105$를 확인했다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{조합}{comb-p03}
+서로 다른 $n$개에서 순서를 생각하지 않고 $r$개를 택하는 것을 조합이라 하고, 그 수는 $\C nr=\dfrac{{}_n\mathrm P_r}{r!}=\dfrac{n!}{r!(n-r)!}$이다.\\
+\src{정석 p.40 / 논증 p.26}
+\end{defn}
+
+\begin{thm}{분할(조 나누기)의 수}{part-p03}
+서로 다른 $2n$개를 $2$개씩 $n$개의 조로 나누는 방법의 수는
+\[\frac{\C{2n}{2}\C{2n-2}{2}\cdots\C22}{n!}=\frac{(2n)!}{2^n\,n!}=(2n-1)(2n-3)\cdots3\cdot1.\]
+일반적으로 크기가 같은 조가 $k$개 있으면 $k!$로 나눈다.\\
+\src{정석 p.40 / 논증 p.26}
+\end{thm}
+\begin{proof}
+조에 이름(제$1$조, …, 제$n$조)을 붙이면 $\C{2n}2\C{2n-2}2\cdots\C22=\frac{(2n)!}{2^n}$가지이다. 이름을 지우면 같은 분할이 조 이름의 순열 $n!$가지만큼 겹쳐 세어지므로 $n!$로 나눈다.
+\end{proof}
+
+\begin{thm}{정적분과 합의 대소}{intsum-p03}
+$f$가 $[1,n]$에서 증가하는 연속함수이면
+\[\sum_{k=1}^{n-1}f(k)\le\int_1^n f(x)\,dx\le\sum_{k=2}^{n}f(k).\]
+\src{정석(미적분) — 정적분의 활용}
+\end{thm}
+\begin{proof}
+$k\le x\le k+1$에서 $f(k)\le f(x)\le f(k+1)$이므로 적분하면 $f(k)\le\int_k^{k+1}f\le f(k+1)$. $k=1,\dots,n-1$에 대하여 더한다.
+\end{proof}
+
+\subsection{더 알아보기}
+\begin{deeper}{완전순열과 대합(involution)}
+$f\circ f=\mathrm{id}$인 전단사를 대합이라 한다. 고정점이 없는 대합은 짝짓기와 같고, 그 수 $(2n-1)!!$은 표준정규분포의 $2n$차 적률 $\E(Z^{2n})$과도 같다(이세를리스 정리). 고정점을 허용하면 대합의 수 $t_m$은 $t_m=t_{m-1}+(m-1)t_{m-2}$를 만족한다: 원소 $m$이 고정점이거나, 나머지 $m-1$개 중 하나와 짝을 이룬다.
+\end{deeper}
+
+\begin{deeper}{스털링 공식}
+1-2의 방법을 양쪽으로 쓰면 $n\ln n-n+1\le\ln n!\le(n+1)\ln(n+1)-n$이므로 $\ln n!\sim n\ln n$이다. 더 정밀하게는
+\[n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n\]
+(스털링 공식). 1-3의 핵심은 $\ln n!$이 $n\ln n$ 크기로 자라 $n\ln3$보다 ``한 단계 빠르다''는 것이다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문항 1] 1-1 (30점, 대학 채점 기준)}]
+조건을 만족하는 $f$와 $k\in X$에 대하여 $f(k)=l$이라 하면 $f(k)\ne k$에서 $l\ne k$이고, $f(l)=f(f(k))=k$이다. 따라서 $X$는 $f$에 의해 서로 바꾸어지는 $2$개짜리 쌍 $\{k,l\}$ $n$개로 나뉜다. 역으로 $X$를 $2$개씩 $n$쌍으로 나누고 각 원소를 그 짝에 대응시키면 조건을 만족하는 일대일 대응이 하나 정해진다. 따라서 $a_n$은 $2n$개의 원소를 $2$개씩 짝짓는 방법의 수와 같다.
+
+쌍에 순서를 붙여 뽑으면 $\C{2n}2\C{2n-2}2\cdots\C22$가지이고, 같은 짝짓기가 쌍의 순서 $n!$가지만큼 겹치므로
+\[a_2=\frac{\C42\C22}{2!}=3,\quad a_3=\frac{\C62\C42\C22}{3!}=15,\quad a_4=\frac{\C82\C62\C42\C22}{4!}=105.\] \pts{각 10점}
+\end{answer}
+
+\begin{answer}[{[문항 1] 1-2 (30점, 대학 채점 기준)}]
+$\ln(n!)=\ln1+\ln2+\cdots+\ln n=\sum_{k=1}^n\ln k$이다. \pts{15점}
+
+$y=\ln x$는 증가함수이므로 $k\le x\le k+1$에서 $\ln x\le\ln(k+1)$이고, 양변을 적분하면 $\int_k^{k+1}\ln x\,dx\le\ln(k+1)$이다. $k=1,2,\dots,n-1$에 대하여 더하면
+\[\int_1^n\ln x\,dx\le\sum_{k=2}^n\ln k=\sum_{k=1}^n\ln k=\ln(n!).\]
+($n=1$이면 양변이 모두 $0$이다.) \pts{15점}
+\end{answer}
+
+\begin{answer}[{[문항 1] 1-3 (60점, 대학 채점 기준)}]
+1-1에서 $a_n=\dfrac{\C{2n}2\cdots\C22}{n!}=\dfrac{(2n)!}{2^n\,n!}$이므로 $b_n=\dfrac{(2n)!}{2^na_n}=n!$이다. \pts{20점}
+
+$n\ge2$이면 $\ln b_n=\ln n!>0$이고, 주어진 부등식의 각 변에 로그를 취하여 $\ln n!$으로 나누면
+\[\frac12-\frac{n\ln3}{2\ln n!}\le\frac{\ln c_n}{\ln b_n}\le\frac12+\frac{n\ln3}{2\ln n!}.\] \pts{10점}
+
+1-2와 (나)에서 $\ln n!\ge\int_1^n\ln x\,dx=n\ln n-n+1$이므로 $n\ge3$일 때
+\[0\le\frac{n\ln3}{2\ln n!}\le\frac{n\ln3}{2(n\ln n-n+1)}=\frac{\ln3}{2\left(\ln n-1+\frac1n\right)}\]
+이고 우변은 $0$으로 수렴하므로 (다)에 의해 $\lim\limits_{n\to\infty}\dfrac{n\ln3}{2\ln n!}=0$이다. \pts{부등식 10점, 극한 5점}
+
+따라서 양 끝 변은 모두 $\frac12$로 수렴하고, (다)에 의해
+\[\lim_{n\to\infty}\frac{\ln c_n}{\ln b_n}=\frac12.\] \pts{양 끝 극한 각 5점, 답 5점}
+\end{answer}

@@ -1,0 +1,117 @@
+% =====================================================================
+%  광주과학고 2학년 겨울 방과후 — 확률과 통계 수리논술 학습지 (2025 전체본)
+%  출처: 2025 수리논술나침반 XVII (서울대·KAIST 제외)
+%  컴파일: xelatex 2회
+% =====================================================================
+\documentclass[10.5pt,a4paper]{article}
+
+% ---------- 한글 / 글꼴 ----------
+\usepackage{kotex}
+\setmainhangulfont{NanumMyeongjo}[BoldFont=NanumMyeongjo Bold,ItalicFont=NanumMyeongjo,ItalicFeatures={FakeSlant=0.15}]
+\setsanshangulfont{NanumGothic}[BoldFont=NanumGothic Bold,ItalicFont=NanumGothic,ItalicFeatures={FakeSlant=0.15}]
+\setmainfont{TeX Gyre Termes}
+
+% ---------- 패키지 ----------
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,multirow,tabularx,longtable}
+\usepackage{enumitem}
+\usepackage[a4paper,margin=20mm,top=24mm,bottom=22mm,headsep=8mm]{geometry}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!60!black}
+
+\linespread{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---------- 색 ----------
+\definecolor{defblue}{RGB}{33,90,160}
+\definecolor{thmorange}{RGB}{200,100,20}
+\definecolor{secgreen}{RGB}{20,120,90}
+\definecolor{ansgray}{RGB}{90,90,90}
+\definecolor{deepviolet}{RGB}{110,60,150}
+\definecolor{notered}{RGB}{180,40,40}
+
+% ---------- 머리말/꼬리말 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily 광주과학고 2학년 겨울 방과후 \textbar\ 확률과 통계 수리논술}
+\fancyhead[R]{\small\sffamily 2025 수리논술나침반 XVII}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 제목 서식 ----------
+\renewcommand{\thesection}{\ifnum\value{section}<10 0\fi\arabic{section}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{secgreen}}{\thesection.}{0.5em}{}[\vspace{-2pt}{\color{secgreen}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\sffamily\bfseries}{\color{secgreen}\thesubsection}{0.6em}{}
+\renewcommand{\thesubsection}{\arabic{subsection}.}
+\titlespacing*{\section}{0pt}{6pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% ---------- 박스 ----------
+\tcbuselibrary{theorems,breakable,skins}
+
+\newtcbtheorem[number within=section]{defn}{정의}{%
+  enhanced,breakable,colback=defblue!5,colframe=defblue,
+  fonttitle=\sffamily\bfseries,coltitle=white,
+  separator sign={\ \textbar},description delimiters none,
+  arc=2pt,boxrule=0.8pt,left=6pt,right=6pt,top=4pt,bottom=4pt}{def}
+
+\newtcbtheorem[use counter from=defn]{thm}{정리}{%
+  enhanced,breakable,colback=thmorange!6,colframe=thmorange,
+  fonttitle=\sffamily\bfseries,coltitle=white,
+  separator sign={\ \textbar},description delimiters none,
+  arc=2pt,boxrule=0.8pt,left=6pt,right=6pt,top=4pt,bottom=4pt}{thm}
+
+% 제시문: 원본(한글 파일)의 표 테두리 형식 — 색 없음
+\newtcolorbox{jesi}{enhanced,breakable,colback=white,colframe=black,
+  boxrule=0.5pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+\newtcolorbox{answer}[1][]{enhanced,breakable,colback=white,colframe=ansgray,
+  boxrule=0.6pt,arc=0pt,left=10pt,right=10pt,top=6pt,bottom=6pt,
+  title={\sffamily\bfseries 예시 답안 #1},fonttitle=\normalsize,
+  colbacktitle=ansgray!15,coltitle=black,
+  borderline west={3pt}{0pt}{ansgray}}
+
+\newtcolorbox{deeper}[1]{enhanced,breakable,colback=deepviolet!4,colframe=deepviolet,
+  boxrule=0.6pt,arc=2pt,title={\sffamily\bfseries 더 알아보기 \textbar\ #1},
+  fonttitle=\normalsize,coltitle=white,left=6pt,right=6pt}
+
+\newtcolorbox{point}{enhanced,breakable,colback=notered!4,colframe=notered!70,
+  boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+\renewcommand{\proofname}{\sffamily\bfseries 증명}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---------- 원본 형식 명령 ----------
+% 대학 머리 + 정보표 (원본: 핵심개념 및 용어 / 수능 최저기준 / 출제 분야 / 시험 시간)
+\newcommand{\univhead}[5]{%
+  \begin{center}{\large\bfseries #1}\end{center}\vspace{-6pt}
+  {\small\renewcommand{\arraystretch}{1.35}
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{25mm}|X|}\hline
+  핵심개념 및 용어 & #2\\\hline
+  수능 최저기준 & #3\\\hline
+  출제 분야 & #4\\\hline
+  시험 시간 & #5\\\hline
+  \end{tabularx}}\par\medskip}
+% 풀이 공간
+\newcommand{\solspace}[1][5.5cm]{\par\vspace{\dimexpr#1\relax minus \dimexpr#1*6/10\relax}\par}
+% 배점 표시 (예시 답안)
+\newcommand{\pts}[1]{\hfill{\sffamily\small\color{notered}[#1]}}
+% 출처
+\newcommand{\src}[1]{{\small\color{gray}\sffamily[#1]}}
+% 논리 흐름 (모든 문항 공통 형식: 번호 목록)
+\newenvironment{flow}{\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},itemsep=1pt,topsep=2pt]}{\end{enumerate}}
+
+% ---------- 기호 ----------
+\newcommand{\Prob}{\mathrm{P}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\C}[2]{{}_{#1}\mathrm{C}_{#2}}
+\newcommand{\Hh}[2]{{}_{#1}\mathrm{H}_{#2}}
+

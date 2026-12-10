@@ -1,0 +1,75 @@
+\section{한양대학교(오전) 수시 — 홀짝 조건을 만족하는 함수의 개수와 그 합}\label{sec:p19}
+
+\subsection{기출문제}
+\univhead{한양대학교(오전) 수시}
+{사인법칙, 코사인법칙, 곱의 법칙, 사인 함수, 정적분, 수열의 합, 삼각함수와 지수함수의 미분, 도함수, 극한값, 이계도함수, 속력, 가속도}
+{전체(의예과 제외): 국어, 수학, 영어, 탐구(상위 1개 과목) 중 3개 영역 등급합 7 이내 / 의예과: 국어, 수학, 영어, 탐구(2개과목 평균) 중 3개 영역 등급합 4 이내}
+{수학(2문항, 6문제)}
+{90분}
+
+\begin{jesi}
+\textbf{[문제 1]} 다음 물음에 답하시오. (50점)
+
+2. 자연수 $n$에 대하여 집합 $X=\{a,\ b,\ c\}$에서 집합 $Y=\{y\mid y\text{는 }n\text{ 이하의 자연수}\}$로의 함수 $f$ 중에서 다음 조건을 만족시키는 것의 개수를 $a_n$이라 하자.
+\begin{center}\fbox{$f(a)$는 홀수 또는 $f(b)$는 짝수이다.}\end{center}
+$S_n=\displaystyle\sum_{k=1}^na_k$라 할 때 $\dfrac{S_9-S_1}{S_{12}}$의 값을 구하시오.
+\end{jesi}
+\solspace[12cm]
+
+\src{2026 수리논술나침반 XVIII, 39. 한양대학교(오전) 수시. [문제 1]의 1, 3번과 [문제 2]는 생략. 배점은 대학 채점 기준(15점)}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 여사건: ``$f(a)$는 홀수 또는 $f(b)$는 짝수''의 부정은 ``$f(a)$는 짝수 그리고 $f(b)$는 홀수''.
+\item 전체 $n^3$, 여사건은 (짝수 개수)$\times$(홀수 개수)$\times n$ (곱의 법칙, $f(c)$는 자유).
+\item $n=2k-1$: 홀수 $k$, 짝수 $k-1$ $\Rightarrow a_n=(2k-1)^3-(k-1)k(2k-1)=6k^3-9k^2+5k-1$.\\ $n=2k$: 홀·짝 각 $k$ $\Rightarrow a_n=8k^3-2k^3=6k^3$.
+\item 짝지어 더하기: $a_{2k-1}+a_{2k}=12k^3-9k^2+5k-1$.
+\item $S_{12}=\sum_{k=1}^6(\cdots)=4572$, $S_9=\sum_{k=1}^5(\cdots)-a_{10}=2275-750=1525$, $S_1=1$.
+\item $\frac{1524}{4572}=\frac13$.
+\end{flow}
+
+\textbf{사용 개념}\quad 함수의 개수(중복순열), 곱의 법칙, 여사건(드모르간), 홀짝에 따른 경우 나누기, 거듭제곱의 합.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``또는'' 조건은 여사건으로 바꾸면 ``그리고''가 되어 곱의 법칙 한 번으로 끝난다. 드모르간 법칙을 쓴다는 한 줄을 반드시 쓴다.
+\item $f(c)$는 조건과 무관하므로 $n$가지. 빠뜨리기 쉬운 곳.
+\item $S_9$처럼 홀수 번째에서 끝나는 합은 ``짝 하나를 더 넣고 빼기'' ($-a_{10}$)로 처리하면 공식 하나로 계산할 수 있다.
+\item 검산: $n=1\sim12$에서 함수를 전수 조사하여 $S_9=1525$, $S_{12}=4572$, 답 $\frac13$을 확인했다. 대학 예시답안과 일치.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{thm}{함수의 개수}{func-p19}
+$n(X)=r$, $n(Y)=n$일 때 $X$에서 $Y$로의 함수의 개수는 ${}_n\Pi_r=n^r$, 일대일함수의 개수는 ${}_n\mathrm P_r$ ($r\le n$)이다.\\
+\src{정석 p.50 / 논증 p.28}
+\end{thm}
+
+\begin{thm}{드모르간 법칙과 여사건}{dm-p19}
+$(A\cup B)^C=A^C\cap B^C$이므로 $n(A\cup B)=n(U)-n(A^C\cap B^C)$.\\
+\src{정석 p.22 / 논증 p.14}
+\end{thm}
+
+\begin{thm}{$1$부터 $n$까지의 홀수·짝수의 개수}{parity-p19}
+$1\le y\le n$인 자연수 중 홀수는 $\left\lceil\frac n2\right\rceil$개, 짝수는 $\left\lfloor\frac n2\right\rfloor$개이다.
+\end{thm}
+
+\subsection{더 알아보기}
+\begin{deeper}{확률로 보면}
+$f$를 임의로 택할 때 조건을 만족할 확률은 $\frac{a_n}{n^3}=1-\frac{\lfloor n/2\rfloor\lceil n/2\rceil}{n^2}$이고 $n\to\infty$이면 $1-\frac14=\frac34$이다. ``$f(a)$가 홀수''와 ``$f(b)$가 짝수''는 독립이므로 덧셈정리로 $\frac12+\frac12-\frac14=\frac34$로도 얻는다. 큰 $n$에서 $a_n\approx\frac34n^3$이고 $S_n\approx\frac{3}{16}n^4$이므로 $\frac{S_9-S_1}{S_{12}}\approx\left(\frac{9}{12}\right)^4\approx0.32$, 정확한 답 $\frac13$과 가깝다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제 1]-2 (15점, 단계별 배점은 대학 채점 기준)}]
+$X$에서 $Y$로의 함수는 모두 $n^3$개이다. 조건 ``$f(a)$는 홀수 또는 $f(b)$는 짝수''의 부정은 드모르간 법칙에 의해 ``$f(a)$는 짝수이고 $f(b)$는 홀수''이다. 이런 함수는 $f(a)$를 $Y$의 짝수 중에서, $f(b)$를 $Y$의 홀수 중에서, $f(c)$를 $Y$의 원소 중에서 고르면 되므로 곱의 법칙에 의해 (짝수의 개수)$\times$(홀수의 개수)$\times n$개이다. 따라서 자연수 $k$에 대하여
+\[a_n=\begin{cases}(2k-1)^3-(k-1)k(2k-1)=6k^3-9k^2+5k-1&(n=2k-1)\\[2pt](2k)^3-k\cdot k\cdot2k=6k^3&(n=2k)\end{cases}\] \pts{7.5점}
+그러면 $a_{2k-1}+a_{2k}=12k^3-9k^2+5k-1$이고, $S_1=a_1=1$, $a_{10}=6\cdot5^3=750$이다.
+\[S_{12}=\sum_{k=1}^6(12k^3-9k^2+5k-1)=12\cdot21^2-9\cdot91+5\cdot21-6=5292-819+105-6=4572,\]
+\[S_9=\sum_{k=1}^5(12k^3-9k^2+5k-1)-a_{10}=12\cdot15^2-9\cdot55+5\cdot15-5-750=1525.\]
+따라서
+\[\frac{S_9-S_1}{S_{12}}=\frac{1525-1}{4572}=\frac{1524}{4572}=\frac13.\] \pts{7.5점}
+\end{answer}

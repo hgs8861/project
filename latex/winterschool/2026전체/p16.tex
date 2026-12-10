@@ -1,0 +1,119 @@
+\section{연세대학교(자연계열) 수시 — 카드 뒤집기와 기댓값, 이항정리}\label{sec:p16}
+
+\subsection{기출문제}
+\univhead{연세대학교(자연계열) 수시}
+{집합, 조합, 확률분포, 이산확률변수의 평균, 이항정리, 시행, 이산확률변수, 기댓값, $\lim_{n\to\infty}a_n$, $e$, 판별식, 미분계수, 정적분, 이계도함수, 쌍곡선, 매개변수, 함수의 몫의 미분법, 점과 직선 사이의 거리, 사잇값 정리, 함수의 최대와 최소}
+{수능 최저학력기준: 적용하지 않음}
+{수학(5문항, 8문제)}
+{90분}
+
+\begin{jesi}
+\textbf{[문제 1]} 앞면에는 $1$부터 $10$까지의 자연수가 하나씩 적혀 있고 뒷면에는 모두 $0$이 하나씩 적혀 있는 $10$장의 카드가 있다. 처음에 이 $10$장의 카드는 모두 $0$이 보이도록 놓여 있다. 이 $10$장의 카드 중 임의로 서로 다른 $5$장의 카드를 택하여, 택한 카드들을 각각 한 번 뒤집은 후 $10$장의 카드에 보이는 모든 수의 집합을 $A$라 하고, 집합 $A$의 모든 원소의 합을 $S$라 하자. 이산확률변수 $X$를
+\[X=\begin{cases}3S&(3\in A\text{인 경우})\\S&(3\notin A\text{인 경우})\end{cases}\]
+라 할 때, $\E(X)$의 값을 구하시오. [16점]
+\end{jesi}
+\solspace[8cm]
+
+\begin{jesi}
+\textbf{[문제 2]} 앞면에는 $1$부터 $n$까지의 자연수가 하나씩 적혀 있고 뒷면에는 모두 $0$이 하나씩 적혀있는 $n$장의 카드가 있다. 이 $n$장의 카드를 사용하여 다음 시행을 한다.
+\begin{center}\fbox{$n$장의 카드 중 임의로 $1$장의 카드를 택하여 한 번 뒤집는다.}\end{center}
+처음에 이 $n$장의 카드는 모두 $0$이 보이도록 놓여 있을 때, 이 시행을 $n$번 반복한 후 $n$장의 카드에 보이는 모든 수의 합의 기댓값을 $a_n$이라 하자. $\displaystyle\lim_{n\to\infty}\frac{a_n}{n^2}$의 값을 구하시오. (단, 시행을 반복할 때 같은 카드가 여러 번 뒤집힐 수 있고, $\displaystyle\lim_{n\to\infty}\left(1+\frac1n\right)^n=e$이다.) [20점]
+\end{jesi}
+\solspace[9cm]
+
+\src{2026 수리논술나침반 XVIII, 28. 연세대학교(자연계열) 수시. [문제 3]$\sim$[문제 5](미적분·쌍곡선)는 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{[문제 1] 논리 흐름}
+\begin{flow}
+\item 뒤집힌 $5$장의 숫자 집합 $B$를 생각하면 $A=B\cup\{0\}$, $S=$($B$의 원소의 합). $B$는 $\C{10}5=252$가지 중 하나, 모두 같은 확률.
+\item $3\in B$인 경우와 아닌 경우가 각각 $126$가지. 각 경우 집합들의 원소 합의 총합을 ``각 숫자가 몇 번 등장하는가''로 센다.
+\item $3\in B$: $3$은 $126$번, 나머지 각 숫자는 $\C83=56$번. 총합 $3\cdot126+52\cdot56$.
+\item $3\notin B$: 나머지 각 숫자는 $\C84=70$번. 총합 $52\cdot70$.
+\item $\E(X)=\frac{3(378+2912)+3640}{252}=\frac{965}{18}$.
+\end{flow}
+\textbf{[문제 2] 논리 흐름}
+\begin{flow}
+\item 기댓값의 선형성: $a_n=\sum_{a=1}^na\cdot\Prob(\text{카드 }a\text{가 앞면})$.
+\item 카드 $a$가 뒤집히는 횟수 $\sim$ 이항분포 $B\!\left(n,\frac1n\right)$. 앞면 $\iff$ 홀수 번.
+\item $\Prob(\text{홀수})=\frac{1-(1-\frac2n)^n}{2}$ (이항정리를 $x=1$, $x=-1$ 쪽으로 두 번).
+\item $a_n=\frac{n(n+1)}2\cdot\frac{1-(1-\frac2n)^n}{2}$, $\left(1-\frac2n\right)^n\to e^{-2}$.
+\item $\lim\frac{a_n}{n^2}=\frac{1-e^{-2}}4=\frac{e^2-1}{4e^2}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 조합, 대칭성에 의한 등장 횟수 세기, 기댓값의 선형성, 이항분포, 이항정리, $e$의 정의.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item {}[문제 1]에서 $252$개의 $S$값을 일일이 다루지 말고 ``각 숫자가 몇 개의 집합에 들어가는가''로 바꾸는 것이 핵심이다. 지시확률변수 $I_j$로 쓰면 $\E(S\cdot\mathbf 1_{3\in B})$ 계산이 한 줄이 된다.
+\item $X$가 $3\in A$일 때 $3S$라는 비선형 정의 때문에 $\E(X)\ne3\E(S)\Prob(3\in A)+\cdots$처럼 단순 분리하면 틀린다. $S$와 ``$3\in A$''는 독립이 아니다.
+\item {}[문제 2]에서 ``홀수 번 뒤집힐 확률''을 이항정리 두 개의 차로 구하는 부분이 채점 포인트다. $\sum_k\C nk(-p)^k(1-p)^{n-k}=(1-2p)^n$.
+\item 극한 $\left(1-\frac2n\right)^n\to e^{-2}$의 근거: $\left(1+\frac{1}{m}\right)^{m}\to e$에서 $m=-\frac n2$로 두면 된다는 것을 한 줄로 보인다.
+\item 검산: [문제 1]은 $252$가지 전수 계산으로 $\frac{965}{18}$, [문제 2]는 $a_n$의 정확한 식으로 $n=10^3$에서 $0.2165\approx\frac{e^2-1}{4e^2}=0.2162$를 확인했다. 대학 예시답안과 일치.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{thm}{이항정리}{binom-p16}
+$(a+b)^n=\displaystyle\sum_{k=0}^n\C nk a^kb^{n-k}$.\\
+\src{정석 p.64 / 논증 p.42}
+\end{thm}
+\begin{proof}
+$(a+b)(a+b)\cdots(a+b)$를 전개할 때 $a^kb^{n-k}$는 $n$개의 인수 중 $a$를 택할 $k$개를 고르는 방법의 수 $\C nk$만큼 나타난다.
+\end{proof}
+
+\begin{defn}{이항분포}{bin-p16}
+성공 확률이 $p$인 독립시행을 $n$번 할 때 성공 횟수 $X$의 분포 $\Prob(X=k)=\C nkp^k(1-p)^{n-k}$를 이항분포 $B(n,p)$라 한다. $\E(X)=np$, $\V(X)=np(1-p)$.\\
+\src{정석 p.159 / 논증 p.88}
+\end{defn}
+
+\begin{thm}{이항분포에서 짝수·홀수일 확률}{parity-p16}
+$X\sim B(n,p)$이면 $\Prob(X\text{가 홀수})=\dfrac{1-(1-2p)^n}{2}$.
+\end{thm}
+\begin{proof}
+$\sum_k\C nkp^k(1-p)^{n-k}=1$, $\sum_k\C nk(-p)^k(1-p)^{n-k}=(1-2p)^n$. 두 식을 빼면 짝수 $k$항은 사라지고 홀수 $k$항은 두 배가 된다.
+\end{proof}
+
+\begin{thm}{기댓값의 선형성과 지시확률변수}{ind-p16}
+사건 $E$의 지시확률변수 $\mathbf 1_E$ ($E$가 일어나면 $1$, 아니면 $0$)는 $\E(\mathbf 1_E)=\Prob(E)$이다. 합 $S=\sum_jc_j\mathbf 1_{E_j}$이면 $\E(S)=\sum_jc_j\Prob(E_j)$.\\
+\src{정석 p.150 / 논증 p.84}
+\end{thm}
+
+\subsection{더 알아보기}
+\begin{deeper}{[문제 1]을 지시확률변수로}
+$I_j=\mathbf 1_{j\in B}$라 하면 $S=\sum_jjI_j$, $X=S(1+2I_3)$. 따라서
+\[\E(X)=\E(S)+2\E(SI_3)=\sum_jj\Prob(j\in B)+2\sum_jj\Prob(j\in B,\,3\in B).\]
+$\Prob(j\in B)=\frac12$, $\Prob(j,3\in B)=\frac{5}{10}\cdot\frac49=\frac29$ ($j\ne3$), $\Prob(3\in B)=\frac12$이므로
+\[\E(X)=\frac{55}{2}+2\left(3\cdot\frac12+52\cdot\frac29\right)=\frac{55}2+3+\frac{208}{9}=\frac{965}{18}.\]
+이 방법은 $10$장, $5$장을 일반 $n$장, $r$장으로 바꾸어도 그대로 통한다.
+\end{deeper}
+
+\begin{deeper}{무작위 뒤집기의 극한: $e^{-2}$의 의미}
+카드 하나가 뒤집히는 횟수는 $n\to\infty$에서 평균 $1$인 포아송 분포로 수렴한다. 포아송 분포 $\mathrm{Po}(\lambda)$에서 홀수일 확률은 $\frac{1-e^{-2\lambda}}{2}$이고 $\lambda=1$이면 $\frac{1-e^{-2}}2\approx0.432$이다. 즉 오래 섞어도 앞면 비율은 $\frac12$이 아니라 $0.432$에 머문다. $n$번이 아니라 $cn$번 뒤집으면 $\frac{1-e^{-2c}}{2}$이 되고, $c\to\infty$일 때 비로소 $\frac12$에 다가간다. 이것은 \emph{에렌페스트 모형}(두 상자 사이에서 공을 하나씩 옮기는 확산 모형)과 같은 구조이다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제 1] (16점, 단계별 배점은 가정)}]
+뒤집은 $5$장에 적힌 수의 집합을 $B$라 하면 $A=B\cup\{0\}$이고 $S$는 $B$의 원소의 합이다. $B$는 $\{1,\dots,10\}$의 $5$원소 부분집합 $\C{10}5=252$가지 중 하나이고 각각의 확률은 $\frac1{252}$이다. \pts{3점}
+
+$3\in B$인 $B$는 $\C94=126$개이다. 이 $126$개 집합에 $3$은 모두 들어 있고, $3$이 아닌 각 수 $j$는 $\C83=56$개 집합에 들어 있다. 따라서 이들의 $S$를 모두 더하면
+\[3\cdot126+(55-3)\cdot56=378+2912=3290.\] \pts{5점}
+$3\notin B$인 $B$는 $\C95=126$개이고, $3$이 아닌 각 수는 $\C84=70$개 집합에 들어 있으므로 이들의 $S$의 합은 $52\cdot70=3640$이다. \pts{4점}
+\[\E(X)=\frac{3\times3290+3640}{252}=\frac{13510}{252}=\frac{965}{18}.\] \pts{4점}
+\end{answer}
+
+\begin{answer}[{[문제 2] (20점, 단계별 배점은 가정)}]
+자연수 $a$ ($1\le a\le n$)가 적힌 카드가 $n$번의 시행 후 앞면($a$)을 보일 확률을 $\Prob(a)$라 하자. 각 시행에서 이 카드가 뒤집힐 확률은 $\frac1n$이고 시행은 독립이므로, 뒤집힌 횟수는 이항분포 $B\left(n,\frac1n\right)$을 따른다. 카드가 앞면을 보이는 것은 홀수 번 뒤집혔을 때이다. \pts{5점}
+
+이항정리에 의해
+\[\sum_{k=0}^n\C nk\left(\tfrac1n\right)^k\left(1-\tfrac1n\right)^{n-k}=1,\qquad\sum_{k=0}^n\C nk\left(-\tfrac1n\right)^k\left(1-\tfrac1n\right)^{n-k}=\left(1-\tfrac2n\right)^n\]
+이고, 두 식을 빼서 $2$로 나누면 홀수 $k$에 대한 합만 남으므로
+\[\Prob(a)=\frac{1-\left(1-\frac2n\right)^n}{2}.\] \pts{7점}
+보이는 수의 합은 $\sum_aa\cdot\mathbf 1_{\{a\text{가 앞면}\}}$이므로 기댓값의 선형성에 의해
+\[a_n=\sum_{a=1}^na\,\Prob(a)=\frac{n(n+1)}{2}\cdot\frac{1-\left(1-\frac2n\right)^n}{2}.\] \pts{4점}
+$m=-\frac n2$로 두면 $\left(1-\frac2n\right)^n=\left\{\left(1+\frac1m\right)^m\right\}^{-2}\to e^{-2}$ ($n\to\infty$)이므로
+\[\lim_{n\to\infty}\frac{a_n}{n^2}=\lim_{n\to\infty}\frac{n(n+1)}{2n^2}\cdot\frac{1-\left(1-\frac2n\right)^n}{2}=\frac12\cdot\frac{1-e^{-2}}{2}=\frac{e^2-1}{4e^2}.\] \pts{4점}
+\end{answer}

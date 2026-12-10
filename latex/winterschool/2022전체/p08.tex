@@ -1,0 +1,148 @@
+\section{경희대학교(자연계 오전) 수시 — 가위바위보와 띠 모양 세기}\label{sec:p08}
+
+\newcommand{\stripB}[2]{\fill[black] (#1,#2) rectangle ++(0.45,0.45); \draw (#1,#2) rectangle ++(0.45,0.45);}
+\newcommand{\stripW}[2]{\draw (#1,#2) rectangle ++(0.45,0.45);}
+
+\subsection{기출문제}
+\univhead{경희대학교(자연계 오전) 수시}
+{원의 방정식, 삼각함수, 등차수열과 등비수열, 수열의 합, 함수의 극한과 연속, 급수, 여러 가지 미분법, 도함수의 활용, 여러 가지 적분법, 정적분의 활용, 경우의 수, 순열과 조합, 확률의 뜻과 활용, 조건부 확률, 유리함수와 무리함수, 이차곡선}
+{국어, 수학, 영어, 과학탐구(1과목) 중 2개 영역 등급 합이 5이내이고, 한국사 5등급 이내}
+{수학(4문항, 8문제)}
+{120분}
+
+다음 제시문을 읽고 논제에 답하시오. (100점)
+\begin{jesi}
+[마] 표본공간 $S$의 두 사건 $A$, $B$에 대하여\par
+\quad① 사건 $A$ 또는 $B$가 일어날 확률 $\Prob(A\cup B)$는 $\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)$\par
+\quad② 두 사건 $A$, $B$가 서로 배반사건이면 $\Prob(A\cup B)=\Prob(A)+\Prob(B)$
+
+[바] $n$개 중에서 서로 같은 것이 각각 $p$개, $q$개, $\dots$, $r$개 있을 때, $n$개를 일렬로 나열하는 순열의 수는
+\[\frac{n!}{p!\times q!\times\cdots\times r!}\quad(\text{단, }p+q+\cdots+r=n)\]
+\end{jesi}
+[논제 Ⅲ]
+
+(1) 다음과 같이 두 학생 $\mathrm A$, $\mathrm B$ 중에서 상품을 받을 한 명을 결정한다.
+\begin{itemize}[label={},leftmargin=20pt,itemsep=0pt]
+\item (ⅰ) 비긴 경우도 포함해서 가위바위보를 최대 $4$회 실시한다.
+\item (ⅱ) $\mathrm A$는 $\mathrm B$보다 이긴 횟수가 많거나 같을 때 상품을 받는다.
+\item (ⅲ) $\mathrm B$는 $\mathrm A$보다 이긴 횟수가 많을 때만 상품을 받는다.
+\item (ⅳ) 가위바위보는 상품을 받을 학생이 결정될 때까지만 한다.
+\end{itemize}
+예를 들어, $\mathrm A$가 먼저 $1$회 이기고 $2$회 비긴 경우에는 남은 $1$회를 실시하지 않고 $\mathrm A$가 상품을 받는다. 또한, $4$회 모두 비긴 경우에도 $\mathrm A$가 상품을 받는다. 이때 $\mathrm A$가 상품을 받을 확률을 구하고, 그 근거를 논술하시오. (단, $\mathrm A$, $\mathrm B$가 가위, 바위, 보를 낼 확률은 각각 $\frac13$이다.) (10점)
+\solspace[7cm]
+
+(2) 앞면이 검은색이고 뒷면이 흰색인 종이를 가로로 $n$장 붙여서 띠를 만든다. 이 띠와 같은 띠를 왼쪽과 오른쪽으로 계속 이어 붙여서 만들어지는 모양을 생각하자. 예를 들어 세 장의 종이를 검은색, 검은색, 흰색이 보이도록 순서대로 붙여서 띠를 만든 뒤, 이를 계속 이어 붙이면 <그림 2>와 같은 모양이 된다.
+\begin{center}
+\begin{tikzpicture}
+\node at (-0.4,0.22) {$\cdots\cdots$};
+\foreach \k in {0,1,2} {\stripB{\k*1.35}{0} \stripB{\k*1.35+0.45}{0} \stripW{\k*1.35+0.9}{0}}
+\node at (4.45,0.22) {$\cdots\cdots$};
+\node at (2,-0.35) {\small <그림 2>};
+\end{tikzpicture}
+\end{center}
+이때, 옆으로 몇 칸 움직이거나, 위아래로 뒤집은 것들을 같은 모양으로 본다. 예를 들어 <그림 3>과 <그림 4>는 <그림 2>와 같은 모양으로 본다.
+\begin{center}
+\begin{tikzpicture}
+\node at (-0.4,0.22) {$\cdots\cdots$};
+\foreach \k in {0,1,2} {\stripB{\k*1.35}{0} \stripW{\k*1.35+0.45}{0} \stripB{\k*1.35+0.9}{0}}
+\node at (4.45,0.22) {$\cdots\cdots$};
+\node at (2,-0.35) {\small <그림 3>};
+\begin{scope}[xshift=6.5cm]
+\node at (-0.4,0.22) {$\cdots\cdots$};
+\foreach \k in {0,1,2} {\stripW{\k*1.35}{0} \stripW{\k*1.35+0.45}{0} \stripB{\k*1.35+0.9}{0}}
+\node at (4.45,0.22) {$\cdots\cdots$};
+\node at (2,-0.35) {\small <그림 4>};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+위의 규칙대로 $n$장의 종이로 만든 띠를 이어 붙여서 얻어지는 서로 다른 모양의 개수를 $a_n$이라 하자. 예를 들어 $n=2$일 때 검은색 면이 보이도록 놓인 종이를 $\mathrm B$, 흰색 면이 보이도록 놓인 종이를 $\mathrm W$로 표시하면, 서로 다른 모양은 $\mathrm{BW}$로 만든 것과 $\mathrm{BB}$로 만든 것뿐이므로 $a_2$는 $2$이다. 이와 같이 $a_4$, $a_5$, $a_6$을 각각 구하고, 그 근거를 논술하시오. (15점)
+\solspace[7cm]
+
+\src{2022 수리논술나침반 XIV, 12. 경희대학교(자연계 오전) 수시. 제시문 [가]～[라], [사]와 논제 Ⅰ, Ⅱ, Ⅳ는 생략. 그림 2～4는 원본을 바탕으로 다시 그림}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+
+(1)
+\begin{flow}
+\item 한 판의 결과는 A 승·무·패가 각각 $\frac13$ (독립).
+\item ``상품을 받을 학생이 결정되는 시점''을 정확히 정의: A의 승수 $w$, B의 승수 $l$, 남은 판수 $r$에 대해 $w\ge l+r$이면 A 확정, $l>w+r$이면 B 확정.
+\item 경기가 끝나는 판수($2,3,4$회)별로 A가 받는 결과 열을 나열하고, 길이 $k$인 열의 확률 $\left(\frac13\right)^k$를 곱해 더한다.
+\end{flow}
+(2)
+\begin{flow}
+\item 띠의 모양 = B/W 원형 배열에서 \textbf{회전}(옆으로 이동)과 \textbf{색 반전}(위아래로 뒤집기)을 같게 본 것.
+\item 색 반전으로 B의 개수 $r\ge$ W의 개수 $s$인 경우만 보면 된다($r=s$일 때는 반전으로 서로 바뀌는 것끼리 묶인다).
+\item B의 개수별로 같은 것이 있는 순열을 회전으로 묶어 대표를 센다. 개수 확인에 $\dfrac{n!}{r!\,s!}$을 쓴다.
+\end{flow}
+
+\textbf{사용 개념}\quad 독립시행, 확률의 덧셈정리(배반사건), 같은 것이 있는 순열, 원순열, 동치관계로 묶어 세기.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (1) 규칙 (ⅳ) 때문에 결과 열의 길이가 다르다. 길이가 다른 열은 \textbf{서로 배반}이므로 확률을 더할 수 있다는 근거를 쓴다. 여사건(B가 받을 확률 $\frac{31}{81}$)으로 검산할 수 있다.
+\item (1) ``A가 $1$회 이긴 뒤 바로 확정''은 불가능함을 먼저 밝히면 경우 나열이 깔끔하다($4-1=3$판이 남아 B가 역전할 수 있다).
+\item (2) 같은 모양으로 묶인 순열의 개수를 합하여 \textbf{전체 순열 수와 일치}함을 보여야 빠짐없음이 보장된다(예: $n=6$, B 3개: $6+12+2=20$).
+\item (2) 면접 연결: 일반적인 $a_n$은 번사이드 보조정리로 계산한다(더 알아보기).
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{thm}{독립시행의 확률}{indep}
+한 번의 시행에서 사건 $E$가 일어날 확률이 $p$일 때, 이 시행을 독립적으로 $n$회 반복하여 특정한 결과 열이 나올 확률은 각 시행 결과의 확률의 곱이다. 특히 $E$가 $r$회 일어날 확률은 $\C nrp^r(1-p)^{n-r}$.\\
+\src{정석 p.126 / 논증 p.64}
+\end{thm}
+
+\begin{thm}{확률의 덧셈정리}{addprob}
+$\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)$. 특히 $A,B$가 배반이면 $\Prob(A\cup B)=\Prob(A)+\Prob(B)$.\\
+\src{정석 p.97, 100}
+\end{thm}
+\begin{proof}
+$A\cup B$를 배반인 세 부분 $A\cap B^C$, $A\cap B$, $A^C\cap B$로 나누어 확률의 공리(배반사건의 확률은 더해진다)를 적용한다.
+\end{proof}
+
+\begin{defn}{동치관계와 동치류}{equiv}
+집합 위의 관계 $\sim$가 반사적($x\sim x$), 대칭적($x\sim y\Rightarrow y\sim x$), 추이적($x\sim y,\ y\sim z\Rightarrow x\sim z$)이면 \textbf{동치관계}라 한다. 동치관계는 집합을 서로 겹치지 않는 \textbf{동치류}로 나눈다. ``같은 모양''의 개수는 동치류의 개수이다.
+\end{defn}
+
+\subsection{더 알아보기}
+\begin{deeper}{번사이드 보조정리로 $a_n$ 구하기}
+유한군 $G$가 집합 $X$에 작용할 때 궤도(동치류)의 개수는
+\[\frac1{|G|}\sum_{g\in G}|\mathrm{Fix}(g)|\qquad(\mathrm{Fix}(g):\ g\text{로 변하지 않는 원소의 집합}).\]
+여기서 $G$는 회전 $n$개와 (회전+색 반전) $n$개로 $|G|=2n$. $k$칸 회전으로 고정되는 띠는 $2^{\gcd(n,k)}$개, (회전+반전)으로 고정되는 띠는 주기 조건 때문에 $\frac{n}{\gcd(n,k)}$가 짝수일 때만 $2^{\gcd(n,k)}$개 있다. 계산하면 $a_1,\dots,a_8=1,2,2,4,4,8,10,20$이다.
+\end{deeper}
+
+\begin{deeper}{공정한 게임인가?}
+(1)의 규칙에서 A가 받을 확률은 $\frac{50}{81}\approx0.62$로 A에게 유리하다. 동점(비김 포함)을 A에게 준 효과이다. ``최대 $n$판'' 규칙에서 $n\to\infty$이면 A가 받을 확률은 $\frac12$에 가까워질까? 승·무·패의 차이 $W-L$은 대칭 랜덤워크이므로 $\Prob(W-L\ge0)\to\frac12$이다(규칙 (ⅳ)는 결과를 바꾸지 않는다).
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[(1) (10점)]
+한 번의 가위바위보에서 A가 이길 확률, 비길 확률, 질 확률은 모두 $\frac13$이고 각 회는 독립이다. A의 승수 $w$, 패수 $l$, 남은 판수 $r$에 대하여 $w\ge l+r$이 되는 순간 A가, $l>w+r$이 되는 순간 B가 상품을 받는다. $1$회 후에는 $r=3$이므로 결정되지 않는다. \pts{3점}
+
+A가 상품을 받는 결과를 끝나는 회차별로 나열하면 (승=○, 무=△, 패=×)
+\begin{itemize}[itemsep=0pt,leftmargin=14pt]
+\item $2$회: ○○ \;($1$가지)
+\item $3$회: ○×○, ×○○, ○△○, △○○, ○△△, △○△, △△○ \;($7$가지)
+\item $4$회: ○××○, ×○×○, ××○○, ○△×○, ○×△○, △○×○, △×○○, ×○△○, ×△○○, ○×△△, ○△×△, ×○△△, ×△○△, ×△△○, △○×△, △△×○, △×○△, △×△○, △△△○, △△△△ \;($20$가지)
+\end{itemize}
+\pts{5점}
+서로 다른 결과 열은 배반사건이므로 구하는 확률은
+\[1\times\frac19+7\times\frac1{27}+20\times\frac1{81}=\frac{9+21+20}{81}=\frac{50}{81}.\]
+\pts{2점}
+\end{answer}
+
+\begin{answer}[(2) (15점)]
+검은색이 보이는 종이를 B, 흰색을 W로 나타내자. $r$개의 B와 $s$개의 W로 된 띠를 위아래로 뒤집으면 $s$개의 B와 $r$개의 W로 된 띠가 되므로 $r\ge s$인 경우만 세면 된다($r=s$이면 뒤집기로 같아지는 것끼리 묶는다). 옆으로 이동하면 띠를 원형으로 돌린 것과 같다. \pts{3점}
+
+\textbf{$n=4$}: B $4$개: BBBB ($1$). B $3$개: BBBW ($4$개의 순열이 모두 같은 모양, $1$). B $2$개: BBWW와 BWBW ($\frac{4!}{2!2!}=6=4+2$, $2$). \quad $a_4=1+1+2=4$. \pts{4점}
+
+\textbf{$n=5$}: B $5$개 $1$, B $4$개 $1$, B $3$개: BBBWW, BBWBW (각 $5$개씩, $\frac{5!}{3!2!}=10$), $2$. \quad $a_5=1+1+2=4$. \pts{4점}
+
+\textbf{$n=6$}: B $6$개 $1$, B $5$개 $1$, B $4$개: BBBBWW, BBBWBW (각 $6$개), BBWBBW ($3$개) — $6+6+3=15=\frac{6!}{4!2!}$이므로 $3$. B $3$개: BBBWWW와 그 반전(합쳐서 $6$개), BBWBWW와 그 반전·이동(합쳐서 $12$개), BWBWBW와 WBWBWB($2$개) — $6+12+2=20=\frac{6!}{3!3!}$이므로 $3$. \quad $a_6=1+1+3+3=8$. \pts{4점}
+\hfill\textbf{답}\; $a_4=4,\ a_5=4,\ a_6=8$
+\end{answer}

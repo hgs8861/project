@@ -1,0 +1,108 @@
+\section{한양대학교(자연계 오후Ⅰ) 수시 — 삼각형 순서쌍의 점화식과 이항계수의 합}\label{sec:p20}
+
+\subsection{기출문제}
+\univhead{한양대학교(자연계 오후Ⅰ) 수시}
+{정적분과 미분의 관계, 치환적분법, 접선의 방정식, 정적분, 삼각함수의 성질, 삼각함수의 최댓값, 정사영, 수열의 귀납적 정의, 이항정리}
+{없음}
+{수학(2문항, 6문제)}
+{90분}
+
+\textbf{[문제 2]} 다음 물음에 답하시오. (50점)
+
+2. (15점) $3$개의 바구니 X, Y, Z 각각에 $1$부터 $n$까지 자연수가 각각 하나씩 적힌 공 $n$개가 들어 있다. 각 바구니에서 공을 하나씩 꺼냈을 때, X, Y, Z에서 나온 공에 적힌 세 수를 각각 $x$, $y$, $z$라 하자. $x$, $y$, $z$가 삼각형의 세 변의 길이가 되는 모든 순서쌍 $(x,y,z)$의 개수를 $A_n$이라 할 때, $A_{n+1}-A_n$을 $n$에 대한 식으로 나타내시오.
+\solspace[8cm]
+
+3. (20점) 함수 $f(x)=x^{-\frac23}(x+1)$은 $x>1$인 범위에서 $1.9$보다 작은 최솟값을 갖는다. 이를 이용하여 $3$의 배수인 자연수 $n$에 대해
+\[\sum_{k=0}^{\frac n3}\C nk<1.9^n\]
+이 성립함을 보이시오.
+\solspace[8cm]
+
+\src{2023 수리논술나침반 XV, 41. 한양대학교(자연계 오후Ⅰ) 수시. [문제 1](미적분)과 [문제 2]의 1(정사영)은 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름 — 2}
+\begin{flow}
+\item $A_{n+1}-A_n=$ 삼각형이 되는 순서쌍 중 \textbf{적어도 하나가 $n+1$}인 것의 수.
+\item $n+1$의 개수로 분류(배반): 정확히 $1$개, $2$개, $3$개.
+\item 정확히 하나($x=n+1$, $y,z\le n$): 조건은 $y+z>n+1$ (나머지 두 부등식은 자동). $y=a$이면 $z\in\{n+2-a,\dots,n\}$의 $a-1$개 $\Rightarrow$ $\sum_{a=1}^{n}(a-1)=\frac{n(n-1)}2$. 위치 $3$가지.
+\item 정확히 둘: 남은 하나는 $1\sim n$ 무엇이든 가능 $\Rightarrow$ $3n$. 셋 다: $1$.
+\item $A_{n+1}-A_n=\frac{3n(n-1)}2+3n+1=\frac{3n(n+1)}2+1$.
+\end{flow}
+\textbf{논리 흐름 — 3}
+\begin{flow}
+\item 대칭 $\C nk=\C n{n-k}$로 $\sum_{k\le n/3}\C nk=\sum_{k\ge 2n/3}\C nk$ (큰 쪽 꼬리).
+\item $x>1$, $k\ge\frac{2n}3$이면 $x^{k-2n/3}\ge1$ $\Rightarrow$ 각 항에 곱해도 커지기만 함. 나머지 항($k<\frac{2n}3$)을 더해도 커짐.
+\item $\sum_{k\ge2n/3}\C nk\le x^{-2n/3}\sum_{k=0}^n\C nkx^k=\left(\dfrac{1+x}{x^{2/3}}\right)^n=f(x)^n$ (이항정리).
+\item 모든 $x>1$에서 성립하므로 최솟값 $f(2)=\frac{3}{\sqrt[3]4}\approx1.8899<1.9$를 대입. 실제로는 \textbf{엄격한} 부등호(덧붙인 항이 양수).
+\end{flow}
+
+\textbf{사용 개념}\quad 합의 법칙(배반인 경우 나누기), 삼각형의 결정조건, 이항계수의 대칭성, 이항정리, 미분을 이용한 최솟값.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 2. 차이 $A_{n+1}-A_n$을 ``\textbf{새로 생긴 것만 센다}''로 해석하는 것이 출발점. 이를 명시하지 않고 $A_n$ 전체를 구하려 하면 시간이 부족하다.
+\item ``정확히 하나가 $n+1$''일 때 가장 긴 변이 $n+1$이므로 삼각형 조건은 $y+z>n+1$ 하나뿐임을 밝혀야 한다($y,z\le n<n+1$).
+\item 3. 꼬리 부분을 전체 합으로 덮는 이 기법을 \textbf{체르노프 기법}(지수 모멘트 방법)이라 한다. 핵심 부등식 ``$k\ge\frac{2n}3$이면 $x^{k-2n/3}\ge1$''을 정확히 쓸 것.
+\item $f(x)$의 최솟값: $f'(x)=\frac13x^{-5/3}(x-2)$이므로 $x=2$에서 최소, $f(2)=3\cdot2^{-2/3}$. $f(2)<1.9\iff27<1.9^3\cdot4=27.436$으로 확인 가능(문제에서 주어졌지만 구술에서 물어볼 수 있다).
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{thm}{합의 법칙}{sum-p20}
+서로 배반인 경우들로 나누어 센 뒤 더한다.\\
+\src{정석 p.7 / 논증 p.7}
+\end{thm}
+
+\begin{thm}{이항정리와 이항계수의 대칭성}{bin-p20}
+$(1+x)^n=\sum_{k=0}^n\C nkx^k$, $\C nk=\C n{n-k}$.\\
+\src{정석 p.64 / 논증 p.47}
+\end{thm}
+
+\begin{thm}{꼬리 합의 지수 상계}{chernoff-p20}
+$0<\alpha<1$, $x>1$이면
+\[\sum_{k\ge\alpha n}\C nk\le\left(\frac{1+x}{x^{\alpha}}\right)^n,\qquad\text{특히}\ \sum_{k\ge\alpha n}\C nk\le\min_{x>1}\left(\frac{1+x}{x^\alpha}\right)^n.\]
+\end{thm}
+\begin{proof}
+$k\ge\alpha n$이면 $x^{k-\alpha n}\ge1$이므로 $\sum_{k\ge\alpha n}\C nk\le\sum_{k\ge\alpha n}\C nkx^{k-\alpha n}\le x^{-\alpha n}\sum_{k=0}^n\C nkx^k=x^{-\alpha n}(1+x)^n$.
+\end{proof}
+\textbf{적용}\quad $\alpha=\frac23$: $g(x)=\frac{1+x}{x^{2/3}}$의 최솟값은 $x=\frac{\alpha}{1-\alpha}=2$에서 $\frac{3}{2^{2/3}}$.
+
+\subsection{더 알아보기}
+\begin{deeper}{엔트로피와 최적의 상수}
+위 정리에서 $x=\frac{\alpha}{1-\alpha}$를 넣으면
+\[\sum_{k\ge\alpha n}\C nk\le2^{nH(\alpha)},\qquad H(\alpha)=-\alpha\log_2\alpha-(1-\alpha)\log_2(1-\alpha)\]
+($\alpha\ge\frac12$)이다. $H$는 정보이론의 \textbf{이진 엔트로피}이다. $\alpha=\frac23$이면 $2^{H(2/3)}=\frac{3}{2^{2/3}}\approx1.8899$로 이 문제의 상수와 같고, 스털링 공식으로 보면 이 상수는 더 줄일 수 없다(최적). 즉 $\left(\sum_{k\le n/3}\C nk\right)^{1/n}\to1.8899\cdots$.
+\end{deeper}
+
+\begin{deeper}{$A_n$의 닫힌 식}
+점화식 $A_{n+1}-A_n=\frac{3n(n+1)}2+1$과 $A_1=1$에서
+\[A_n=1+\sum_{m=1}^{n-1}\left(\frac{3m(m+1)}{2}+1\right)=\frac{(n-1)n(n+1)}{2}+n=\frac{n(n^2+1)}{2}.\]
+확인: $A_2=5$ ($(1,1,1)$, $(2,2,2)$, $(1,2,2)$의 배열 $3$가지). 따라서 무작위로 꺼낸 세 수가 삼각형이 될 확률은 $\frac{A_n}{n^3}\to\frac12$.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제 2] 2 (15점)}]
+$A_{n+1}-A_n$은 $1\sim n+1$에서 고른 순서쌍 중 삼각형이 되고 적어도 하나가 $n+1$인 것의 개수이다. $n+1$의 개수로 나누면 서로 배반이다. \pts{3점}
+
+(ⅰ) 정확히 하나가 $n+1$: $x=n+1$, $y,z\le n$이라 하자. 가장 긴 변이 $x$이므로 조건은 $y+z>n+1$뿐이다. $y=a$이면 $z$는 $n+2-a,\dots,n$의 $a-1$개 ($a=1$이면 $0$개)이므로 $\sum_{a=1}^n(a-1)=\frac{n(n-1)}2$가지. $y$나 $z$가 $n+1$인 경우도 같으므로 $\frac{3n(n-1)}2$가지. \pts{7점}
+
+(ⅱ) 정확히 둘이 $n+1$: 예를 들어 $x=y=n+1$, $z\le n$이면 $z$가 $1\sim n$ 무엇이든 삼각형이 되므로 $n$가지, 위치 $3$가지로 $3n$가지. \pts{3점}
+
+(ⅲ) 셋 다 $n+1$: $1$가지.
+
+따라서 $A_{n+1}-A_n=\dfrac{3n(n-1)}2+3n+1=\dfrac{3n(n+1)}2+1$. \pts{2점}
+\end{answer}
+
+\begin{answer}[{[문제 2] 3 (20점)}]
+$\C nk=\C n{n-k}$이므로
+\[\sum_{k=0}^{n/3}\C nk=\sum_{k=2n/3}^{n}\C nk.\] \pts{4점}
+$x>1$이고 $k\ge\frac{2n}3$이면 $x^{k-\frac{2n}3}\ge1$이므로, 이항정리에 의해
+\[\sum_{k=2n/3}^n\C nk\le\sum_{k=2n/3}^n\C nkx^{k-\frac{2n}3}<\sum_{k=0}^n\C nkx^{k-\frac{2n}3}=x^{-\frac{2n}3}(1+x)^n=\{f(x)\}^n.\]
+(두 번째 부등호는 $k<\frac{2n}{3}$인 양수 항들을 더했기 때문에 엄격하다.) \pts{10점}
+
+이 부등식은 모든 $x>1$에서 성립한다. $f'(x)=\frac13x^{-\frac53}(x-2)$이므로 $f$는 $x=2$에서 최솟값 $f(2)=3\cdot2^{-\frac23}<1.9$를 갖는다(문제의 조건). $x=2$를 대입하면
+\[\sum_{k=0}^{n/3}\C nk<\{f(2)\}^n<1.9^n.\] \pts{6점}
+\end{answer}

@@ -1,0 +1,147 @@
+\section{한양대학교(오전) 수시 — 초기하분포, 최단경로의 분포, 신뢰구간의 길이}\label{sec:p20}
+
+\subsection{기출문제}
+\univhead{한양대학교(오전) 수시}
+{삼각함수, 증가, 감소, 극대, 극소, $f'(x)$, 정적분, 급수, 등비급수, $\sum$, $e^x$, 지수함수 및 삼각함수의 미분, 이산확률변수, 기댓값, 정규분포, 표준정규분포, 표본평균, 표본표준편차, 신뢰도, 신뢰구간}
+{없음}
+{수학 (2문항, 6문제)}
+{90분}
+
+\textbf{[문항 2]} 다음 제시문을 읽고 물음에 답하시오. (50점)
+\begin{jesi}
+\begin{minipage}[t]{0.66\linewidth}
+<가> 파란 상자에는 숫자 $1,2,3,4$가 하나씩 적혀 있는 $4$개의 공이 들어 있고, 빨간 상자에는 숫자 $5$가 적혀 있는 공이 $4$개, 숫자 $6$이 적혀 있는 공이 $3$개 들어 있다. 파란 상자에서 임의로 $1$개의 공을 꺼낼 때 공에 적힌 수를 $k$, 빨간 상자에서 임의로 $4$개의 공을 동시에 꺼낼 때 숫자 $5$가 적힌 공의 개수를 $l$이라 하자.
+
+\medskip
+<나> 평균이 $10$, 표준편차가 $4$인 확률변수 $X$에 대하여, 확률변수 $Y=-0.5X+5$의 평균을 $m$, 표준편차를 $\sigma$라 하자. 정규분포 $\mathrm N(m,\sigma^2)$을 따르는 모집단에서 크기가 $n$인 표본을 임의추출하여 추정한 모평균 $m$에 대한 신뢰도 $98.76\%$의 신뢰구간은 $a\le m\le b$이고 신뢰도 $86.64\%$의 신뢰구간은 $c\le m\le d$이다. 단, $Z$가 표준정규분포를 따르는 확률변수일 때, $Z$에 대한 확률은 오른쪽 표준정규분포표를 이용하여 계산한다.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}
+\vspace{4pt}
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|}\hline
+$z$ & $\Prob(0\le Z\le z)$\\\hline
+$1.0$ & $0.3413$\\
+$1.5$ & $0.4332$\\
+$2.0$ & $0.4772$\\
+$2.5$ & $0.4938$\\\hline
+\end{tabular}
+\end{minipage}
+\end{jesi}
+
+1. 제시문 <가>에서 주어진 $k$, $l$에 대하여 $\dfrac kl$의 값을 확률변수 $W$라 할 때, $W$의 기댓값 $\E(W)$를 구하시오.
+\solspace[5.5cm]
+
+\begin{minipage}[t]{0.72\linewidth}
+2. 제시문 <가>에서 주어진 $k$, $l$에 대하여 가로의 길이가 $k$이고 세로의 길이가 $l$인 직사각형을 한 변의 길이가 $1$인 $k\times l$개의 정사각형으로 나눈 도형이 있다. 이 도형의 왼쪽 아래 꼭짓점을 A, 오른쪽 위 꼭짓점을 B라 하자. 예를 들어 오른쪽 그림은 $k=3$, $l=4$인 경우이다. 한 변의 길이가 $1$인 정사각형의 변을 따라 점 A에서 점 B까지 최단거리로 이동하는 경우의 수를 확률변수 $U$라 할 때, $\Prob(U\le10)$을 구하시오.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}
+\vspace{-4pt}\centering
+\begin{tikzpicture}[scale=0.5]
+\draw (0,0) grid (3,4);
+\fill (0,0) circle (2.5pt) node[below left] {\small A};
+\fill (3,4) circle (2.5pt) node[above right] {\small B};
+\end{tikzpicture}
+\end{minipage}
+\solspace[5.5cm]
+
+3. 제시문 <나>를 읽고 두 부등식 $1<b-a$와 $d-c<\dfrac65$을 만족시키는 자연수 $n$의 최댓값과 최솟값을 구하시오.
+\solspace[5cm]
+
+\src{2024 수리논술나침반 XVI, 37. 한양대학교(오전) 수시. [문항 1](등비급수·정적분·그래프)은 생략. 그림은 원본을 바탕으로 다시 그림. 소문항 배점 비공개}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름} — 1
+\begin{flow}
+\item $k$는 $1\sim4$에서 균등, $l$은 초기하분포: $\Prob(l=j)=\dfrac{\C4j\C3{4-j}}{\C74}$, $j=1,2,3,4$에서 $\frac4{35},\frac{18}{35},\frac{12}{35},\frac1{35}$. ($6$이 $3$개뿐이므로 $l\ge1$.)
+\item $k$와 $l$은 서로 다른 상자에서 정해지므로 독립 $\Rightarrow\E\!\left(\frac kl\right)=\E(k)\,\E\!\left(\frac1l\right)$.
+\item $\E(k)=\frac52$, $\E\!\left(\frac1l\right)=\frac{4}{35}+\frac{9}{35}+\frac{4}{35}+\frac{1}{140}=\frac{69}{140}$ $\Rightarrow\E(W)=\frac{69}{56}$.
+\end{flow}
+\textbf{논리 흐름} — 2
+\begin{flow}
+\item $U=\C{k+l}{k}$. $(k,l)$의 $16$가지 표를 만들고 $U\le10$인 칸을 고른다: $k=1$이면 모든 $l$, $k=2$이면 $l\le3$, $k=3$이면 $l\le2$, $k=4$이면 $l=1$.
+\item $\Prob(U\le10)=\frac14\left(1+\frac{34}{35}+\frac{22}{35}+\frac4{35}\right)=\frac{95}{140}=\frac{19}{28}$.
+\end{flow}
+\textbf{논리 흐름} — 3
+\begin{flow}
+\item $m=\E(Y)=-0.5\cdot10+5=0$, $\sigma=|{-0.5}|\cdot4=2$.
+\item $\Prob(|Z|\le2.5)=0.9876$, $\Prob(|Z|\le1.5)=0.8664$ $\Rightarrow$ 구간의 길이 $b-a=2\cdot2.5\cdot\frac{\sigma}{\sqrt n}=\frac{10}{\sqrt n}$, $d-c=\frac{6}{\sqrt n}$.
+\item $1<\frac{10}{\sqrt n}\Rightarrow n<100$, $\frac6{\sqrt n}<\frac65\Rightarrow n>25$ $\Rightarrow$ 최댓값 $99$, 최솟값 $26$.
+\end{flow}
+
+\textbf{사용 개념}\quad 초기하분포, 독립인 확률변수의 곱의 기댓값, 최단경로의 수, 확률변수의 일차변환, 표본평균의 분포, 모평균의 신뢰구간.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 1번에서 대학 답안은 $W$의 값 $11$가지로 분포표를 만들었다. 독립성으로 $\E(k)\E(1/l)$로 쪼개면 계산이 훨씬 짧다. 단 $\E\!\left(\frac1l\right)\ne\frac1{\E(l)}$임에 주의($\E(l)=\frac{16}{7}$, $\frac{7}{16}\ne\frac{69}{140}$).
+\item 2번은 표 하나로 끝나지만, $U\le10$인 칸을 고를 때 \textbf{$(2,3)$과 $(3,2)$의 $U=10$}이 포함되는 경계에 주의.
+\item 3번에서 신뢰구간의 길이는 표본평균 $\bar y$와 \textbf{무관}하고 $n$에만 의존한다는 점을 써야 부등식을 풀 수 있다. $\sigma(aX+b)=|a|\sigma(X)$의 절댓값도 놓치지 말자.
+\item 구술 질문 예: 신뢰도가 높을수록 구간이 넓어지는 이유? 같은 $n$에서 더 확실하게 $m$을 포함하려면 더 넓게 잡아야 한다. 정밀도와 신뢰도는 $n$을 늘려야만 동시에 좋아진다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{확률질량함수와 초기하분포}{hyp-p20}
+$N$개 중 성공 $K$개가 있는 모집단에서 $n$개를 동시에 꺼낼 때 성공의 개수 $X$의 분포는
+\[\Prob(X=j)=\frac{\C Kj\,\C{N-K}{n-j}}{\C Nn}.\]
+\src{정석 p.142 / 논증 p.102}
+\end{defn}
+
+\begin{thm}{확률변수의 일차변환}{lin-p20}
+$\E(aX+b)=a\E(X)+b$, $\V(aX+b)=a^2\V(X)$, $\sigma(aX+b)=|a|\sigma(X)$.\\
+\src{정석 p.146 / 논증 p.102}
+\end{thm}
+
+\begin{thm}{표본평균의 분포}{samp-p20}
+모집단이 $\mathrm N(m,\sigma^2)$을 따르면 크기 $n$인 표본의 표본평균 $\bar X$는 $\mathrm N\!\left(m,\frac{\sigma^2}{n}\right)$을 따른다.\\
+\src{정석 p.191, 192}
+\end{thm}
+
+\begin{thm}{모평균의 신뢰구간}{ci-p20}
+$\Prob(|Z|\le z_0)=\alpha$일 때 모평균 $m$에 대한 신뢰도 $100\alpha\%$의 신뢰구간은
+\[\bar x-z_0\frac{\sigma}{\sqrt n}\le m\le\bar x+z_0\frac{\sigma}{\sqrt n},\qquad\text{길이 }2z_0\frac{\sigma}{\sqrt n}.\]
+\src{정석 p.192}
+\end{thm}
+\begin{proof}
+$Z=\dfrac{\bar X-m}{\sigma/\sqrt n}$은 표준정규분포를 따르므로 $\Prob\!\left(|\bar X-m|\le z_0\frac{\sigma}{\sqrt n}\right)=\alpha$. 부등식을 $m$에 대해 정리한다.
+\end{proof}
+
+\subsection{더 알아보기}
+\begin{deeper}{독립이면 $\E(XY)=\E(X)\E(Y)$}
+$X$, $Y$가 독립이면 $\E(XY)=\sum_{x,y}xy\Prob(X=x)\Prob(Y=y)=\E(X)\E(Y)$. 1번의 $\E(k/l)=\E(k)\E(1/l)$은 $k$와 $1/l$이 독립이므로 성립한다. 독립이 아니면 일반적으로 $\E(XY)=\E(X)\E(Y)+\mathrm{Cov}(X,Y)$이고, 공분산이 $0$이 아닐 수 있다.
+\end{deeper}
+
+\begin{deeper}{표본 크기 정하기}
+``오차 한계를 $E$ 이하로, 신뢰도 $\alpha$로'' 추정하려면 $z_0\frac{\sigma}{\sqrt n}\le E$에서 $n\ge\left(\frac{z_0\sigma}{E}\right)^2$. 오차를 절반으로 줄이려면 표본을 $4$배로 늘려야 한다. 3번의 두 부등식은 이 관계를 거꾸로 사용한 것이다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문항 2] (배점 비공개, 가정 배점 1: 15점, 2: 15점, 3: 20점)}]
+\textbf{1.} $k$는 $1,2,3,4$를 각각 확률 $\frac14$로 가지므로 $\E(k)=\frac52$. 빨간 상자의 $7$개 공에서 $4$개를 동시에 꺼낼 때 $6$이 적힌 공은 $3$개뿐이므로 $l\ge1$이고
+\[\Prob(l=j)=\frac{\C4j\,\C3{4-j}}{\C74}:\quad\frac4{35},\ \frac{18}{35},\ \frac{12}{35},\ \frac1{35}\quad(j=1,2,3,4).\] \pts{6점}
+$k$와 $l$은 서로 다른 상자에서 독립적으로 정해지므로
+\[\E(W)=\E(k)\,\E\!\left(\frac1l\right)=\frac52\left(\frac4{35}+\frac{18}{70}+\frac{12}{105}+\frac{1}{140}\right)=\frac52\times\frac{69}{140}=\frac{69}{56}.\] \pts{9점}
+
+\textbf{2.} A에서 B까지 최단거리로 이동하는 경우의 수는 오른쪽 $k$번, 위쪽 $l$번의 나열이므로 $U=\dfrac{(k+l)!}{k!\,l!}$이다. $(k,l)$에 따른 $U$의 값은 다음과 같다. \pts{5점}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|cccc}
+$k\backslash l$ & $1$ & $2$ & $3$ & $4$\\\hline
+$1$ & $2$ & $3$ & $4$ & $5$\\
+$2$ & $3$ & $6$ & $10$ & $15$\\
+$3$ & $4$ & $10$ & $20$ & $35$\\
+$4$ & $5$ & $15$ & $35$ & $70$
+\end{tabular}
+\end{center}
+$U\le10$인 경우는 $k=1$ (모든 $l$), $k=2$ ($l=1,2,3$), $k=3$ ($l=1,2$), $k=4$ ($l=1$)이므로
+\[\Prob(U\le10)=\frac14\left(1+\frac{4+18+12}{35}+\frac{4+18}{35}+\frac4{35}\right)=\frac14\times\frac{95}{35}=\frac{19}{28}.\] \pts{10점}
+
+\textbf{3.} $m=\E(Y)=-0.5\E(X)+5=0$, $\sigma=|{-0.5}|\sigma(X)=2$이다. 표본평균을 $\bar y$라 하면 $\Prob(|Z|\le2.5)=2\times0.4938=0.9876$, $\Prob(|Z|\le1.5)=2\times0.4332=0.8664$이므로
+\[a,\,b=\bar y\mp2.5\frac{\sigma}{\sqrt n},\qquad c,\,d=\bar y\mp1.5\frac{\sigma}{\sqrt n}.\] \pts{8점}
+따라서 $b-a=\dfrac{5\sigma}{\sqrt n}=\dfrac{10}{\sqrt n}$, $d-c=\dfrac{3\sigma}{\sqrt n}=\dfrac{6}{\sqrt n}$이다. \pts{4점}
+
+$1<\dfrac{10}{\sqrt n}$에서 $n<100$, $\dfrac6{\sqrt n}<\dfrac65$에서 $n>25$이므로 $26\le n\le99$. 자연수 $n$의 최댓값은 $99$, 최솟값은 $26$이다. \pts{8점}
+\end{answer}

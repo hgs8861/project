@@ -1,0 +1,100 @@
+\input{pre}
+\begin{document}
+
+\begin{center}
+{\sffamily\bfseries\LARGE 확률과 통계 \;수리논술 학습지}\\[4pt]
+{\sffamily\large 2023 수리논술나침반 XV 기출 \;|\; 전체본}\\[2pt]
+{\small 광주과학고등학교 2학년 겨울 방과후}
+\end{center}
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.4pt,arc=2pt,left=8pt,right=8pt]
+\textbf{\sffamily 구성}\quad 문항마다 다음 순서로 되어 있다. 기출문제, 문제 분석$\sim$더 알아보기, 예시 답안은 각각 새 쪽에서 시작한다.
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=2pt,leftmargin=18pt]
+\item \textbf{기출문제} — 원본 형식 그대로, 논제마다 풀이 공간
+\item \textbf{문제 분석} — 논리 흐름(번호 목록), 사용 개념, 답안·구술 포인트
+\item \textbf{개념 정리} — \textcolor{defblue}{\textbf{정의}}\,/\,\textcolor{thmorange}{\textbf{정리}}는 박스, 증명은 박스 아래
+\item \textbf{더 알아보기} — 교과 밖으로 이어지는 수학
+\item \textbf{예시 답안} — 실제 답안지 기준, 단계별 배점 표시
+\end{enumerate}
+\small 대상 — 서울대·KAIST를 제외한 2023 수리논술나침반 XV의 대학 중 확률과 통계 내용(경우의 수 포함)이 일부라도 들어 있는 문항. 확통과 무관한 소문항은 생략하고 각 문항 끝에 표시했다.\\
+참고 문헌 — \textbf{[정석]} 실력 수학의 정석 확률과 통계(홍성대), \textbf{[논증]} 수리논술의 기초 논증노트 6 확률과 통계(김철한). 쪽수는 책의 인쇄 쪽수.\\
+배점 — 대학 공개 배점을 그대로 쓰고, 단계별 배분은 출제 의도에 맞춰 편집자가 나눈 것이다. 배점이 공개되지 않은 문항은 가정 배점임을 표시했다.\\
+검증 — 모든 답은 컴퓨터 전수 계산으로 확인했다. 대학 예시답안의 오류·주의점은 해당 문항의 ``답안·구술 포인트''와 출처 줄에 적었다(04, 18, 19, 21번 등).
+\end{tcolorbox}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{clll}
+\toprule
+ & 대학·전형 [문항] & 핵심 개념 & 쪽\\
+\midrule
+01 & 건국대(자연계A) 수시 [문제 5] & 가우스 기호, 자릿수의 합, 중복조합 & \pageref{sec:p01}\\
+02 & 건국대(자연계B) 수시 [문제 2] & 조건이 있는 중복조합, 홀짝 분류 & \pageref{sec:p02}\\
+03 & 경희대(자연계) 모의 [논제 Ⅲ] & 독립시행, 이산확률분포, 기댓값 & \pageref{sec:p03}\\
+04 & 경희대(자연계 오전) 수시 [논제 3] & 이항분포, 조건부확률, 정규근사 & \pageref{sec:p04}\\
+05 & 경희대(자연계 오후) 수시 [논제 3] & 독립시행, 조건부확률, 가지치기 & \pageref{sec:p05}\\
+06 & 경희대(의·약학계) 수시 [논제 2] & 조건부확률, 이항계수의 합 & \pageref{sec:p06}\\
+07 & 서강대(자연계 1차) 수시 [문항 1] & 확률질량함수, 이항정리, 정규근사 & \pageref{sec:p07}\\
+08 & 서울과기대(자연 오후) 수시 [1.1] & 조합, 여사건, 명제의 부정 & \pageref{sec:p08}\\
+09 & 서울시립대(자연계열) 모의 [문제2] & 폴리아 항아리, 조건부확률, 반사 원리 & \pageref{sec:p09}\\
+10 & 서울시립대(자연Ⅰ) 수시 [문제1, 3] & 자연수해, 조건부확률, 포함배제 & \pageref{sec:p10}\\
+11 & 서울시립대(자연Ⅱ) 수시 [문제3] & 조합, 포함배제, 비둘기집 원리 & \pageref{sec:p11}\\
+12 & 성균관대(자연계) 모의 [문제 1] & 점화식, 귀납법, 동전 던지기의 경우의 수 & \pageref{sec:p12}\\
+13 & 성균관대(자연2) 수시 [문제 1] & 등차·등비 삼각형 세기, 정렬 & \pageref{sec:p13}\\
+14 & 연세대(자연계) 수시 [문항 1] & 약수의 개수, 조건부확률, 포함배제 & \pageref{sec:p14}\\
+15 & 인하대(의예과) 수시 [문제 3] & 곱의 법칙, 순열, 합동식, 귀류법 & \pageref{sec:p15}\\
+16 & 중앙대(자연계) 모의 [문제 1] & 로그 부등식, 순서쌍 세기 & \pageref{sec:p16}\\
+17 & 중앙대(자연계열Ⅰ) 수시 [문제 1] & 교란순열, 곱의 법칙, 등비수열의 합 & \pageref{sec:p17}\\
+18 & 중앙대(자연계열Ⅱ) 수시 [문제 1] & 대각선이 있는 최단경로, 조합 & \pageref{sec:p18}\\
+19 & 한양대(자연계 오전) 수시 [문항 2-2, 3] & 표본평균, 신뢰구간, 이항분포의 홀짝 & \pageref{sec:p19}\\
+20 & 한양대(자연계 오후Ⅰ) 수시 [문제 2-2, 3] & 삼각형 순서쌍, 이항계수 꼬리 합 & \pageref{sec:p20}\\
+21 & 한양대(자연계 오후Ⅱ) 수시 [문제 1] & 파스칼의 법칙, 이항계수의 3배수 합 & \pageref{sec:p21}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\input{p01}
+\newpage
+\input{p02}
+\newpage
+\input{p03}
+\newpage
+\input{p04}
+\newpage
+\input{p05}
+\newpage
+\input{p06}
+\newpage
+\input{p07}
+\newpage
+\input{p08}
+\newpage
+\input{p09}
+\newpage
+\input{p10}
+\newpage
+\input{p11}
+\newpage
+\input{p12}
+\newpage
+\input{p13}
+\newpage
+\input{p14}
+\newpage
+\input{p15}
+\newpage
+\input{p16}
+\newpage
+\input{p17}
+\newpage
+\input{p18}
+\newpage
+\input{p19}
+\newpage
+\input{p20}
+\newpage
+\input{p21}
+
+\end{document}

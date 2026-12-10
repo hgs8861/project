@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.18)  30 NOV 2026 13:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.18)  30 NOV 2026 13:21
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -254,7 +254,7 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 17.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 Overfull \hbox (72.07965pt too wide) detected at line 42
-\OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 y \OT1/cmr/m/n/12 = []\OMS/cmsy/m/n/12 k\OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 x \OT1/cmr/m/n/12 + \OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 y\OMS/cmsy/m/n/12 k[] ^^@ []k\OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 y\OMS/cmsy/m/n/12 k[] \OT1/cmr/m/n/12 = []\OMS/cmsy/m/n/12 k\OML/cmm/m/it/12 A\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 x \OT1/cmr/m/n/12 + \OT1/cmr/bx/n/12 y\OT1/cmr/m/n/12 )\OMS/cmsy/m/n/12 k[] ^^@ []k\OML/cmm/m/it/12 A\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/bx/n/12 y\OT1/cmr/m/n/12 )\OMS/cmsy/m/n/12 k[] \OT1/cmr/m/n/12 = []\OMS/cmsy/m/n/12 k\OT1/cmr/bx/n/12 x \OT1/cmr/m/n/12 + \OT1/cmr/bx/n/12 y\OMS/cmsy/m/n/12 k[] ^^@ []k\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/bx/n/12 y\OMS/cmsy/m/n/12 k[] \OT1/cmr/m/n/12 = \OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^A \OT1/cmr/bx/n/12 y
+\OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 y \OT1/cmr/m/n/12 = []\OMS/cmsy/m/n/12 k\OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 x \OT1/cmr/m/n/12 + \OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 y\OMS/cmsy/m/n/12 k[] ^^@ []k\OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 A\OT1/cmr/bx/n/12 y\OMS/cmsy/m/n/12 k[][]  \OT1/cmr/m/n/12 = []\OMS/cmsy/m/n/12 k\OML/cmm/m/it/12 A\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 x \OT1/cmr/m/n/12 + \OT1/cmr/bx/n/12 y\OT1/cmr/m/n/12 )\OMS/cmsy/m/n/12 k[] ^^@ []k\OML/cmm/m/it/12 A\OT1/cmr/m/n/12 (\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/bx/n/12 y\OT1/cmr/m/n/12 )\OMS/cmsy/m/n/12 k[][]  \OT1/cmr/m/n/12 = []\OMS/cmsy/m/n/12 k\OT1/cmr/bx/n/12 x \OT1/cmr/m/n/12 + \OT1/cmr/bx/n/12 y\OMS/cmsy/m/n/12 k[] ^^@ []k\OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/bx/n/12 y\OMS/cmsy/m/n/12 k[][]  \OT1/cmr/m/n/12 = \OT1/cmr/bx/n/12 x \OMS/cmsy/m/n/12 ^^A \OT1/cmr/bx/n/12 y
  []
 
 [1

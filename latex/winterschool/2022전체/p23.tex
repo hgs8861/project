@@ -1,0 +1,91 @@
+\section{한양대학교(오전) 수시 — 표본평균의 분포}\label{sec:p23}
+
+\subsection{기출문제}
+\univhead{한양대학교(오전) 수시}
+{이면각, 정사영, 두 직선의 위치 관계, 삼수선의 정리, 삼각함수의 덧셈정리, 표본평균의 분포, 정규분포, 여러 가지 미분법, 도함수의 활용, 삼각함수의 극한}
+{2022년 수능 면제}
+{수학Ⅰ, 미적분, 기하, 확률과 통계}
+{90분}
+
+[문제 2] 다음 물음에 답하시오. (50점)
+
+1. 주머니에 숫자 $1$, $2$, $3$이 각각 적힌 카드 $3$장이 들어 있다. 이 주머니에서 임의로 한 장의 카드를 꺼내어 숫자를 확인한 후 다시 주머니에 넣는 시행을 $54$회 반복할 때, 꺼낸 카드에 적힌 수의 평균을 $\overline X$라 하자.\par
+이때 표본평균 $\overline X$는 근사적으로 정규분포를 따른다.\par
+$-2\overline X$의 평균과 분산을 구하고, $\Prob\!\left(-2\overline X\ge-\dfrac{11}3\right)$의 값을 구하시오.\par
+(단, $Z$가 표준정규분포를 따르는 확률변수일 때, $\Prob(0\le Z\le0.5)=0.1915$, $\Prob(0\le Z\le1)=0.3413$, $\Prob(0\le Z\le1.5)=0.4332$, $\Prob(0\le Z\le2)=0.4772$로 계산한다.)
+\solspace[11cm]
+
+\src{2022 수리논술나침반 XIV, 43. 한양대학교(오전) 수시. [문제 1](공간도형), [문제 2]의 2, 3(미적분)은 생략. 소문항 배점 비공개}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 모집단(카드 한 장의 수) $X$의 분포: $1,2,3$ 각각 $\frac13$ $\Rightarrow$ $\E(X)=2$, $\V(X)=\frac23$.
+\item 복원추출 $n=54$: $\E(\overline X)=2$, $\V(\overline X)=\frac{2/3}{54}=\frac1{81}$, 근사적으로 $\overline X\sim\mathrm N\!\left(2,\frac1{81}\right)$.
+\item 선형변환: $\E(-2\overline X)=-4$, $\V(-2\overline X)=4\cdot\frac1{81}=\frac4{81}$ (표준편차 $\frac29$).
+\item 표준화: $\Prob\!\left(-2\overline X\ge-\frac{11}3\right)=\Prob\!\left(Z\ge\frac{-\frac{11}3+4}{\frac29}\right)=\Prob(Z\ge1.5)=0.5-0.4332=0.0668$.
+\end{flow}
+
+\textbf{사용 개념}\quad 모평균·모분산, 표본평균의 평균과 분산, 중심극한정리, 확률변수의 선형변환, 표준화.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item $\V(\overline X)=\dfrac{\sigma^2}n$은 \textbf{복원추출}(독립)일 때 성립한다. ``다시 넣는'' 조건을 근거로 명시한다.
+\item $\V(aY+b)=a^2\V(Y)$: 음수 배여도 분산은 $a^2$배. 표준편차는 $|a|$배.
+\item 부등호 방향: $-2\overline X\ge-\frac{11}3\iff\overline X\le\frac{11}6$. 이 방향으로 풀어도 $\Prob\!\left(Z\le\frac{11/6-2}{1/9}\right)=\Prob(Z\le-1.5)$로 같은 값이 나온다. 검산용.
+\item 구술 질문 예: ``모집단이 정규분포가 아닌데 왜 정규분포를 쓰는가?'' $\to$ 중심극한정리, $n$이 충분히 크면 근사.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{defn}{모평균·모분산과 표본평균}{samp-p23}
+모집단에서 크기 $n$인 표본 $X_1,\dots,X_n$을 임의추출할 때 $\overline X=\dfrac{X_1+\cdots+X_n}n$을 \textbf{표본평균}이라 한다. 모평균 $m$, 모분산 $\sigma^2$인 모집단에서 복원추출하면
+\[\E(\overline X)=m,\qquad \V(\overline X)=\frac{\sigma^2}n,\qquad \sigma(\overline X)=\frac{\sigma}{\sqrt n}.\]
+\src{정석 p.191, 192}
+\end{defn}
+\begin{proof}
+$X_i$들은 서로 독립이고 모두 모집단과 같은 분포를 따른다. 기댓값의 선형성으로 $\E(\overline X)=\frac1n\sum\E(X_i)=m$. 독립이면 분산이 더해지므로 $\V(\overline X)=\frac1{n^2}\sum\V(X_i)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n$.
+\end{proof}
+
+\begin{thm}{표본평균의 분포}{clt-p23}
+모집단이 정규분포 $\mathrm N(m,\sigma^2)$을 따르면 $\overline X$는 정규분포 $\mathrm N\!\left(m,\frac{\sigma^2}n\right)$을 따른다. 모집단이 정규분포가 아니어도 $n$이 충분히 크면 $\overline X$는 근사적으로 $\mathrm N\!\left(m,\frac{\sigma^2}n\right)$을 따른다(중심극한정리).\\
+\src{정석 p.192}
+\end{thm}
+
+\begin{defn}{정규분포와 표준화}{norm-p23}
+$Y\sim\mathrm N(\mu,\sigma^2)$이면 $Z=\dfrac{Y-\mu}{\sigma}\sim\mathrm N(0,1)$이고 $\Prob(a\le Y\le b)=\Prob\!\left(\frac{a-\mu}\sigma\le Z\le\frac{b-\mu}\sigma\right)$.\\
+\src{정석 p.176 / 논증 p.135}
+\end{defn}
+
+\subsection{더 알아보기}
+\begin{deeper}{중심극한정리와 오차의 크기}
+중심극한정리: 평균 $m$, 분산 $\sigma^2<\infty$인 독립 동일분포 $X_i$에 대해
+\[\lim_{n\to\infty}\Prob\!\left(\frac{\overline X-m}{\sigma/\sqrt n}\le z\right)=\Prob(Z\le z).\]
+근사의 오차는 베리–에센 정리에 의해 $\frac{C\,\E|X-m|^3}{\sigma^3\sqrt n}$ 이하이다. 이 문제처럼 모집단이 대칭이면 근사가 특히 빠르게 좋아진다.
+\end{deeper}
+
+\begin{deeper}{정확한 분포와 비교}
+$54\overline X=S$는 $54$개의 $\{1,2,3\}$ 균등분포의 합이고, 그 분포는 $\left(\frac{t+t^2+t^3}3\right)^{54}$의 계수로 정확히 구할 수 있다. $\Prob(\overline X\le\frac{11}6)=\Prob(S\le99)$를 정확히 계산하면 약 $0.0783$으로, 정규근사 $0.0668$보다 조금 크다. $S$가 정수값이므로 경계를 $99.5$로 잡는 \textbf{연속성 보정}을 하면 $\Prob(Z\le-1.42)\approx0.0783$으로 정확한 값과 거의 같아진다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제 2]} 1. (배점 비공개, 15점 가정)]
+꺼낸 카드에 적힌 수를 확률변수 $X$라 하면 $X$는 $1,2,3$을 각각 확률 $\frac13$로 가지므로
+\[\E(X)=\frac{1+2+3}3=2,\qquad \V(X)=\frac{(1-2)^2+(2-2)^2+(3-2)^2}3=\frac23.\]
+\pts{4점}
+카드를 다시 넣으므로 각 시행은 독립이고, 크기 $54$인 표본의 표본평균 $\overline X$에 대하여
+\[\E(\overline X)=2,\qquad \V(\overline X)=\frac{\V(X)}{54}=\frac1{81}.\]
+$n=54$가 충분히 크므로 $\overline X$는 근사적으로 정규분포 $\mathrm N\!\left(2,\frac1{81}\right)$을 따른다. \pts{4점}
+
+따라서
+\[\E(-2\overline X)=-2\E(\overline X)=-4,\qquad \V(-2\overline X)=(-2)^2\V(\overline X)=\frac4{81}\]
+이고, $-2\overline X$는 근사적으로 $\mathrm N\!\left(-4,\frac4{81}\right)$을 따른다. \pts{3점}
+
+$Z=\dfrac{-2\overline X+4}{2/9}$는 표준정규분포를 따르므로
+\[\Prob\!\left(-2\overline X\ge-\frac{11}3\right)=\Prob\!\left(Z\ge\frac{-\frac{11}3+4}{\frac29}\right)=\Prob(Z\ge1.5)=0.5-0.4332=0.0668.\]
+\pts{4점}
+\end{answer}

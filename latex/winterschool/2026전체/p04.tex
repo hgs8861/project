@@ -1,0 +1,102 @@
+\section{경희대학교(자연계열) 모의 — 삼각형·사다리꼴 모양 확률밀도함수와 중앙값}\label{sec:p04}
+
+\subsection{기출문제}
+\univhead{경희대학교(자연계열) 모의}
+{연속확률변수, 확률밀도함수, 평면도형과 공간도형, 정사영, 이면각, 삼각함수의 덧셈정리, 원의 방정식, 등비급수}
+{국어, 수학, 영어, 탐구(2개과목 평균, 소수점 그대로 반영) 중 2개 영역 등급의 합이 5 이내 및 한국사 5등급 이내}
+{수학(3문항, 6문제)}
+{120분}
+
+\begin{jesi}
+※ 다음 제시문을 읽고 다음 질문에 답하시오. (100점)
+
+[가] 연속확률변수 $X$의 확률밀도함수 $f(x)$ $(\alpha\le x\le\beta)$에 대하여
+\begin{enumerate}[label=(\arabic*),itemsep=0pt,topsep=2pt]
+\item $f(x)\ge0$
+\item $f(x)$의 그래프와 $x$축 및 두 직선 $x=\alpha$, $x=\beta$로 둘러싸인 부분의 넓이는 $1$이다.
+\item 두 상수 $a$, $b$ $(\alpha\le a\le b\le\beta)$에 대하여 $\Prob(a\le X\le b)$는 $f(x)$의 그래프와 $x$축 및 두 직선 $x=a$, $x=b$로 둘러싸인 부분의 넓이이다.
+\end{enumerate}
+[나]$\sim$[마] (삼각함수의 덧셈정리, 정사영, 원의 접선, 등비급수 — 생략)
+\end{jesi}
+
+\textbf{[논제 Ⅰ]} 상수 $a$와 $m$에 대하여, 연속확률변수 $X$의 확률밀도함수 $f(x)$ $(0\le x\le1)$가
+\[f(x)=\begin{cases}mx&(0\le x\le a)\\[2pt]\dfrac{am}{1-2a}(x-a)+am&(a<x\le1-a)\\[6pt]-2m(x-1)&(1-a<x\le1)\end{cases}\]
+로 주어지고, $\Prob\left(0\le X\le\frac12\right)=\frac38$이라고 할 때, 다음 물음에 답하시오. $\left(\text{단, }a<\frac12\right)$
+
+(1) 상수 $a$와 $m$의 값을 구하고, 그 근거를 논술하시오. (14점)
+\solspace[7cm]
+
+(2) $\Prob(0\le X\le x)\times\Prob(x\le X\le1)$의 값이 최대가 되도록 하는 $x$의 값을 구하고, 그 근거를 논술하시오. (16점)
+\solspace[7cm]
+
+\src{2026 수리논술나침반 XVIII, 08. 경희대학교(자연계열) 모의. [논제 Ⅱ](원·정사영), [논제 Ⅲ](등비급수)는 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{(1) 논리 흐름}
+\begin{flow}
+\item 그래프는 $(0,0)\to(a,am)\to(1-a,2am)\to(1,0)$을 잇는 꺾은선. 세 조각의 넓이(삼각형·사다리꼴·삼각형)를 더해 전체 넓이 $=\frac32m(a-a^2)=1$.
+\item $a<\frac12$이므로 $x=\frac12$는 가운데 구간에 있다. $\Prob(0\le X\le\frac12)$ = 삼각형 + 사다리꼴 $=ma\left(\frac58-\frac34a\right)=\frac38$.
+\item 두 식에서 $m$을 소거하면 일차방정식 $\Rightarrow a=\frac13$, $m=3$.
+\end{flow}
+\textbf{(2) 논리 흐름}
+\begin{flow}
+\item $t=\Prob(0\le X\le x)$로 두면 $\Prob(x\le X\le1)=1-t$ (연속확률변수이므로 한 점의 확률은 $0$).
+\item $t(1-t)\le\frac14$, 등호는 $t=\frac12$. 즉 $x$는 $X$의 중앙값.
+\item $a=\frac13$, $m=3$이면 가운데 조각의 기울기도 $3$이라 $f(x)=3x$ ($0\le x\le\frac23$), $6-6x$ ($\frac23<x\le1$).
+\item $\Prob(0\le X\le\frac23)=\frac23>\frac12$이므로 중앙값은 $[0,\frac23]$ 안: $\frac32x^2=\frac12\Rightarrow x=\frac1{\sqrt3}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 확률밀도함수의 조건, 넓이로서의 확률, 누적분포함수, 중앙값, 이차함수(또는 산술·기하평균)의 최대.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (1)에서 $\frac12$가 어느 구간에 있는지 근거($a<\frac12<1-a$)를 먼저 쓴다. 이것을 빠뜨리면 $\Prob(0\le X\le\frac12)$ 식이 왜 그 모양인지 설명이 안 된다.
+\item (2)의 핵심은 ``곱 $t(1-t)$를 $t$에 대한 함수로 보는 것''이다. $x$에 대해 미분하려 하면 계산이 길어진다. $t$가 $x$의 증가함수(누적분포함수)라는 점도 언급하면 완벽하다.
+\item $\Prob(x\le X\le1)=1-\Prob(0\le X\le x)$에서 $\Prob(X=x)=0$을 썼다는 것을 구술에서 물을 수 있다.
+\item 검산: $a=\frac13$, $m=3$이면 전체 넓이 $\frac12\cdot\frac23\cdot2+\frac12\cdot\frac13\cdot2=1$, $\Prob(X\le\frac12)=\frac32\cdot\frac14=\frac38$. 대학 예시답안과 일치.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{연속확률변수와 확률밀도함수}{pdf-p04}
+구간 $[\alpha,\beta]$의 모든 실수 값을 가질 수 있는 확률변수 $X$에 대하여 함수 $f(x)$가 $f(x)\ge0$, $\int_\alpha^\beta f(x)\,dx=1$, $\Prob(a\le X\le b)=\int_a^bf(x)\,dx$를 만족할 때 $f$를 $X$의 확률밀도함수라 한다. 이때 $\Prob(X=a)=0$이므로 $\Prob(a\le X\le b)=\Prob(a<X<b)$이다.\\
+\src{정석 p.170 / 논증 p.96}
+\end{defn}
+
+\begin{defn}{누적분포함수와 중앙값}{cdf-p04}
+$F(x)=\Prob(X\le x)=\int_\alpha^xf(t)\,dt$를 $X$의 누적분포함수라 한다. $F$는 연속이고 증가하며 $F(\alpha)=0$, $F(\beta)=1$이다. $F(x_0)=\frac12$인 $x_0$를 $X$의 중앙값이라 한다.\\
+\src{논증 p.98 (교과 외 용어)}
+\end{defn}
+
+\begin{thm}{곱의 최대}{prodmax-p04}
+$0\le t\le1$에서 $t(1-t)=\frac14-\left(t-\frac12\right)^2\le\frac14$이고 등호는 $t=\frac12$일 때만 성립한다.
+\end{thm}
+
+\subsection{더 알아보기}
+\begin{deeper}{$F(x)\{1-F(x)\}$의 의미}
+$X_1,X_2$가 독립이고 같은 분포를 따를 때 $\Prob(X_1\le x\le X_2)=F(x)\{1-F(x)\}$이다. 따라서 (2)는 ``두 번 독립으로 뽑은 값 사이에 $x$가 끼어 있을 확률''을 최대로 하는 $x$를 묻는 것이고, 답은 언제나 중앙값이다. 이 양을 $x$에 대해 적분하면 $\int F(1-F)\,dx=\frac12\E|X_1-X_2|$ (지니 평균차)가 되어 분포의 퍼짐을 재는 척도로 쓰인다.
+\end{deeper}
+
+\begin{deeper}{평균과 중앙값}
+이 문제의 분포에서 $\E(X)=\int_0^1xf(x)\,dx=\int_0^{2/3}3x^2dx+\int_{2/3}^1(6x-6x^2)dx=\frac{8}{27}+\frac{7}{27}=\frac59$이다. 중앙값 $\frac1{\sqrt3}\approx0.577$보다 평균 $0.556$이 작다. 왼쪽 꼬리가 긴(왼쪽으로 치우친) 분포에서는 평균이 중앙값보다 작다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[논제 Ⅰ] (30점, 단계별 배점은 대학 채점 기준)}]
+\textbf{(1)} $f(x)$는 확률밀도함수이므로 $y=f(x)$의 그래프와 $x$축, $x=0$, $x=1$로 둘러싸인 넓이는 $1$이다. $f(a)=am$, $f(1-a)=2am$이고 $f$는 각 구간에서 일차함수이므로 넓이를 $[0,a]$, $[a,1-a]$, $[1-a,1]$로 나누어 계산하면
+\[\frac12\cdot a\cdot am+\frac12(am+2am)(1-2a)+\frac12\cdot a\cdot2am=\frac32m(a-a^2)=1,\quad m=\frac{2}{3a(1-a)}.\] \pts{6점}
+$0<a<\frac12<1-a$이므로 $x=\frac12$는 가운데 구간에 있고 $f\left(\frac12\right)=\frac{am}{1-2a}\left(\frac12-a\right)+am=\frac32am$이다. 따라서
+\[\Prob\left(0\le X\le\tfrac12\right)=\frac12a\cdot am+\frac12\left(am+\frac32am\right)\left(\frac12-a\right)=ma\left(\frac58-\frac34a\right)=\frac38.\]
+$m$을 대입하면 $\dfrac{2}{3(1-a)}\left(\dfrac58-\dfrac34a\right)=\dfrac38$, 즉 $\frac58-\frac34a=\frac9{16}-\frac9{16}a$이므로 $a=\frac13$, $m=3$이다. \pts{8점}
+
+\textbf{(2)} $X$는 연속확률변수이므로 $\Prob(x\le X\le1)=1-\Prob(0\le X\le x)$이다. $t=\Prob(0\le X\le x)$라 하면 주어진 값은
+\[t(1-t)=\frac14-\left(t-\frac12\right)^2\]
+이고 $t=\frac12$일 때 최대이다. $t$는 $x$에 대해 연속이고 $0$에서 $1$까지 증가하므로 $t=\frac12$인 $x$가 존재하고, 그 $x$에서 최대가 된다. \pts{8점}
+
+(1)의 값을 대입하면 가운데 구간의 식은 $\frac{1}{1/3}\left(x-\frac13\right)+1=3x$이므로
+\[f(x)=\begin{cases}3x&\left(0\le x\le\frac23\right)\\[2pt]6-6x&\left(\frac23<x\le1\right)\end{cases}\]
+이다. $\Prob\left(0\le X\le\frac23\right)=\frac12\cdot\frac23\cdot2=\frac23>\frac12$이므로 구하는 $x$는 $0<x<\frac23$에 있고, $\Prob(0\le X\le x)=\frac12\cdot x\cdot3x=\frac32x^2=\frac12$에서 $x=\dfrac{1}{\sqrt3}$이다. \pts{8점}
+\end{answer}

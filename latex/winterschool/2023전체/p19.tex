@@ -1,0 +1,122 @@
+\section{한양대학교(자연계 오전) 수시 — 표본평균의 분포와 윷짝의 홀짝}\label{sec:p19}
+
+\subsection{기출문제}
+\univhead{한양대학교(자연계 오전) 수시}
+{코사인법칙, 사인함수와 코사인 함수의 도함수, 합성함수의 미분법, 넓이와 부피, 삼각함수의 덧셈정리, 곡선의 매개변수 표현, 치환적분법, 정규분포, 평균, 표준편차, 모평균, 이항정리}
+{없음}
+{수학(2문항, 6문제)}
+{90분}
+
+\textbf{[문항 2]} 다음 물음에 답하시오. (50점)
+
+2. (15점) 평균이 $m$, 표준편차가 $\sigma$인 정규분포를 따르는 모집단에서 크기가 $n$인 표본을 임의추출할 때, 표본평균을 $\overline X$라 하자. 이 모집단의 확률변수를 $X$라 할 때, 두 확률변수 $X$, $\overline X$가 다음 세 조건을 만족시킨다. 이때, $m+\sigma+n$의 값을 구하시오.\\
+(단, $Z$가 표준정규분포를 따르는 확률변수일 때, $\Prob(0\le Z\le1.5)=0.4332$, $\Prob(0\le Z\le2.0)=0.4772$, $\Prob(0\le Z\le2.5)=0.4938$로 계산한다.)
+\begin{jesi}
+(가) $\Prob(X\ge8)+\Prob(\overline X\ge8)=1$\\
+(나) $\Prob(X\ge12)+\Prob(\overline X\ge7.5)=1$\\
+(다) 표본평균의 값이 $\overline x$일 때, $m$에 대한 신뢰도 $95.44\%$의 신뢰구간이 $\overline x-1\le m\le\overline x+1$이다.
+\end{jesi}
+\solspace[7cm]
+
+3. (15점) 평평한 면과 둥근 면이 나올 확률이 각각 $p$, $1-p$인 윷짝 한 개를 $2023$번 던졌을 때, 평평한 면이 나온 횟수가 짝수일 확률을 $p$에 대한 식으로 나타내시오. (단, $0$은 짝수이다.)
+\solspace[7cm]
+
+\src{2023 수리논술나침반 XV, 40. 한양대학교(자연계 오전) 수시. [문항 1](도형·미적분)과 [문항 2]의 1(등비급수·치환적분)은 생략. 대학 답안은 소문항 2, 3을 각각 15점, 20점으로 표기(문제지는 15점, 15점). 대학 답안의 ``또는 $\frac12-\frac{(1-2p)^{2023}}{2}$''는 부호 오류}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름 — 2}
+\begin{flow}
+\item $X\sim\mathrm N(m,\sigma^2)$, $\overline X\sim\mathrm N\!\left(m,\frac{\sigma^2}n\right)$. 둘 다 $m$에 대해 대칭.
+\item (가): $\Prob(Z\ge a)+\Prob(Z\ge a\sqrt n)=1$ ($a=\frac{8-m}\sigma$) $\Rightarrow$ $\Prob(Z\ge a)=\Prob(Z\le a\sqrt n)=\Prob(Z\ge-a\sqrt n)$ $\Rightarrow$ $a=-a\sqrt n$ $\Rightarrow$ $a=0$, $m=8$.
+\item (나): 같은 논리로 $\frac{12-8}{\sigma}=-\frac{7.5-8}{\sigma/\sqrt n}$ $\Rightarrow$ $4=0.5\sqrt n$ $\Rightarrow$ $n=64$.
+\item (다): $95.44\%$ $\leftrightarrow$ $z=2$ ($2\times0.4772$). 신뢰구간 반폭 $2\cdot\frac{\sigma}{8}=1$ $\Rightarrow$ $\sigma=4$.
+\item $m+\sigma+n=76$.
+\end{flow}
+\textbf{논리 흐름 — 3}
+\begin{flow}
+\item 평평한 면의 횟수 $K\sim\mathrm B(2023,p)$, 구하는 것은 $\sum_{k\text{ 짝수}}\C{2023}kp^k(1-p)^{2023-k}$.
+\item 이항정리: $\{(1-p)+p\}^{2023}=1$, $\{(1-p)-p\}^{2023}=(1-2p)^{2023}$. 더하면 홀수 $k$의 항이 소거.
+\item $\Prob(K\text{ 짝수})=\dfrac{1+(1-2p)^{2023}}{2}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 정규분포의 대칭성, 표본평균의 분포, 표준화, 모평균의 신뢰구간, 이항분포, 이항정리(홀짝 항 분리).
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 2. ``$\Prob(\cdot)+\Prob(\cdot)=1$''은 정규분포 \textbf{대칭성}의 신호이다. 표준화한 두 값이 \textbf{서로 부호만 반대}여야 한다는 문장이 핵심. 대학 답안은 (가)에서 바로 $m=8$이라 했지만, 유일성(왜 $8$이어야만 하는지)까지 쓰면 더 좋다.
+\item 표본평균의 표준편차는 $\frac{\sigma}{\sqrt n}$. 신뢰도 $95.44\%$에 대응하는 $z=2$를 주어진 표에서 읽는 근거($0.4772\times2=0.9544$)를 적는다.
+\item 3. $(1-2p)^{2023}$과 $(2p-1)^{2023}$은 지수가 홀수라 \textbf{부호가 반대}이다. 따라서 답은 $\frac{1+(1-2p)^{2023}}2=\frac{1-(2p-1)^{2023}}2$이고, 대학 답안의 ``또는 $\frac12-\frac{(1-2p)^{2023}}2$''는 틀린 식이다($p=0$을 넣으면 확률 $1$이어야 하는데 $0$이 된다).
+\item 검산 습관: $p=0$ (항상 둥근 면 $\Rightarrow$ $0$번, 짝수, 확률 $1$), $p=1$ ($2023$번, 홀수, 확률 $0$), $p=\frac12$ (확률 $\frac12$).
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{정규분포와 표준화}{norm-p19}
+$X\sim\mathrm N(m,\sigma^2)$이면 $Z=\dfrac{X-m}{\sigma}\sim\mathrm N(0,1)$이고 확률밀도함수의 그래프는 $x=m$에 대해 대칭이다. 따라서 $\Prob(Z\ge a)=\Prob(Z\le-a)$.\\
+\src{정석 p.176 / 논증 p.135}
+\end{defn}
+
+\begin{thm}{표본평균의 분포}{samp-p19}
+모집단이 $\mathrm N(m,\sigma^2)$을 따를 때 크기 $n$인 임의표본의 표본평균 $\overline X$는 $\mathrm N\!\left(m,\dfrac{\sigma^2}{n}\right)$을 따른다. (모집단이 정규분포가 아니어도 $n$이 크면 근사적으로 성립 — 중심극한정리.)\\
+\src{정석 p.191, 192}
+\end{thm}
+\textbf{평균과 분산의 증명}\quad $\E(\overline X)=\frac1n\sum\E(X_i)=m$. $X_i$가 독립이므로 $\V(\overline X)=\frac1{n^2}\sum\V(X_i)=\frac{\sigma^2}n$. (정규분포의 합이 정규분포라는 사실은 고교 과정에서 증명 없이 사용.)
+
+\begin{thm}{모평균의 신뢰구간}{ci-p19}
+모표준편차 $\sigma$를 알 때, 표본평균의 값 $\overline x$에 대한 모평균 $m$의 신뢰도 $95.44\%$ ($95\%$, $99\%$) 신뢰구간은
+\[\overline x-k\frac{\sigma}{\sqrt n}\le m\le\overline x+k\frac{\sigma}{\sqrt n},\quad k=2\ (1.96,\ 2.58).\]
+\src{정석 p.192}
+\end{thm}
+\begin{proof}
+$\Prob\!\left(-k\le\frac{\overline X-m}{\sigma/\sqrt n}\le k\right)=2\Prob(0\le Z\le k)$이고 괄호 안을 $m$에 대해 정리하면 위 구간이 된다. $k=2$이면 $2\times0.4772=0.9544$.
+\end{proof}
+
+\begin{thm}{이항분포의 짝수 확률}{even-p19}
+$K\sim\mathrm B(n,p)$이면 $\Prob(K\text{가 짝수})=\dfrac{1+(1-2p)^n}{2}$.\\
+\src{정석 p.64, 159 / 논증 p.47, 125}
+\end{thm}
+\begin{proof}
+$q=1-p$라 하면 $(q+p)^n=\sum\C nkp^kq^{n-k}$, $(q-p)^n=\sum\C nk(-p)^kq^{n-k}$. 더하면 홀수 $k$의 항이 소거되어 $1+(q-p)^n=2\sum_{k\text{ 짝수}}\C nkp^kq^{n-k}$.
+\end{proof}
+
+\subsection{더 알아보기}
+\begin{deeper}{점화식으로 보기 — 마르코프 연쇄}
+$n$번 던진 후 짝수일 확률을 $e_n$이라 하면 $e_{n+1}=e_n(1-p)+(1-e_n)p$, 즉 $e_{n+1}-\frac12=(1-2p)\left(e_n-\frac12\right)$. $e_0=1$이므로 $e_n=\frac12+\frac12(1-2p)^n$. $0<p<1$이면 $|1-2p|<1$이라 $e_n\to\frac12$: 오래 던질수록 홀짝은 공평해진다. 이 ``$\frac12$로 지수적으로 수렴''하는 현상은 두 상태 마르코프 연쇄의 혼합(mixing)이다.
+\end{deeper}
+
+\begin{deeper}{윷놀이의 확률}
+윷짝 $4$개를 던져 평평한 면의 개수가 $0,1,2,3,4$이면 각각 모, 도, 개, 걸, 윷이다. 평평한 면이 나올 확률이 $p$이면 개($2$개)의 확률은 $6p^2(1-p)^2$이고 $p=\frac12$일 때 $\frac38$로 가장 흔하다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문항 2] 2 (15점)}]
+$X\sim\mathrm N(m,\sigma^2)$이므로 $\overline X\sim\mathrm N\!\left(m,\frac{\sigma^2}{n}\right)$이고, $Z_1=\frac{X-m}{\sigma}$, $Z_2=\frac{\overline X-m}{\sigma/\sqrt n}$은 표준정규분포를 따른다. \pts{3점}
+
+(가) $a=\frac{8-m}\sigma$라 하면 $\Prob(Z\ge a)+\Prob(Z\ge a\sqrt n)=1$, 즉 $\Prob(Z\ge a)=\Prob(Z<a\sqrt n)=\Prob(Z>-a\sqrt n)$. $\Prob(Z\ge t)$는 $t$에 대해 감소하므로 $a=-a\sqrt n$, $a=0$이고 $m=8$. \pts{4점}
+
+(나) 같은 방법으로 $\frac{12-8}{\sigma}=-\frac{7.5-8}{\sigma/\sqrt n}=\frac{0.5\sqrt n}{\sigma}$이므로 $\sqrt n=8$, $n=64$. \pts{4점}
+
+(다) $\Prob(|Z|\le2)=2\times0.4772=0.9544$이므로 신뢰도 $95.44\%$의 신뢰구간은 $\overline x-2\cdot\frac{\sigma}{8}\le m\le\overline x+2\cdot\frac\sigma8$. 따라서 $\frac{\sigma}{4}=1$, $\sigma=4$. \pts{3점}
+
+그러므로 $m+\sigma+n=8+4+64=76$. \pts{1점}
+\end{answer}
+
+\begin{answer}[{[문항 2] 3 (15점)}]
+평평한 면이 나온 횟수를 $K$라 하면 각 시행은 독립이므로 $K\sim\mathrm B(2023,p)$이고, $q=1-p$에 대해 구하는 확률은 $\displaystyle\sum_{k\text{ 짝수}}\C{2023}kp^kq^{2023-k}$이다. \pts{4점}
+
+이항정리에 의해
+\begin{align*}
+(q+p)^{2023}&=\sum_{k=0}^{2023}\C{2023}kp^kq^{2023-k}=1,\\
+(q-p)^{2023}&=\sum_{k=0}^{2023}\C{2023}k(-1)^kp^kq^{2023-k}.
+\end{align*}
+\pts{5점}
+
+두 식을 더하면 $k$가 홀수인 항은 소거되고 짝수인 항은 두 배가 되므로
+\[1+(1-2p)^{2023}=2\sum_{k\text{ 짝수}}\C{2023}kp^kq^{2023-k}.\]
+따라서 구하는 확률은
+\[\frac{1+(1-2p)^{2023}}{2}\quad\left(=\frac12-\frac{(2p-1)^{2023}}{2}\right).\]
+\pts{6점}
+\end{answer}

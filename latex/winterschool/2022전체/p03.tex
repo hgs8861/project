@@ -1,0 +1,116 @@
+\section{가톨릭대학교(의예) 수시 — 원순열과 정수}\label{sec:p03}
+
+\subsection{기출문제}
+\univhead{가톨릭대학교(의예) 수시}
+{경우의 수, 확률, 조건부 확률, 소수, 소인수분해, 정수, 순열과 조합, 원순열, 여러 가지 수열의 합, 연속, 극대, 극소, 함수의 증가와 감소, 도함수의 활용, 함수의 그래프, 부정적분, 정적분}
+{국어, 수학(가형), 영어, 과탐(2과목 평균) 중 3개 영역 등급 합 4 이내 및 한국사 4등급 이내}
+{수학(3문항, 3문제)}
+{100분}
+
+\textbf{[문항 3]} 제시문 (ㄱ)～(ㄷ)을 읽고 논제에 답하시오. (180점)
+\begin{jesi}
+(ㄱ) 학생 $A$와 $B$를 포함하는 $k+2$명으로 구성된 동아리에 대하여 아래 경우의 수를 $a_k$라고 하자. (단, $k$는 $3$ 이상인 자연수이다.)
+\begin{center}
+\fbox{\parbox{0.85\linewidth}{\centering 학생 $A$와 $B$를 포함하여 동아리 학생 $5$명을 뽑아 원탁에 앉힐 때 $A$와 $B$가 서로 이웃하여 앉는 경우의 수}}
+\end{center}
+
+(ㄴ) 제시문 (ㄱ)의 $a_k$와 $3$보다 큰 소수 $p$에 대하여 다음 집합 $S$의 가장 작은 원소를 $b_k$라고 하자.
+\[ S=\left\{\, m \;\middle|\; m\text{은 } m\ge \frac{a_k}{p}\text{인 자연수}\right\} \]
+
+(ㄷ) 제시문 (ㄴ)의 $p$와 $b_k$에 대하여 $L$는 다음과 같다.
+\[ L=\sum_{k=3}^{p-1} b_k \]
+\end{jesi}
+[논제] (180점) 제시문 (ㄷ)의 합 $L$를 구하고 그 근거를 논술하시오.
+\solspace[13cm]
+
+\src{2022 수리논술나침반 XIV, 03. 가톨릭대학교(의예) 수시}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item $A,B$ 외에 $3$명을 고르고($\C k3$), $A,B$를 한 묶음으로 보아 $4$명의 원순열 $3!$, 묶음 안의 자리 바꿈 $2$ $\Rightarrow a_k=2k(k-1)(k-2)$.
+\item $b_k=\left\lceil \dfrac{a_k}{p}\right\rceil$ (올림)이므로 $b_k=\dfrac{a_k}p+c_k$, $0\le c_k<1$.
+\item $3\le k\le p-1$이면 $k,k-1,k-2$가 모두 $p$보다 작은 자연수이므로 $p\nmid a_k$ (소인수분해의 유일성) $\Rightarrow 0<c_k<1$.
+\item \textbf{짝짓기} $k\leftrightarrow p+2-k$: $a_k+a_{p+2-k}\equiv0\pmod p$이므로 $c_k+c_{p+2-k}$는 정수이고 $(0,2)$에 있으므로 $1$.
+\item $\sum c_k=\frac{p-3}2$, $\sum a_k$는 $\sum k(k-1)(k-2)=6\sum\C k3=6\,\C p4$로 계산 $\Rightarrow L$.
+\end{flow}
+
+\textbf{사용 개념}\quad 원순열, 조합, 올림(가우스 기호), 소인수분해의 유일성, 합동식, 하키스틱 항등식(또는 $\sum k^3$, $\sum k$ 공식).
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 집합 $S$의 최소 원소는 \textbf{올림} $\lceil a_k/p\rceil$이다. 이것을 처음에 한 줄로 정리하면 이후 논증이 깔끔해진다.
+\item $a_k/p$가 정수가 아님을 보일 때 ``$p$는 소수이고 $p>k$''라는 \textbf{소수의 성질}($p\mid xy\Rightarrow p\mid x$ 또는 $p\mid y$)을 명시한다.
+\item 짝짓기에서 $k$가 $3,\dots,p-1$을 돌 때 $p+2-k$도 같은 범위를 돈다는 것(전단사)을 확인한다. 항의 개수 $p-3$이 짝수이므로 $k=p+2-k$인 경우($k=\frac{p+2}{2}$)는 생기지 않는다.
+\item 검산: $p=5$이면 $a_3=12$, $a_4=48$, $b_3=3$, $b_4=10$이므로 $L=13$. 공식 $\frac{(p-3)(p^2-3p+3)}2=13$과 일치.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{thm}{원순열}{circ}
+서로 다른 $n$개를 원형으로 배열하는 원순열의 수는 $\dfrac{n!}{n}=(n-1)!$.\\
+\src{정석 p.33 / 논증 p.18}
+\end{thm}
+\begin{proof}
+일렬로 나열한 $n!$가지 각각을 원형으로 놓으면, 회전하여 겹치는 $n$가지 일렬 배열이 같은 원순열 하나를 만든다. 따라서 $n!/n$.
+\end{proof}
+\textbf{적용}\quad 이웃하는 두 사람은 한 묶음으로 보고 원순열을 센 뒤 묶음 안의 순서 $2!$를 곱한다.
+
+\begin{defn}{올림과 가우스 기호}{ceil}
+실수 $x$에 대하여 $x$ 이상인 최소의 정수를 $\lceil x\rceil$, $x$ 이하인 최대의 정수를 $[x]$로 나타낸다. $x$가 정수가 아니면 $\lceil x\rceil=[x]+1$이고 $0<\lceil x\rceil-x<1$.
+\end{defn}
+
+\begin{thm}{소수의 성질과 소인수분해의 유일성}{prime}
+$p$가 소수이고 $p\mid xy$이면 $p\mid x$ 또는 $p\mid y$이다. 따라서 $1$보다 큰 자연수의 소인수분해는 곱하는 순서를 무시하면 유일하다.
+\end{thm}
+\begin{proof}[증명 개요]
+$p\nmid x$이면 $\gcd(p,x)=1$이므로 $px'+xy'=1$인 정수 $x',y'$가 존재한다(유클리드 호제법). 양변에 $y$를 곱하면 $y=p(x'y)+(xy)y'$이고 우변이 $p$의 배수이므로 $p\mid y$.
+\end{proof}
+
+\begin{thm}{거듭제곱의 합 — 조합으로 보기}{powsum}
+$\displaystyle\sum_{k=3}^{N}k(k-1)(k-2)=6\sum_{k=3}^{N}\C k3=6\,\C{N+1}{4}=\frac{(N+1)N(N-1)(N-2)}{4}.$
+\end{thm}
+\begin{proof}
+$k(k-1)(k-2)=3!\,\C k3$이고 하키스틱 항등식(07번 정리 참고) $\sum_{k=3}^{N}\C k3=\C{N+1}4$.
+\end{proof}
+
+\subsection{더 알아보기}
+\begin{deeper}{윌슨의 정리와 ``대칭 짝짓기''}
+이 문제의 핵심인 $k\leftrightarrow p+2-k$ 짝짓기는 정수론에서 자주 쓰인다. 대표적인 예가 \textbf{윌슨의 정리} $(p-1)!\equiv-1\pmod p$: $1,\dots,p-1$의 각 수를 곱해서 $1$이 되는 짝(역원)과 묶으면 자기 자신과 짝이 되는 $1$과 $p-1$만 남는다.\\
+$\blacktriangleright$ 같은 아이디어(짝 $k\leftrightarrow p-k$, $k^3+(p-k)^3\equiv0\pmod p$)로 홀수인 소수 $p$에 대하여 $\displaystyle\sum_{k=1}^{p-1}\left[\frac{k^3}{p}\right]=\frac{(p-2)(p-1)(p+1)}{4}$를 보일 수 있다. 직접 확인해 보자.
+\end{deeper}
+
+\begin{deeper}{원순열과 군의 작용}
+원순열의 수 $(n-1)!$은 ``$n!$개의 배열에 회전 $n$가지가 작용하고, 모든 궤도의 크기가 $n$''이라는 사실에서 나온다. 뒤집기까지 같게 보면(염주순열) $\frac{(n-1)!}{2}$. 궤도 크기가 다를 수 있으면 \textbf{번사이드 보조정리}가 필요하다(08번 경희대 띠 문제 참고).
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[(180점)]
+\textbf{(1) $a_k$ 구하기}\par
+$A,B$를 제외한 $k$명 중 $3$명을 뽑는 경우의 수는 $\C k3$이다. 이웃하는 $A,B$를 한 사람으로 보면 $4$명이 원탁에 앉는 경우의 수는 $(4-1)!=3!$, $A,B$가 서로 자리를 바꾸는 경우의 수는 $2$이므로
+\[a_k=\frac{k(k-1)(k-2)}{3!}\times3!\times2=2k(k-1)(k-2).\]
+\pts{40점}
+
+\textbf{(2) $b_k$의 표현}\par
+$b_k$는 $\frac{a_k}{p}$ 이상인 최소의 자연수이므로 $c_k=b_k-\frac{a_k}p$로 두면 $0\le c_k<1$이다.
+$3\le k\le p-1$이면 $k,\ k-1,\ k-2$는 모두 $p$보다 작은 자연수이고 $p$는 소수이므로 $p$는 $a_k=2k(k-1)(k-2)$의 약수가 아니다($p>3$이므로 $p\nmid2$). 만약 $\frac{a_k}{p}$가 자연수 $q$라면 $a_k=pq$가 되어 소인수분해의 유일성에 모순이다. 따라서 $0<c_k<1$. \pts{40점}
+
+\textbf{(3) 짝짓기}\par
+$3\le k\le p-1$이면 $3\le p+2-k\le p-1$이고
+\[a_k+a_{p+2-k}=2k(k-1)(k-2)+2(p+2-k)(p+1-k)(p-k)\]
+에서 두 번째 항을 전개하면 $p$의 배수를 제외한 부분이 $2(2-k)(1-k)(-k)=-2k(k-1)(k-2)$이므로 $a_k+a_{p+2-k}$는 $p$의 배수이다. 따라서
+\[c_k+c_{p+2-k}=b_k+b_{p+2-k}-\frac{a_k+a_{p+2-k}}{p}\]
+는 정수이고 $0<c_k+c_{p+2-k}<2$이므로 $c_k+c_{p+2-k}=1$이다. 이 식을 $k=3,\dots,p-1$에 대해 더하면 $2\sum_{k=3}^{p-1}c_k=p-3$, 즉 $\displaystyle\sum_{k=3}^{p-1}c_k=\frac{p-3}{2}$. \pts{60점}
+
+\textbf{(4) $L$ 계산}\par
+$k(k-1)(k-2)=6\,\C k3$이고 $\sum_{k=3}^{p-1}\C k3=\C p4$이므로
+\[\sum_{k=3}^{p-1}\frac{a_k}{p}=\frac{2}{p}\cdot6\,\C p4=\frac{(p-1)(p-2)(p-3)}{2}.\]
+따라서
+\[L=\sum_{k=3}^{p-1}\left(\frac{a_k}{p}+c_k\right)=\frac{(p-1)(p-2)(p-3)}{2}+\frac{p-3}{2}=\frac{(p-3)(p^2-3p+3)}{2}.\]
+\pts{40점}
+\hfill\textbf{답}\; $L=\dfrac{(p-3)(p^2-3p+3)}{2}$
+\end{answer}

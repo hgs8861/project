@@ -1,0 +1,118 @@
+\section{서울시립대학교(자연계) 모의 — 화살표 뒤집기와 조건부확률}\label{sec:p14}
+
+\subsection{기출문제}
+\univhead{서울시립대학교(자연계) 모의}
+{함수의 극한, 정적분, 수열의 합, 조건부확률, 함수의 증가와 감소, 함수의 최대와 최소}
+{없음}
+{수학(4문항, 6문제)}
+{120분}
+
+[문제 3] (105점)\par
+아래와 같이 화살표 8개가 처음 4개는 위($\uparrow$)로 향하고, 나머지 4개는 아래($\downarrow$)로 향하도록 놓여있다.
+\begin{center}\Large $\uparrow\uparrow\uparrow\uparrow\downarrow\downarrow\downarrow\downarrow$\end{center}
+위와 같이 놓여있는 8개의 화살표 중 2개를 임의로 선택하여 화살표의 방향을 반대로 바꾼 후, 이 8개의 화살표 중 다시 2개를 임의로 선택하여 방향을 반대로 바꾸는 시행을 하였다. 이 시행을 마쳤을 때, 위로 향하는 화살표가 4개인 사건을 $A$, 마지막 2개의 화살표가 위로 향하는 사건을 $B$라고 하자. 다음 물음에 답하여라.
+
+(a) 확률 $\Prob(A)$를 구하여라. (50점)
+\solspace[7.5cm]
+
+(b) 조건부 확률 $\Prob(B\,|\,A)$를 구하여라. (55점)
+\solspace[7.5cm]
+
+\src{2022 수리논술나침반 XIV, 28. 서울시립대학교(자연계) 모의. [문제 1], [문제 2], [문제 4](미적분)는 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+
+(a)
+\begin{flow}
+\item 첫 번째 뒤집기 후 위를 향하는 화살표 수를 $X_1$, 시행 후의 수를 $X_2$라 하면 $A=\{X_2=4\}$.
+\item 첫 선택이 (위,위)/(위,아래)/(아래,아래)이면 $X_1=2,4,6$: 확률 $\frac{6}{28},\frac{16}{28},\frac{6}{28}$.
+\item 각 $X_1$에서 다시 $X_2=4$가 될 조건부확률: $X_1=2$이면 아래 두 개를, $X_1=6$이면 위 두 개를, $X_1=4$이면 위·아래 하나씩 골라야 한다.
+\item \textbf{전확률 공식}: $\Prob(A)=\sum_k\Prob(X_1=k)\Prob(X_2=4\,|\,X_1=k)=\frac{109}{196}$.
+\end{flow}
+(b)
+\begin{flow}
+\item $A\cap B$: 7, 8번 화살표가 위로 끝나려면 각각 \textbf{정확히 한 번씩} 선택되어야 한다.
+\item 그러면 위 개수가 $4$가 되려면 $1\sim4$번 중 두 개가 (각각 한 번씩) 선택되어야 하고 $5,6$번은 선택되지 않는다.
+\item 두 번의 선택에 $\{7,8\}$과 $\{i,j\}$를 나누어 배치하는 경우를 세면 $2\cdot\C42+2\cdot4\cdot3=36$, $\Prob(A\cap B)=\frac{36}{28^2}=\frac{9}{196}$.
+\item $\Prob(B\,|\,A)=\dfrac{9/196}{109/196}=\dfrac{9}{109}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 조건부확률, 확률의 곱셈정리, 전확률 공식, 조합.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 표본공간을 ``두 번의 선택의 순서쌍'' ($28\times28=784$가지, 같은 가능성)으로 명시하면 (b)를 경우의 수로 깔끔하게 처리할 수 있다.
+\item (b)에서 ``같은 화살표가 두 번 선택되면 원래대로 돌아간다''는 점이 핵심. $7$번과 $i$번을 먼저, $8$번과 $j$번을 나중에 고르는 경우 $j\ne i$여야 한다($4\times3$).
+\item 확률의 분모 $\Prob(A)$를 (a)에서 가져온다는 연결을 답안에 밝힌다.
+\item 구술 확장: 직관적으로 $\Prob(B)$는 얼마인가? 7, 8번이 각각 홀수 번 뒤집혀야 한다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{defn}{조건부확률}{condp-p14}
+$\Prob(A)>0$일 때 $\Prob(B\,|\,A)=\dfrac{\Prob(A\cap B)}{\Prob(A)}$.\\
+\src{정석 p.107 / 논증 p.64}
+\end{defn}
+
+\begin{thm}{전확률 공식}{total-p14}
+사건 $E_1,\dots,E_n$이 서로 배반이고 $E_1\cup\cdots\cup E_n=S$, $\Prob(E_k)>0$이면 임의의 사건 $A$에 대하여
+\[\Prob(A)=\sum_{k=1}^n\Prob(E_k)\Prob(A\,|\,E_k).\]
+\end{thm}
+\begin{proof}
+$A=(A\cap E_1)\cup\cdots\cup(A\cap E_n)$이고 이들은 서로 배반이므로 $\Prob(A)=\sum\Prob(A\cap E_k)$. 각 항에 곱셈정리 $\Prob(A\cap E_k)=\Prob(E_k)\Prob(A\,|\,E_k)$를 쓴다.
+\end{proof}
+
+\begin{thm}{베이즈 정리}{bayes-p14}
+위의 조건에서 $\Prob(A)>0$이면
+\[\Prob(E_j\,|\,A)=\frac{\Prob(E_j)\Prob(A\,|\,E_j)}{\sum_{k}\Prob(E_k)\Prob(A\,|\,E_k)}.\]
+\end{thm}
+\begin{proof}
+분자는 곱셈정리에 의해 $\Prob(A\cap E_j)$, 분모는 전확률 공식에 의해 $\Prob(A)$이다.
+\end{proof}
+
+\subsection{더 알아보기}
+\begin{deeper}{에렌페스트 모형과 마르코프 체인}
+위를 향하는 화살표 수 $X_t$는 ``현재 값만으로 다음 값의 분포가 정해지는'' 마르코프 체인이다. $X_t=k$에서 두 개를 뒤집으면
+\[\Prob(X_{t+1}=k-2)=\tfrac{\C k2}{\C82},\quad \Prob(X_{t+1}=k)=\tfrac{k(8-k)}{\C82},\quad \Prob(X_{t+1}=k+2)=\tfrac{\C{8-k}2}{\C82}.\]
+한 개씩 뒤집는 버전은 물리학의 \textbf{에렌페스트 항아리 모형}(기체 확산)이고, 오래 반복하면 $X_t$의 분포는 이항분포 $\mathrm B(8,\frac12)$에 가까워진다(짝홀 제약이 있는 이 문제에서는 짝수 값에 대해 그에 비례하는 분포).
+\end{deeper}
+
+\begin{deeper}{대칭성으로 검산하기}
+$X_1=2$와 $X_1=6$은 ``위·아래를 바꾸는'' 대칭에 의해 같은 역할을 한다. 실제로 확률과 조건부확률이 모두 같았다($\frac{6}{28}$, $\frac{15}{28}$). 이런 대칭을 먼저 찾으면 계산량이 줄고, 계산 결과를 검산하는 데도 쓸 수 있다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[(a) (50점)]
+두 번의 선택은 각각 $\C82=28$가지이고, 모든 경우가 같은 정도로 일어난다. 첫 번째 뒤집기 후 위를 향하는 화살표의 수를 $X_1$, 시행을 마친 후의 수를 $X_2$라 하면 $A=\{X_2=4\}$이다. \pts{10점}
+
+첫 선택에서 위 $2$개를 고르면 $X_1=2$, 위·아래 하나씩이면 $X_1=4$, 아래 $2$개이면 $X_1=6$이므로
+\[\Prob(X_1=2)=\Prob(X_1=6)=\frac{\C42}{\C82}=\frac{3}{14},\qquad \Prob(X_1=4)=\frac{\C41\C41}{\C82}=\frac{8}{14}.\]
+\pts{15점}
+$X_1=2$일 때 $X_2=4$가 되려면 아래를 향하는 $6$개 중 $2$개를, $X_1=6$일 때는 위를 향하는 $6$개 중 $2$개를, $X_1=4$일 때는 위와 아래를 하나씩 골라야 하므로
+\[\Prob(X_2=4\,|\,X_1=2)=\Prob(X_2=4\,|\,X_1=6)=\frac{\C62}{\C82}=\frac{15}{28},\qquad \Prob(X_2=4\,|\,X_1=4)=\frac{\C41\C41}{\C82}=\frac{16}{28}.\]
+\pts{15점}
+$X_1=2,4,6$은 서로 배반이고 전체를 이루므로
+\[\Prob(A)=\frac3{14}\cdot\frac{15}{28}+\frac8{14}\cdot\frac{16}{28}+\frac3{14}\cdot\frac{15}{28}=\frac{90+128}{392}=\frac{109}{196}.\]
+\pts{10점}
+\end{answer}
+
+\begin{answer}[(b) (55점)]
+처음에 $7$, $8$번 화살표는 아래를 향하므로, 시행 후 위를 향하려면 각각 홀수 번, 즉 정확히 한 번씩 선택되어야 한다. 이때 $7,8$번이 위가 되어 위 개수가 $2$ 늘었으므로, 사건 $A$가 일어나려면 나머지 선택된 두 화살표가 $1\sim4$번 중 서로 다른 두 개여야 한다($5,6$번은 선택되면 위가 늘어나므로 불가). \pts{20점}
+
+이런 순서쌍(첫 번째 선택, 두 번째 선택)의 수는
+\begin{itemize}[itemsep=0pt,leftmargin=18pt]
+\item 첫 번째에 $\{7,8\}$, 두 번째에 $1\sim4$번 중 $2$개: $\C42=6$
+\item 첫 번째에 $1\sim4$번 중 $2$개, 두 번째에 $\{7,8\}$: $\C42=6$
+\item 첫 번째에 $\{7,i\}$, 두 번째에 $\{8,j\}$ ($i,j\in\{1,2,3,4\}$, $i\ne j$): $4\times3=12$, 그 반대($\{8,i\}$, $\{7,j\}$)도 $12$
+\end{itemize}
+이므로 모두 $36$가지이다. 따라서 $\Prob(A\cap B)=\dfrac{36}{28\times28}=\dfrac{9}{196}$. \pts{25점}
+
+(a)에서 $\Prob(A)=\dfrac{109}{196}$이므로
+\[\Prob(B\,|\,A)=\frac{\Prob(A\cap B)}{\Prob(A)}=\frac{9/196}{109/196}=\frac{9}{109}.\]
+\pts{10점}
+\end{answer}

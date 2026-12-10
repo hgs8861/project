@@ -1,0 +1,127 @@
+\section{성균관대학교(자연계) 모의 — 점화식과 동전 던지기의 경우의 수}\label{sec:p12}
+
+\subsection{기출문제}
+\univhead{성균관대학교(자연계) 모의}
+{$\sum$의 성질, 수학적 귀납법, 경우의 수, 근과 계수의 관계, 자연수의 거듭제곱의 합, 등차수열의 합, 극대와 극소, 합성함수, 정적분}
+{자연과학, 전자전기, 공학, 건설환경: 국, 수, 영, 과탐, 과탐 5개 과목 중 3개 등급합 6등급 이내 / 반도체시스템, 소프트웨어, 글로벌바이오메디컬, 약학: 3개 등급합 5등급 이내 / 의예: 국, 수, 영, 과탐(2개 과목 평균) 4개 등급합 5등급 이내}
+{수학(3문항, 9문제)}
+{100분}
+
+\textbf{[문제 1]} 다음 <제시문 1>$\sim$<제시문 3>을 읽고 [문제 1-ⅰ]$\sim$[문제 1-ⅲ]을 문항별로 풀이와 함께 답하시오.
+\begin{jesi}
+<제시문 1> 자연수 $n$에 대한 명제 $p(n)$이 모든 자연수 $n$에 대하여 성립함을 증명하려면 다음 두 가지를 보이면 된다.\\
+\quad(a) $n=1$일 때 명제 $p(n)$이 성립한다.\\
+\quad(b) $n=k$일 때 명제 $p(n)$이 성립한다고 가정하면 $n=k+1$일 때에도 명제 $p(n)$이 성립한다.
+
+\medskip
+<제시문 2> 두 사건 $A$, $B$가 동시에 일어나지 않을 때, 사건 $A$와 사건 $B$가 일어나는 경우의 수를 각각 $m$, $n$이라고 하면 사건 $A$ 또는 사건 $B$가 일어나는 경우의 수는 $m+n$이다.
+
+\medskip
+<제시문 3> 두 정수 $a$와 $b$에 대하여 이차방정식 $x^2+ax-b=0$의 두 근을 $\alpha$, $\beta$라고 할 때(단, $\alpha\le\beta$), 모든 자연수 $n$에 대하여
+\[f_n=\sum_{k=0}^n\alpha^{n-k}\beta^k=\alpha^n+\alpha^{n-1}\beta+\cdots+\alpha\beta^{n-1}+\beta^n\]
+으로 정의하자.
+\end{jesi}
+[문제1-ⅰ] <제시문 3>에서 정의된 수열 $\{f_n\}$에 대하여 $f_{n+2}=-af_{n+1}+bf_n$이 모든 자연수 $n$에 대하여 성립함을 보이시오. (10점)
+\solspace[4.5cm]
+[문제1-ⅱ] <제시문 1>의 수학적 귀납법을 이용하여 <제시문 3>에서 정의된 수열 $\{f_n\}$의 모든 항이 정수라는 사실을 보이시오. (10점)
+\solspace[4.5cm]
+[문제1-ⅲ] 동전을 $5$번 던져 앞면이 $a$번 나오고 뒷면이 $b$번 나왔다고 할 때, 절댓값 $|f_5|$의 값이 $1000$보다 클 경우의 수를 구하고, 그 이유를 논하시오. (10점)
+\solspace[6cm]
+
+\src{2023 수리논술나침반 XV, 25. 성균관대학교(자연계) 모의. [문제 2], [문제 3](수열의 합·미적분)은 생략. [문제1-ⅰ], [1-ⅱ]는 [1-ⅲ]에 필요하여 함께 실음}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름 — [1-ⅰ]}
+\begin{flow}
+\item 근과 계수의 관계: $\alpha+\beta=-a$, $\alpha\beta=-b$ $\Rightarrow$ $-af_{n+1}+bf_n=(\alpha+\beta)f_{n+1}-\alpha\beta f_n$.
+\item $(\alpha+\beta)f_{n+1}$을 전개하면 $\alpha$를 곱한 합 $\sum_{k=0}^{n+1}\alpha^{n+2-k}\beta^k$와 $\beta$를 곱한 합으로 나뉘고, 후자에서 $\alpha\beta f_n$이 소거되어 $\beta^{n+2}$만 남는다.
+\end{flow}
+\textbf{논리 흐름 — [1-ⅱ]}
+\begin{flow}
+\item 점화식이 두 항 전에 의존하므로 명제를 ``$f_n$과 $f_{n+1}$이 정수''로 \textbf{강화}한다.
+\item $f_1=-a$, $f_2=\alpha^2+\alpha\beta+\beta^2=(\alpha+\beta)^2-\alpha\beta=a^2+b$ (정수). 귀납 단계는 [1-ⅰ].
+\end{flow}
+\textbf{논리 흐름 — [1-ⅲ]}
+\begin{flow}
+\item $a+b=5$이므로 $(a,b)$는 $6$가지. 각각 $f_1=-a$, $f_2=a^2+b$에서 점화식으로 $f_5$를 계산.
+\item $|f_5|=0,65,182,495,1292,3125$ $\Rightarrow$ $|f_5|>1000\iff(a,b)=(4,1),(5,0)$.
+\item 동전 던지기의 결과(순서 있는 열)로 세면 앞면 $4$번 $\C54=5$가지, $5$번 $1$가지 $\Rightarrow$ 합의 법칙으로 $6$가지.
+\end{flow}
+
+\textbf{사용 개념}\quad 근과 계수의 관계, 선형 점화식, 수학적 귀납법(강한 귀납), 합의 법칙, 조합.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item {}[1-ⅲ]의 ``경우의 수''는 \textbf{동전을 던진 결과의 수}이다. $(a,b)$ 쌍의 수(2가지)로 답하면 틀린다. 제시문 2(합의 법칙)가 주어진 이유를 생각하면 의도가 분명하다.
+\item $f_5$를 직접 $\alpha,\beta$로 계산하면 무리수가 나와 번거롭다. [1-ⅰ]의 점화식으로 \textbf{정수 계산만} 하는 것이 출제자가 깔아 둔 길.
+\item 표를 만들 때 $(a,b)=(0,5)$에서 $\alpha=-\beta$이므로 홀수 번째 항이 $0$이 되는 것을 확인하면 계산 검산이 된다.
+\item {}[1-ⅱ] 귀납 가설을 두 항으로 묶지 않고 $f_n$만 가정하면 논리가 성립하지 않는다(구술 단골 질문).
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{thm}{합의 법칙}{sum-p12}
+두 사건 $A$, $B$가 동시에 일어나지 않을 때 $A$ 또는 $B$가 일어나는 경우의 수는 $m+n$.\\
+\src{정석 p.7 / 논증 p.7}
+\end{thm}
+
+\begin{defn}{조합과 동전 던지기}{comb-p12}
+동전을 $n$번 던져 앞면이 정확히 $r$번 나오는 결과(순서 있는 열)의 수는 앞면이 나오는 시행의 번호 $r$개를 고르는 수 $\C nr$이다.\\
+\src{정석 p.40 / 논증 p.26}
+\end{defn}
+
+\begin{thm}{2계 선형 점화식}{rec-p12}
+$\alpha$, $\beta$가 $x^2-px-q=0$의 두 근이면 $u_n=\sum_{k=0}^{n}\alpha^{n-k}\beta^k$는 $u_{n+2}=pu_{n+1}+qu_n$을 만족한다. $\alpha\ne\beta$이면 $u_n=\dfrac{\beta^{n+1}-\alpha^{n+1}}{\beta-\alpha}$이다.
+\end{thm}
+\begin{proof}
+$\alpha\ne\beta$일 때 등비수열의 합 공식으로 $u_n=\dfrac{\beta^{n+1}-\alpha^{n+1}}{\beta-\alpha}$. $\alpha^2=p\alpha+q$이므로 $\alpha^{n+3}=p\alpha^{n+2}+q\alpha^{n+1}$, $\beta$도 같다. 빼서 $\beta-\alpha$로 나누면 점화식. $\alpha=\beta$이면 연속성(또는 [1-ⅰ]의 직접 전개)으로 같은 식을 얻는다.
+\end{proof}
+
+\subsection{더 알아보기}
+\begin{deeper}{확률로 바꾸면 — $|f_5|>1000$일 확률}
+공정한 동전이라면 앞면 횟수 $a\sim\mathrm B(5,\frac12)$이고 $\Prob(|f_5|>1000)=\frac{6}{32}=\frac{3}{16}$. 일반적으로 $f_n$은 $|\alpha|,|\beta|$ 중 큰 쪽의 $n$제곱 정도로 자란다. $(a,b)=(4,1)$이면 $x^2+4x-1=0$에서 $|\alpha|=2+\sqrt5\approx4.24$, $4.24^5\approx1364$로 $f_5$의 크기와 비슷하다($|f_5|=1292$).
+\end{deeper}
+
+\begin{deeper}{피보나치 수와 연결}
+$a=-1$, $b=1$이면 $x^2-x-1=0$, $\alpha,\beta=\frac{1\mp\sqrt5}2$이고 $f_n=F_{n+1}$(피보나치 수)이다. $f_n=\sum\alpha^{n-k}\beta^k$이 항상 정수라는 [1-ⅱ]는 비네 공식 $F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$의 값이 정수인 이유와 같다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제1-ⅰ] (10점)}]
+근과 계수의 관계에 의해 $\alpha+\beta=-a$, $\alpha\beta=-b$이므로
+\begin{align*}
+-af_{n+1}+bf_n&=(\alpha+\beta)\sum_{k=0}^{n+1}\alpha^{n+1-k}\beta^k-\alpha\beta\sum_{k=0}^{n}\alpha^{n-k}\beta^k\\
+&=\sum_{k=0}^{n+1}\alpha^{n+2-k}\beta^k+\sum_{k=0}^{n+1}\alpha^{n+1-k}\beta^{k+1}-\sum_{k=0}^{n}\alpha^{n+1-k}\beta^{k+1}\\
+&=\sum_{k=0}^{n+1}\alpha^{n+2-k}\beta^k+\beta^{n+2}=f_{n+2}.
+\end{align*}
+\pts{10점}
+\end{answer}
+
+\begin{answer}[{[문제1-ⅱ] (10점)}]
+명제 $p(n)$을 ``$f_n$과 $f_{n+1}$이 모두 정수이다''로 정하자. \pts{3점}
+
+(a) $f_1=\alpha+\beta=-a$, $f_2=(\alpha+\beta)^2-\alpha\beta=a^2+b$는 정수이므로 $p(1)$은 참이다. \pts{3점}
+
+(b) $p(k)$가 참이면 $f_k$, $f_{k+1}$이 정수이고, [1-ⅰ]에 의해 $f_{k+2}=-af_{k+1}+bf_k$도 정수이다. 따라서 $f_{k+1}$, $f_{k+2}$가 정수이므로 $p(k+1)$이 참이다. 수학적 귀납법에 의해 모든 $f_n$은 정수이다. \pts{4점}
+\end{answer}
+
+\begin{answer}[{[문제1-ⅲ] (10점)}]
+$a+b=5$이므로 $(a,b)$는 $(0,5),(1,4),\dots,(5,0)$의 $6$가지이다. 각각 $f_1=-a$, $f_2=a^2+b$와 [1-ⅰ]의 점화식 $f_{n+2}=-af_{n+1}+bf_n$으로 계산하면 다음과 같다. \pts{2점}
+\begin{center}\small
+\begin{tabular}{ccrrrrr}
+\toprule
+$(a,b)$ & 점화식 & $f_1$ & $f_2$ & $f_3$ & $f_4$ & $f_5$\\\midrule
+$(0,5)$ & $5f_n$ & $0$ & $5$ & $0$ & $25$ & $0$\\
+$(1,4)$ & $-f_{n+1}+4f_n$ & $-1$ & $5$ & $-9$ & $29$ & $-65$\\
+$(2,3)$ & $-2f_{n+1}+3f_n$ & $-2$ & $7$ & $-20$ & $61$ & $-182$\\
+$(3,2)$ & $-3f_{n+1}+2f_n$ & $-3$ & $11$ & $-39$ & $139$ & $-495$\\
+$(4,1)$ & $-4f_{n+1}+f_n$ & $-4$ & $17$ & $-72$ & $305$ & $-1292$\\
+$(5,0)$ & $-5f_{n+1}$ & $-5$ & $25$ & $-125$ & $625$ & $-3125$\\\bottomrule
+\end{tabular}
+\end{center}
+\pts{4점}
+따라서 $|f_5|>1000$인 것은 $(a,b)=(4,1)$, $(5,0)$, 즉 앞면이 $4$번 이상 나오는 경우이다. 동전 $5$번의 결과 중 앞면이 $4$번인 것은 $\C54=5$가지, $5$번인 것은 $1$가지이고 두 사건은 동시에 일어나지 않으므로 합의 법칙에 의해 구하는 경우의 수는 $5+1=6$이다. \pts{4점}
+\end{answer}

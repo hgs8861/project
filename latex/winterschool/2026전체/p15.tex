@@ -1,0 +1,102 @@
+\section{서울시립대학교(자연계열) 수시 — 두 선분이 겹치는 길이의 평균}\label{sec:p15}
+
+\subsection{기출문제}
+\univhead{서울시립대학교(자연계열) 수시}
+{함수의 증가와 감소, 삼각함수의 정적분, 몫의 미분법, 타원의 접선의 방정식, 음함수의 미분법, 여러 가지 수열의 합, 기댓값}
+{없음}
+{수학(4문제)}
+{120분}
+
+\begin{jesi}
+\textbf{[문제 4]} (115점)
+
+$1$부터 $n$ ($n\ge3$)까지의 자연수를 좌표로 갖는 서로 다른 $n$개의 점이 수직선 위에 있다. 이 중에서 서로 다른 세 점을 임의로 선택할 때, 그 세 점을 선택한 순서대로 각각 A, B, C라 하자. 수직선에서 두 선분 AB와 AC가 겹치는 부분의 길이를 확률변수 $X$라 할 때, 다음 물음에 답하여라.
+\end{jesi}
+
+(a) $X=1$일 확률을 구하여라. (40점)
+\solspace[7cm]
+
+(b) $X$의 평균을 구하여라. (75점)
+\solspace[9cm]
+
+\src{2026 수리논술나침반 XVIII, 23. 서울시립대학교(자연계열) 수시. [문제 1]$\sim$[문제 3](미적분·타원)은 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{핵심}\quad 두 선분은 모두 A에서 출발한다. B, C가 A의 \emph{같은 쪽}에 있으면 겹치는 부분은 A에서 더 가까운 점까지, \emph{반대쪽}이면 겹침은 점 A 하나(길이 $0$). 즉
+\[X=\begin{cases}\min(|B-A|,|C-A|)&(B,C\text{가 A의 같은 쪽})\\0&(\text{반대쪽})\end{cases}\]
+
+\textbf{논리 흐름}
+\begin{flow}
+\item 전체 ${}_n\mathrm P_3=n(n-1)(n-2)$가지 (순서 있는 선택).
+\item $X=k$ ($1\le k\le n-2$): B, C 중 하나는 A에서 정확히 거리 $k$, 다른 하나는 같은 쪽으로 $k$보다 멀리.
+\item A가 왼쪽 끝 쪽(B, C가 오른쪽)인 경우: A의 좌표 $m$, 가까운 점 $m+k$, 먼 점 $m+k+1\sim n$; B·C의 역할 교환 $2$배. $2\sum_{m=1}^{n-k-1}(n-m-k)=(n-k)(n-k-1)$.
+\item 왼쪽도 대칭으로 같은 수. 합 $2(n-k)(n-k-1)$.
+\item (a) $k=1$: $\frac{2(n-1)(n-2)}{n(n-1)(n-2)}=\frac2n$.
+\item (b) $\E(X)=\frac{2}{n(n-1)(n-2)}\sum_{k=1}^{n-2}k(n-k)(n-k-1)=\frac{n+1}{6}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 순열, 수학적 확률, 확률분포, 기댓값, $\sum k$, $\sum k^2$, $\sum k^3$, 대칭성.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``선택한 순서대로''이므로 표본공간은 순열 ${}_n\mathrm P_3$이다. 조합으로 세면 B, C의 역할 교환을 놓친다.
+\item $X=0$인 경우(B, C가 A의 양쪽)가 있음을 명시하면 분포 전체를 이해했다는 신호가 된다. 평균 계산에서는 $0$이라 기여하지 않는다.
+\item (b)의 $\sum k(n-k)(n-k-1)$은 $j=n-k$로 치환하면 $\sum_{j=2}^{n-1}(n-j)j(j-1)$이 되어 \textbf{03번(건국대 자연) 문항의 합과 똑같다}. $=\frac{n(n+1)(n-1)(n-2)}{12}$.
+\item 검산: $n=3\sim8$에서 모든 $(A,B,C)$를 조사하여 $\Prob(X=1)=\frac2n$, $\E(X)=\frac{n+1}6$을 확인했다. 대학 예시답안과 일치.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{확률분포}{dist-p15}
+확률변수 $X$가 갖는 값과 그 값을 가질 확률의 대응을 $X$의 확률분포라 한다. 이산확률변수는 $\sum_x\Prob(X=x)=1$이다.\\
+\src{정석 p.142 / 논증 p.78}
+\end{defn}
+
+\begin{thm}{거듭제곱의 합}{pow-p15}
+\[\sum_{k=1}^nk=\frac{n(n+1)}2,\quad\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6,\quad\sum_{k=1}^nk^3=\left\{\frac{n(n+1)}2\right\}^2.\]
+\src{수학Ⅰ 수열}
+\end{thm}
+
+\begin{thm}{조합 항등식으로 합 계산}{hock-p15}
+$\displaystyle\sum_{j=r}^{N}\C jr=\C{N+1}{r+1}$ (하키스틱 항등식). 예컨대 $\sum_{j}j(j-1)(n-j)$는 $\C{n+1}{4}$의 배수로 정리된다: $\sum_{j=1}^{n}j(j-1)(n-j)=2\C{n+1}4$.\\
+\src{정석 p.70 / 논증 p.40}
+\end{thm}
+\begin{proof}
+$j(j-1)(n-j)$는 ``$1\sim n+1$에서 네 수 $a<b<c<d$를 고를 때 $c=j+1$인 경우''를 세는 식의 $2$배이다: $a,b$는 $1\sim j$에서 $\C j2$, $d$는 $j+2\sim n+1$에서 $n-j$가지. 따라서 $\sum_j\C j2(n-j)=\C{n+1}4$.
+\end{proof}
+이를 쓰면 $\E(X)=\frac{2}{n(n-1)(n-2)}\cdot2\C{n+1}{4}=\frac{n+1}6$을 계산 없이 얻는다.
+
+\subsection{더 알아보기}
+\begin{deeper}{연속판: 구간 $[0,1]$에서 세 점}
+A, B, C를 $[0,1]$에서 독립적으로 균등하게 고르면 겹침 길이의 평균은 $\lim\frac{\E(X)}{n}=\frac16$이다. 직접 확인: A$=a$일 때 B, C가 모두 오른쪽일 확률 $(1-a)^2$, 그때 가까운 쪽까지 거리의 평균은 $\frac{1-a}{3}$ (두 균등 변수의 최솟값 평균). 왼쪽도 대칭이므로
+\[\E=\int_0^1\left\{\frac{(1-a)^3}{3}+\frac{a^3}{3}\right\}da=\frac1{12}+\frac1{12}=\frac16.\]
+이산 문제의 답 $\frac{n+1}6$과 정확히 맞물린다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제 4] (115점, 단계별 배점은 가정)}]
+$n$개의 점에서 서로 다른 세 점을 순서대로 택하는 경우의 수는 ${}_n\mathrm P_3=n(n-1)(n-2)$이고, 각 경우의 가능성은 같다. 두 선분 AB, AC는 모두 A를 끝점으로 하므로, B와 C가 A의 반대쪽에 있으면 겹치는 부분은 점 A뿐이어서 $X=0$이고, 같은 쪽에 있으면 겹치는 부분은 A와, B·C 중 A에 가까운 점을 잇는 선분이다. \pts{15점}
+
+\textbf{$X=k$인 경우의 수} ($1\le k\le n-2$).
+(ⅰ) B, C가 A의 오른쪽: A의 좌표가 $m$ ($1\le m\le n-k-1$)일 때, B$=m+k$이고 C가 $m+k+1,\dots,n$ 중 하나이거나, C$=m+k$이고 B가 그중 하나이다. 경우의 수는
+\[2\sum_{m=1}^{n-k-1}(n-m-k)=2\sum_{s=1}^{n-k-1}s=(n-k)(n-k-1).\]
+(ⅱ) B, C가 A의 왼쪽: 대칭에 의해 같은 수 $(n-k)(n-k-1)$이다.
+따라서 $X=k$인 경우는 $2(n-k)(n-k-1)$가지이다. ($X\ge n-1$은 불가능하다.) \pts{30점}
+
+\textbf{(a)} $k=1$이면 $2(n-1)(n-2)$가지이므로
+\[\Prob(X=1)=\frac{2(n-1)(n-2)}{n(n-1)(n-2)}=\frac2n.\] \pts{25점}
+
+\textbf{(b)} $X=0$은 평균에 기여하지 않으므로
+\[\E(X)=\frac{2}{n(n-1)(n-2)}\sum_{k=1}^{n-2}k(n-k)(n-k-1)=\frac{2}{n(n-1)(n-2)}\sum_{k=1}^{n-2}\{k^3-(2n-1)k^2+n(n-1)k\}.\]
+$N=n-2$로 두고 거듭제곱의 합 공식을 쓰면
+\begin{align*}
+\sum_{k=1}^{N}\{k^3-(2n-1)k^2+n(n-1)k\}
+&=\frac{N^2(N+1)^2}{4}-\frac{(2n-1)N(N+1)(2N+1)}{6}+\frac{n(n-1)N(N+1)}{2}\\
+&=\frac{n(n+1)(n-1)(n-2)}{12}
+\end{align*}
+이다. 따라서
+\[\E(X)=\frac{2}{n(n-1)(n-2)}\cdot\frac{n(n+1)(n-1)(n-2)}{12}=\frac{n+1}{6}.\] \pts{45점}
+\end{answer}

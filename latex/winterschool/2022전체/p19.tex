@@ -1,0 +1,95 @@
+\section{연세대학교(자연계) 수시 — 격자점의 개수와 기댓값}\label{sec:p19}
+
+\subsection{기출문제}
+\univhead{연세대학교(자연계) 수시}
+{이산확률변수, 기댓값, 로그함수, 사잇값 정리, 수열의 극한, 쌍곡선, 등차수열, 영벡터, 실수배, 평면벡터, 벡터의 성분}
+{국어, 영어, 수학, 과탐 중 2개 영역 등급의 합이 6 이내 (전형별로 상이함)}
+{수학 4문항 (소문항 9문항)}
+{90분}
+
+[문항1] 한 개의 주사위를 던져서 나오는 눈의 수를 $a$라 하자. $x$축, $y$축 및 직선 $x+y=a$로 둘러싸인 직각이등변삼각형에 대하여 다음 물음에 답하시오.
+
+[문항1-1] 직각이등변삼각형의 빗변 위의 점들 중 $x$좌표와 $y$좌표가 모두 음이 아닌 정수인 점들의 개수를 확률변수 $X$라 할 때, $\E(X)$의 값을 구하시오. [4점]
+\solspace[6cm]
+
+[문항1-2] 직각이등변삼각형의 둘레 또는 내부에 있는 점들 중 $x$좌표와 $y$좌표가 모두 음이 아닌 정수인 점들의 개수를 확률변수 $Y$라 할 때, $\E(Y)$의 값을 구하시오. [4점]
+\solspace[6cm]
+
+\src{2022 수리논술나침반 XIV, 35. 연세대학교(자연계) 수시. [문항2]$\sim$[문항4](극한·수열·도형)는 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 빗변 $x+y=a$ ($x,y\ge0$) 위의 격자점은 $(0,a),(1,a-1),\dots,(a,0)$의 $a+1$개 $\Rightarrow X=a+1$.
+\item 삼각형 둘레·내부의 격자점: $x+y=k$ ($k=0,1,\dots,a$) 위에 $k+1$개씩 $\Rightarrow Y=\sum_{k=0}^a(k+1)=\frac{(a+1)(a+2)}2$.
+\item $a$는 $1\sim6$에서 각각 확률 $\frac16$이므로 $X$, $Y$의 확률분포표를 만든다.
+\item $\E(X)=\E(a)+1=\frac72+1=\frac92$,\quad $\E(Y)=\frac16(3+6+10+15+21+28)=\frac{83}6$.
+\end{flow}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|cccccc|c}
+\toprule
+$a$ & $1$&$2$&$3$&$4$&$5$&$6$&합\\\midrule
+$X=a+1$ & $2$&$3$&$4$&$5$&$6$&$7$&\\
+$Y=\frac{(a+1)(a+2)}2$ & $3$&$6$&$10$&$15$&$21$&$28$&\\
+$\Prob$ & $\frac16$&$\frac16$&$\frac16$&$\frac16$&$\frac16$&$\frac16$&$1$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{사용 개념}\quad 이산확률변수, 확률분포, 기댓값과 그 선형성, 자연수의 거듭제곱의 합.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 확률변수 $X$, $Y$를 $a$의 \textbf{함수}로 먼저 쓰고, 확률분포(표)를 제시한 뒤 기댓값을 계산하는 순서를 지킨다.
+\item $\E(X)=\E(a+1)=\E(a)+1$처럼 선형성을 쓰면 간단하다. $\E(Y)$는 $\E\!\left(\frac{a^2+3a+2}{2}\right)=\frac{\E(a^2)+3\E(a)+2}2$로도 구할 수 있다: $\E(a^2)=\frac{91}6$.
+\item 구술 확장: $\E(Y)\ne\frac{(\E a+1)(\E a+2)}2=\frac{99}8$이다. 비선형 함수의 기댓값은 기댓값의 함수가 아니다(옌센 부등식).
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{defn}{확률변수·확률분포·기댓값}{rv-p19}
+이산확률변수 $X$가 값 $x_1,\dots,x_n$을 가질 확률이 $p_i=\Prob(X=x_i)$일 때 $\sum p_i=1$이고,
+\[\E(X)=\sum_{i=1}^nx_ip_i,\qquad \V(X)=\E\big((X-\E X)^2\big)=\E(X^2)-\{\E(X)\}^2.\]
+\src{정석 p.142, 146 / 논증 p.102}
+\end{defn}
+
+\begin{thm}{기댓값의 선형성}{lin-p19}
+상수 $a,b$에 대하여 $\E(aX+b)=a\E(X)+b$, $\V(aX+b)=a^2\V(X)$. 또한 두 확률변수에 대하여 $\E(X+Y)=\E(X)+\E(Y)$.\\
+\src{정석 p.146}
+\end{thm}
+\begin{proof}
+$\E(aX+b)=\sum(ax_i+b)p_i=a\sum x_ip_i+b\sum p_i=a\E(X)+b$. 분산은 $aX+b-\E(aX+b)=a(X-\E X)$에서 바로 나온다. 합에 대해서는 결합분포 $\Prob(X=x_i,Y=y_j)=p_{ij}$로 $\sum_{i,j}(x_i+y_j)p_{ij}=\sum_ix_i\sum_jp_{ij}+\sum_jy_j\sum_ip_{ij}$.
+\end{proof}
+
+\subsection{더 알아보기}
+\begin{deeper}{격자점의 개수와 넓이: 피크의 정리}
+꼭짓점이 격자점인 단순다각형의 넓이를 $S$, 내부 격자점 수를 $I$, 둘레 위 격자점 수를 $B$라 하면
+\[S=I+\frac B2-1.\]
+이 문제의 삼각형은 $S=\frac{a^2}2$, $B=3a$이므로 $I=\frac{(a-1)(a-2)}2$이고 $Y=I+B=\frac{(a+1)(a+2)}2$로 확인된다.
+\end{deeper}
+
+\begin{deeper}{옌센 부등식}
+$\varphi$가 아래로 볼록한 함수이면 $\varphi(\E X)\le\E\varphi(X)$이다. $Y=\varphi(a)=\frac{(a+1)(a+2)}2$는 볼록이므로 $\frac{99}8\le\frac{83}6$이 성립한다. 차이 $\frac{83}6-\frac{99}8=\frac{35}{24}=\frac12\V(a)$은 우연이 아니다. 이차함수에서는 $\E\varphi(X)-\varphi(\E X)=\frac{\varphi''}{2}\V(X)$가 정확히 성립한다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문항1-1]} (4점)]
+빗변은 $x+y=a$ ($0\le x\le a$)이고, 이 위의 점 중 두 좌표가 음이 아닌 정수인 점은 $(k,a-k)$ ($k=0,1,\dots,a$)이므로 $X=a+1$이다. \pts{2점}
+$a$는 $1,2,\dots,6$의 값을 각각 확률 $\frac16$로 가지므로 $X$는 $2,3,\dots,7$의 값을 각각 확률 $\frac16$로 가진다. 따라서
+\[\E(X)=\frac16(2+3+4+5+6+7)=\frac{27}6=\frac92.\]
+\pts{2점}
+\end{answer}
+
+\begin{answer}[{[문항1-2]} (4점)]
+삼각형의 둘레 또는 내부의 점 중 두 좌표가 음이 아닌 정수인 점 $(x,y)$는 $x+y=k$ ($k=0,1,\dots,a$)인 점들이고, 각 $k$에 대하여 $k+1$개 있다. 따라서
+\[Y=\sum_{k=0}^a(k+1)=\frac{(a+1)(a+2)}2.\]
+\pts{2점}
+$a=1,2,\dots,6$일 때 $Y=3,6,10,15,21,28$이고 각각의 확률은 $\frac16$이므로
+\[\E(Y)=\frac16(3+6+10+15+21+28)=\frac{83}6.\]
+\pts{2점}
+\end{answer}

@@ -1,0 +1,137 @@
+\section{가톨릭대학교(의예) 수시 — 조건부확률}\label{sec:p02}
+
+\subsection{기출문제}
+\univhead{가톨릭대학교(의예) 수시}
+{경우의 수, 확률, 조건부 확률, 소수, 소인수분해, 정수, 순열과 조합, 원순열, 여러 가지 수열의 합, 연속, 극대, 극소, 함수의 증가와 감소, 도함수의 활용, 함수의 그래프, 부정적분, 정적분}
+{국어, 수학(가형), 영어, 과탐(2과목 평균) 중 3개 영역 등급 합 4 이내 및 한국사 4등급 이내}
+{수학(3문항, 3문제)}
+{100분}
+
+\textbf{[문항 1]} 제시문 (ㄱ)～(ㄴ)을 읽고 논제에 답하시오. (170점)
+\begin{jesi}
+(ㄱ) 상자 A에는 검은 공 $1$개와 흰 공 $4$개가 들어 있고 상자 B에는 검은 공 $3$개와 흰 공 $2$개가 들어 있다. 서로 다른 주사위 $3$개를 동시에 던져 나온 눈의 수 중 가장 큰 수와 가장 작은 수의 차이가 $2$ 또는 $4$이면 상자 A에서, 아니면 상자 B에서 공을 하나 뽑는 시행을 두 번 반복한다. (단, 뽑힌 공은 상자에 다시 넣지 않는다.)
+
+\medskip
+(ㄴ) 제시문 (ㄱ)의 시행에 대하여 첫 번째 시행에서 검은 공이 나올 확률을 $p$, 첫 번째 시행에서 흰 공이 나왔을 때 두 번째 시행에서 검은 공이 나올 확률을 $q$라고 하자.
+\end{jesi}
+[논제] (170점) 제시문 (ㄴ)의 $p$와 $q$의 값을 각각 구하고 그 근거를 논술하시오.
+\solspace[11cm]
+
+\src{2022 수리논술나침반 XIV, 03. 가톨릭대학교(의예) 수시. [문항 3]은 03번에 수록, [문항 4](미분)는 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 상자 A가 선택될 확률 $a=\Prob(\text{최댓값}-\text{최솟값}\in\{2,4\})$를 \textbf{포함배제}로 센다.
+\item 첫 시행은 ``상자 선택 $\to$ 공 색깔''의 2단계 $\Rightarrow$ \textbf{전확률 공식}으로 $p$.
+\item 둘째 시행은 주사위를 새로 던지므로 \textbf{상자 선택이 첫 시행과 독립}. 공은 비복원이므로 \emph{어느 상자에서 흰 공이 빠졌는지}에 따라 상자 구성이 달라진다.
+\item $\Prob(\text{1회 흰}\cap\text{2회 검})$을 (1회 상자, 2회 상자) $2\times2=4$가지로 나누어 계산한다.
+\item $q=\dfrac{\Prob(\text{1회 흰}\cap\text{2회 검})}{\Prob(\text{1회 흰})}$, $\Prob(\text{1회 흰})=1-p$.
+\end{flow}
+
+\textbf{사용 개념}\quad 경우의 수(포함배제), 조건부확률, 확률의 곱셈정리, 전확률 공식, 독립·종속.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item \textbf{세기의 근거}를 쓴다. ``차이가 $2$인 경우는 $48$가지''만 쓰면 감점 요인. 최솟값 $m$, 최댓값 $m+2$로 고정하고 포함배제로 $3^3-2\cdot2^3+1^3=12$.
+\item ``두 번째 시행의 상자 선택은 첫 번째 시행과 \textbf{독립}''을 명시해야 곱셈정리 사용이 정당화된다.
+\item $q$는 조건부확률의 정의식으로 보인다. $\Prob(\text{1회 흰})=1-p=\frac{26}{45}$을 재활용.
+\item 면접 예상 질문: ``$q$가 $p$보다 큰 이유를 직관적으로 설명해 보라.'' (흰 공이 빠지면 그 상자의 검은 공 비율이 올라간다.)
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{defn}{조건부확률}{cond}
+표본공간 $S$의 두 사건 $A,B$에 대하여 $\Prob(A)>0$일 때, 사건 $A$가 일어났다고 가정할 때 사건 $B$가 일어날 확률을 \textbf{$A$가 일어났을 때의 $B$의 조건부확률}이라 하고
+\[\Prob(B\,|\,A)=\frac{\Prob(A\cap B)}{\Prob(A)}\]
+로 정의한다. 근원사건이 같은 정도로 기대되면 $\Prob(B\,|\,A)=\dfrac{n(A\cap B)}{n(A)}$.\\
+\src{정석 p.107 / 논증 p.64}
+\end{defn}
+
+\begin{thm}{확률의 곱셈정리}{mult}
+$\Prob(A)>0,\ \Prob(B)>0$이면 $\Prob(A\cap B)=\Prob(A)\,\Prob(B\,|\,A)=\Prob(B)\,\Prob(A\,|\,B)$.
+일반적으로 $\Prob(A_1\cap\cdots\cap A_{n-1})>0$이면
+\[\Prob(A_1\cap\cdots\cap A_n)=\Prob(A_1)\,\Prob(A_2|A_1)\cdots\Prob(A_n|A_1\cap\cdots\cap A_{n-1}).\]
+\src{정석 p.107}
+\end{thm}
+\begin{proof}
+첫 식은 정의 \ref{def:cond}의 양변에 $\Prob(A)$를 곱한 것이다. 일반형은 귀납법: $B=A_1\cap\cdots\cap A_{n-1}$로 두면 $\Prob(B\cap A_n)=\Prob(B)\Prob(A_n|B)$이고 $\Prob(B)$에 귀납 가정을 적용한다.
+\end{proof}
+
+\begin{thm}{전확률 공식}{total}
+사건 $B_1,\dots,B_k$가 서로 배반이고 $B_1\cup\cdots\cup B_k=S$, $\Prob(B_i)>0$이면 임의의 사건 $A$에 대하여
+\[\Prob(A)=\sum_{i=1}^{k}\Prob(B_i)\,\Prob(A\,|\,B_i).\]
+\end{thm}
+\begin{proof}
+$A=\bigcup_i (A\cap B_i)$이고 $A\cap B_i$들은 서로 배반이므로 $\Prob(A)=\sum_i\Prob(A\cap B_i)$. 각 항에 곱셈정리를 적용한다.
+\end{proof}
+
+\begin{thm}{포함배제 원리}{incl}
+유한집합 $A,B,C$에 대하여
+\begin{align*}
+n(A\cup B)&=n(A)+n(B)-n(A\cap B),\\
+n(A\cup B\cup C)&=\textstyle\sum n(A)-\sum n(A\cap B)+n(A\cap B\cap C).
+\end{align*}
+\src{정석 p.8 / 논증 p.7}
+\end{thm}
+\begin{proof}
+원소 $x$가 정확히 $r\ (\ge1)$개의 집합에 속하면 우변에서 $\C r1-\C r2+\C r3=1-(1-1)^r=1$번 세어진다(두 집합도 같다).
+\end{proof}
+\textbf{적용}\quad 최솟값 $m$, 최댓값 $m+d$인 순서쌍의 수: $\{m,\dots,m+d\}^3$에서 ``$m$이 없는 것'', ``$m+d$가 없는 것''을 빼면 $(d+1)^3-2d^3+(d-1)^3=6d\ (d\ge1)$.
+
+\subsection{더 알아보기}
+\begin{deeper}{범위(range)의 분포와 순서통계량}
+$k$면 주사위 $n$개를 던질 때 범위 $R=M-m$의 분포는 포함배제로
+\[\Prob(R=d)=\frac{(k-d)\,\bigl[(d+1)^n-2d^n+(d-1)^n\bigr]}{k^n}\quad(1\le d\le k-1),\qquad \Prob(R=0)=\frac{k}{k^n}.\]
+$n=3,k=6$이면 $\Prob(R=d)=\frac{6d(6-d)}{216}$. 확인: $6+\sum_{d=1}^{5}6d(6-d)=216$.\\
+$\blacktriangleright$ 연속형: $[0,1]$ 균등분포 $n$개의 범위의 밀도는 $n(n-1)r^{n-2}(1-r)$ (베타분포) — 대학 확률론의 \textbf{순서통계량}.
+\end{deeper}
+
+\begin{deeper}{베이즈 정리 — ``거꾸로'' 묻기}
+``두 번째에 검은 공이 나왔을 때 첫 번째 공이 상자 A에서 나왔을 확률''처럼 결과로부터 원인을 묻는 확률은
+\[\Prob(B_i\,|\,A)=\frac{\Prob(B_i)\Prob(A|B_i)}{\sum_j\Prob(B_j)\Prob(A|B_j)}\]
+(정리 \ref{thm:total}와 정의 \ref{def:cond}의 결합). 10번 서강대(자연계 1차) [1-3]이 이 구조이다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[(170점)]
+\textbf{(1) 상자 A가 선택될 확률}\par
+세 주사위의 눈을 순서쌍 $(x_1,x_2,x_3)$으로 나타내면 전체 경우의 수는 $6^3=216$이다.
+최솟값이 $m$, 최댓값이 $m+d$ $(d\ge1)$인 경우의 수는 $\{m,\dots,m+d\}^3$에서 $m$을 포함하지 않는 것과 $m+d$를 포함하지 않는 것을 포함배제로 빼서 $(d+1)^3-2d^3+(d-1)^3=6d$이다. $m$의 값은 $6-d$가지이므로 차이가 $d$인 경우의 수는 $6d(6-d)$이고, $d=2,4$일 때 각각 $48$이다. 따라서
+\[\Prob(\text{상자 A})=\frac{96}{216}=\frac49,\qquad \Prob(\text{상자 B})=\frac59.\]
+\pts{40점}
+
+\textbf{(2) $p$의 값}\par
+상자 A, B가 선택되는 사건은 서로 배반이고 합이 전체이므로 전확률 공식에 의해
+\[p=\frac49\cdot\frac15+\frac59\cdot\frac35=\frac{19}{45}.\]
+\pts{30점}
+
+\textbf{(3) $q$의 값}\par
+첫 번째 시행에서 흰 공이 나오는 사건을 $W_1$, 두 번째 시행에서 검은 공이 나오는 사건을 $K_2$라 하면 $\Prob(W_1)=1-p=\frac{26}{45}$.
+두 번째 시행의 상자 선택은 주사위를 새로 던져 정하므로 첫 번째 시행과 독립이다. 공은 다시 넣지 않으므로 A에서 흰 공이 빠지면 A는 (검 $1$, 흰 $3$), B에서 흰 공이 빠지면 B는 (검 $3$, 흰 $1$)이 된다. \pts{30점}
+
+두 시행의 상자에 따라 나누면
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{cc|l}
+\toprule
+1회 상자 & 2회 상자 & 확률\\
+\midrule
+A & A & $\frac49\cdot\frac45\cdot\frac49\cdot\frac14$\\
+A & B & $\frac49\cdot\frac45\cdot\frac59\cdot\frac35$\\
+B & A & $\frac59\cdot\frac25\cdot\frac49\cdot\frac15$\\
+B & B & $\frac59\cdot\frac25\cdot\frac59\cdot\frac34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[\Prob(W_1\cap K_2)=\frac{16}{45}\left(\frac19+\frac13\right)+\frac29\left(\frac{4}{45}+\frac{5}{12}\right)=\frac{64}{405}+\frac{91}{810}=\frac{73}{270}.\]
+\pts{50점}
+\[q=\Prob(K_2\,|\,W_1)=\frac{\Prob(W_1\cap K_2)}{\Prob(W_1)}=\frac{73/270}{26/45}=\frac{73}{156}.\]
+\pts{20점}
+\hfill \textbf{답} \; $p=\dfrac{19}{45},\quad q=\dfrac{73}{156}$
+\end{answer}
+

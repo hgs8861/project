@@ -1,0 +1,103 @@
+\section{고려대학교(자연계) 모의 — 회로의 신뢰도와 베이즈 정리}\label{sec:p05}
+
+\subsection{기출문제}
+\univhead{고려대학교(자연계) 모의}
+{미분, 적분, 기하, 조건부확률}
+{국어, 수학, 영어, 탐구(1과목) 4개 영역 등급의 합이 8 이내 및 한국사 4등급 이내}
+{수학(4문항, 7문제)}
+{80분}
+
+\begin{jesi}
+\textbf{[문항 4]} 다음 글을 읽고 물음에 답하시오. (15점)
+
+부품 A, B, C가 아래 그림과 같이 연결되어 작동하는 회로가 있다.
+\begin{center}
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+\draw[thick] (0,0)--(1,0);
+\draw[thick] (1,0.7)--(1,-0.7);
+\draw[thick] (1,0.7)--(1.6,0.7); \draw[thick] (2.6,0.7)--(3.2,0.7);
+\draw[thick] (1,-0.7)--(1.6,-0.7); \draw[thick] (2.6,-0.7)--(3.2,-0.7);
+\draw[thick] (1.6,0.4) rectangle (2.6,1.0); \node at (2.1,0.7) {A};
+\draw[thick] (1.6,-1.0) rectangle (2.6,-0.4); \node at (2.1,-0.7) {B};
+\draw[thick] (3.2,0.7)--(3.2,-0.7);
+\draw[thick] (3.2,0)--(4,0);
+\draw[thick] (4,-0.3) rectangle (5,0.3); \node at (4.5,0) {C};
+\draw[thick] (5,0)--(6,0);
+\end{tikzpicture}
+\end{center}
+이 회로는 부품 A와 B 중 적어도 하나가 정상이고 부품 C가 정상이면 작동한다.
+새로 생산된 부품이 불량일 확률은
+\[\text{부품 A: }20\%,\qquad\text{부품 B: }25\%,\qquad\text{부품 C: }10\%\]
+이고 부품 A, 부품 B, 부품 C가 불량일 사건은 각각 독립이다.
+\end{jesi}
+
+4-1) 새로 생산된 부품 A, B, C를 연결하였을 때 회로가 작동하지 않았다면 부품 A가 불량일 확률은 얼마인가?
+\solspace[10cm]
+
+\src{2024 수리논술나침반 XVI, 12. 고려대학교(자연계) 모의. [문항 1]$\sim$[문항 3](미적분·벡터)은 생략. 회로 그림은 원본의 설명을 바탕으로 다시 그림}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 사건 정의: $H$ = 회로가 작동하지 않음, $K$ = A가 불량. 구하는 것은 $\Prob(K\,|\,H)$.
+\item 작동 $=(\text{A 정상}\cup\text{B 정상})\cap\text{C 정상}$. 독립이므로 $\Prob(\text{작동})=(1-0.2\times0.25)(1-0.1)=0.95\times0.9=0.855$, $\Prob(H)=0.145=\frac{29}{200}$.
+\item $K\cap H$: A 불량이면 회로는 ``B 정상이고 C 정상''일 때만 작동 $\Rightarrow$ $\Prob(K\cap H)=0.2\times(1-0.75\times0.9)=0.2\times0.325=\frac{13}{200}$.
+\item $\Prob(K\,|\,H)=\frac{13}{29}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 독립사건, 여사건, 확률의 곱셈정리, 조건부확률(베이즈 정리).
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 사건에 이름을 붙이고 ``구하는 것은 $\Prob(K|H)$''라고 먼저 선언한다. 채점 기준의 첫 단계인 경우가 많다.
+\item $\Prob(H)$는 대학 답안처럼 A, B, C의 상태를 표로 나누어 더해도 되고(경우 $4$가지), 여사건으로 한 줄에 구해도 된다. 표를 쓸 때는 경우가 \textbf{배반이며 빠짐없음}을 보여야 한다.
+\item 사전확률 $\Prob(K)=0.2$가 ``작동하지 않았다''는 정보로 $\frac{13}{29}\approx0.448$까지 올라간다. 이 \textbf{확률의 갱신}을 해석할 수 있으면 구술에서 좋은 인상을 준다.
+\item 구술 질문 예: C가 불량일 확률은? $\Prob(\text{C 불량}|H)=\frac{0.1}{0.145}=\frac{20}{29}$. 두 값의 합이 $1$보다 큰 이유는? (A, C가 동시에 불량일 수 있으므로 배반이 아니다.)
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{사건의 독립}{ind-p05}
+$\Prob(A\cap B)=\Prob(A)\Prob(B)$일 때 두 사건 $A$, $B$는 서로 독립이라 한다. $A$, $B$가 독립이면 $A$와 $B^C$, $A^C$와 $B^C$도 독립이다. 세 사건 이상은 모든 부분 모임에 대해 곱셈 공식이 성립할 때 독립이다.\\
+\src{정석 p.120 / 논증 p.64}
+\end{defn}
+
+\begin{thm}{확률의 곱셈정리와 전확률}{mult-p05}
+$\Prob(A\cap B)=\Prob(A)\Prob(B|A)$. 또 $A_1,\dots,A_n$이 표본공간의 분할이면
+\[\Prob(B)=\sum_{i}\Prob(A_i)\Prob(B|A_i),\qquad \Prob(A_k|B)=\frac{\Prob(A_k)\Prob(B|A_k)}{\sum_i\Prob(A_i)\Prob(B|A_i)}.\]
+\src{정석 p.107 / 논증 p.64}
+\end{thm}
+\begin{proof}
+첫 식은 조건부확률의 정의를 정리한 것이다. $B=\bigcup_i(B\cap A_i)$이고 $B\cap A_i$는 서로 배반이므로 덧셈정리와 곱셈정리로 둘째 식, 이를 정의에 대입하면 셋째 식(베이즈 정리)을 얻는다.
+\end{proof}
+
+\textbf{적용}\quad 분할 $K$, $K^C$에 대해 $\Prob(H|K)=1-0.75\times0.9=0.325$, $\Prob(H|K^C)=1-0.9=0.1$이므로
+\[\Prob(K|H)=\frac{0.2\times0.325}{0.2\times0.325+0.8\times0.1}=\frac{0.065}{0.145}=\frac{13}{29}.\]
+
+\subsection{더 알아보기}
+\begin{deeper}{신뢰도 공학 — 직렬과 병렬}
+부품이 정상일 확률(신뢰도)을 $r_i$라 하면, 독립인 부품들의
+\[\text{직렬 연결: }R=\prod r_i,\qquad\text{병렬 연결: }R=1-\prod(1-r_i).\]
+복잡한 회로도 직렬·병렬 블록으로 쪼개어 계산한다. 이 문제의 회로 신뢰도는 $\{1-(0.2)(0.25)\}\times0.9=0.855$. 다리(bridge) 회로처럼 직렬·병렬로 쪼개지지 않는 경우에는 한 부품의 상태로 조건을 걸어 나누는 \textbf{조건화 기법}을 쓴다.
+\end{deeper}
+
+\begin{deeper}{베이즈 정리와 진단}
+의학 검사에서 ``양성일 때 실제 환자일 확률''도 같은 구조이다. 사전확률(유병률)이 작으면 검사가 정확해도 사후확률이 의외로 작을 수 있는데, 이를 \textbf{기저율 오류}라 한다. 이 문제에서는 ``고장의 원인으로 어느 부품을 의심할까''를 사후확률로 비교하는 것이 고장 진단의 기본 원리이다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문항 4] 4-1) (15점, 단계별 배점은 가정)}]
+회로가 작동하지 않는 사건을 $H$, 부품 A가 불량인 사건을 $K$라 하면 구하는 확률은 $\Prob(K\,|\,H)=\dfrac{\Prob(K\cap H)}{\Prob(H)}$이다. \pts{2점}
+
+부품 A, B, C가 정상일 확률은 각각 $\frac45$, $\frac34$, $\frac9{10}$이고 서로 독립이다. 회로가 작동하는 것은 ``A, B 중 적어도 하나가 정상''이고 ``C가 정상''인 경우이므로
+\[\Prob(H^C)=\left(1-\frac15\times\frac14\right)\times\frac{9}{10}=\frac{19}{20}\times\frac{9}{10}=\frac{171}{200},\qquad\Prob(H)=\frac{29}{200}.\] \pts{5점}
+
+A가 불량이면 회로는 B와 C가 모두 정상일 때에만 작동하므로
+\[\Prob(K\cap H)=\frac15\times\left(1-\frac34\times\frac9{10}\right)=\frac15\times\frac{13}{40}=\frac{13}{200}.\] \pts{5점}
+
+따라서 구하는 확률은
+\[\Prob(K\,|\,H)=\frac{13/200}{29/200}=\frac{13}{29}.\] \pts{3점}
+\end{answer}

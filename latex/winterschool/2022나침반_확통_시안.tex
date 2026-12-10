@@ -1,0 +1,555 @@
+% =====================================================================
+%  광주과학고 2학년 겨울 방과후 — 확률과 통계 수리논술 학습지 (시안)
+%  출처: 2022 수리논술나침반 XIV (서울대·KAIST 제외)
+%  컴파일: xelatex 2회
+% =====================================================================
+\documentclass[10.5pt,a4paper]{article}
+
+% ---------- 한글 / 글꼴 ----------
+\usepackage{kotex}
+\setmainhangulfont{NanumMyeongjo}[BoldFont=NanumMyeongjo Bold,ItalicFont=NanumMyeongjo,ItalicFeatures={FakeSlant=0.15}]
+\setsanshangulfont{NanumGothic}[BoldFont=NanumGothic Bold]
+\setmainfont{TeX Gyre Termes}
+
+% ---------- 수식 / 표 / 그림 ----------
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,multirow,tabularx}
+\usepackage{enumitem}
+\usepackage[a4paper,margin=20mm,top=24mm,bottom=22mm,headsep=8mm]{geometry}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!60!black}
+
+\linespread{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---------- 색 ----------
+\definecolor{defblue}{RGB}{33,90,160}
+\definecolor{thmorange}{RGB}{200,100,20}
+\definecolor{probgreen}{RGB}{20,120,90}
+\definecolor{ansgray}{RGB}{90,90,90}
+\definecolor{deepviolet}{RGB}{110,60,150}
+\definecolor{notered}{RGB}{180,40,40}
+
+% ---------- 머리말/꼬리말 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily 광주과학고 2학년 겨울 방과후 \textbar\ 확률과 통계 수리논술}
+\fancyhead[R]{\small\sffamily 2022 수리논술나침반 XIV}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 제목 서식 ----------
+\titleformat{\section}{\Large\sffamily\bfseries\color{probgreen}}{}{0pt}{}[\vspace{-2pt}{\color{probgreen}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\sffamily\bfseries}{\color{probgreen}\thesubsection}{0.6em}{}
+\renewcommand{\thesubsection}{\arabic{subsection}.}
+\titlespacing*{\section}{0pt}{6pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% ---------- 박스 환경 ----------
+\tcbuselibrary{theorems,breakable,skins}
+
+% 정의 (파랑)
+\newtcbtheorem[number within=section]{defn}{정의}{%
+  enhanced,breakable,colback=defblue!5,colframe=defblue,
+  fonttitle=\sffamily\bfseries,coltitle=white,
+  separator sign={\ \textbar},description delimiters none,
+  arc=2pt,boxrule=0.8pt,left=6pt,right=6pt,top=4pt,bottom=4pt}{def}
+
+% 정리 (주황)
+\newtcbtheorem[use counter from=defn]{thm}{정리}{%
+  enhanced,breakable,colback=thmorange!6,colframe=thmorange,
+  fonttitle=\sffamily\bfseries,coltitle=white,
+  separator sign={\ \textbar},description delimiters none,
+  arc=2pt,boxrule=0.8pt,left=6pt,right=6pt,top=4pt,bottom=4pt}{thm}
+
+% 기출문제 원문
+\newtcolorbox{problem}[1]{enhanced,breakable,colback=white,colframe=probgreen,
+  boxrule=1pt,arc=0pt,title={\sffamily\bfseries #1},fonttitle=\large,
+  colbacktitle=probgreen,coltitle=white,left=8pt,right=8pt,top=6pt,bottom=6pt}
+
+% 제시문 (원본의 사각 테두리 재현)
+\newtcolorbox{jesi}{enhanced,breakable,colback=gray!4,colframe=gray!60,
+  boxrule=0.5pt,arc=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+% 예시 답안 (답안지 형식)
+\newtcolorbox{answer}[1][]{enhanced,breakable,colback=white,colframe=ansgray,
+  boxrule=0.6pt,arc=0pt,left=10pt,right=10pt,top=6pt,bottom=6pt,
+  title={\sffamily\bfseries 예시 답안 #1},fonttitle=\normalsize,
+  colbacktitle=ansgray!15,coltitle=black,
+  borderline west={3pt}{0pt}{ansgray}}
+
+% 더 알아보기
+\newtcolorbox{deeper}[1]{enhanced,breakable,colback=deepviolet!4,colframe=deepviolet,
+  boxrule=0.6pt,arc=2pt,title={\sffamily\bfseries 더 알아보기 \textbar\ #1},
+  fonttitle=\normalsize,coltitle=white,left=6pt,right=6pt}
+
+% 답안 작성 포인트
+\newtcolorbox{point}{enhanced,breakable,colback=notered!4,colframe=notered!70,
+  boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+% 증명
+\renewcommand{\proofname}{\sffamily\bfseries 증명}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---------- 기호 ----------
+\newcommand{\Prob}{\mathrm{P}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\C}[2]{{}_{#1}\mathrm{C}_{#2}}
+\newcommand{\Hh}[2]{{}_{#1}\mathrm{H}_{#2}}
+\newcommand{\src}[1]{{\small\color{gray}\sffamily[#1]}}
+
+\begin{document}
+
+% =====================================================================
+\begin{center}
+{\sffamily\bfseries\LARGE 확률과 통계 \;수리논술 학습지}\\[4pt]
+{\sffamily\large 2022 수리논술나침반 XIV 기출 \;|\; 시안}\\[2pt]
+{\small 광주과학고등학교 2학년 겨울 방과후}
+\end{center}
+
+\vspace{2pt}
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.4pt,arc=2pt,left=8pt,right=8pt]
+\textbf{\sffamily 이 학습지의 구성}\quad 각 문항은 다음 다섯 단계로 이루어져 있다.
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=2pt,leftmargin=18pt]
+\item \textbf{기출문제}: 원본 제시문·논제를 그대로 옮김
+\item \textbf{문제 분석}: 논리 흐름, 사용 개념, 답안·구술 면접 포인트
+\item \textbf{개념 정리}: \textcolor{defblue}{\textbf{정의}}\,/\,\textcolor{thmorange}{\textbf{정리}}는 박스, 증명은 박스 아래
+\item \textbf{예시 답안}: 실제 답안지에 쓰는 분량·형식 기준
+\item \textbf{더 알아보기}: 교과 밖으로 이어지는 수학
+\end{enumerate}
+\small 참고 문헌 표기 — \textbf{[정석]} 실력 수학의 정석 확률과 통계(홍성대), \textbf{[논증]} 수리논술의 기초 논증노트 6 확률과 통계(김철한). 쪽수는 책의 인쇄 쪽수.
+\end{tcolorbox}
+
+\begin{center}
+\small
+\begin{tabular}{clll}
+\toprule
+ & 대학·전형 & 핵심 개념 & 쪽\\
+\midrule
+I & 가톨릭대(의예) 수시 [문항 1] & 조건부확률, 곱셈정리, 전확률, 포함배제 & \pageref{sec:p1}\\
+II & 서강대(자연계 1차) 수시 [문항 1] & 확률변수, 이항분포, 기댓값·분산, 구분구적법 & \pageref{sec:p2}\\
+III & 경희대(의학계) 모의 [논제 I-3] & 이항분포, 하키스틱 항등식, 정규근사 & \pageref{sec:p3}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{I. 가톨릭대학교(의예) 수시 — 조건부확률}\label{sec:p1}
+
+\subsection{기출문제}
+\begin{problem}{[문항 1] 제시문 (ㄱ)～(ㄴ)을 읽고 논제에 답하시오. (170점)}
+\begin{jesi}
+(ㄱ) 상자 A에는 검은 공 $1$개와 흰 공 $4$개가 들어 있고 상자 B에는 검은 공 $3$개와 흰 공 $2$개가 들어 있다. 서로 다른 주사위 $3$개를 동시에 던져 나온 눈의 수 중 가장 큰 수와 가장 작은 수의 차이가 $2$ 또는 $4$이면 상자 A에서, 아니면 상자 B에서 공을 하나 뽑는 시행을 두 번 반복한다. (단, 뽑힌 공은 상자에 다시 넣지 않는다.)
+
+\medskip
+(ㄴ) 제시문 (ㄱ)의 시행에 대하여 첫 번째 시행에서 검은 공이 나올 확률을 $p$, 첫 번째 시행에서 흰 공이 나왔을 때 두 번째 시행에서 검은 공이 나올 확률을 $q$라고 하자.
+\end{jesi}
+\textbf{[논제]} (170점) 제시문 (ㄴ)의 $p$와 $q$의 값을 각각 구하고 그 근거를 논술하시오.
+\end{problem}
+\src{2022 수리논술나침반 XIV, 03. 가톨릭대학교(의예) 수시}
+
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},itemsep=1pt,topsep=2pt]
+\item 상자 A가 선택될 확률 $a=\Prob(\text{최댓값}-\text{최솟값}\in\{2,4\})$를 \textbf{세기}로 구한다.
+\item 첫 시행: 상자 선택 $\to$ 공 색깔의 2단계 시행 $\Rightarrow$ \textbf{전확률 공식}으로 $p$.
+\item 둘째 시행은 \textbf{주사위를 새로 던지므로 상자 선택이 첫 시행과 독립}이다. 그러나 공은 비복원이므로 첫 시행에서 \emph{어느 상자에서 흰 공이 빠졌는지}에 따라 상자 구성이 달라진다.
+\item $\Prob(\text{1회 흰}\cap\text{2회 검})$을 (1회 상자, 2회 상자) $2\times2=4$가지로 나누어 계산한다.
+\item $q=\dfrac{\Prob(\text{1회 흰}\cap\text{2회 검})}{\Prob(\text{1회 흰})}$, 여기서 $\Prob(\text{1회 흰})=1-p$.
+\end{enumerate}
+
+\textbf{사용 개념}\quad 경우의 수(포함배제), 조건부확률, 확률의 곱셈정리, 전확률 공식, 독립·종속.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item \textbf{세기의 근거}를 반드시 쓴다. ``차이가 $2$인 경우는 $48$가지''만 쓰면 감점 요인. 최솟값 $m$, 최댓값 $m+2$로 고정하고 포함배제로 $3^3-2\cdot2^3+1^3=12$를 보이면 깔끔하다.
+\item ``두 번째 시행의 상자 선택은 첫 번째 시행과 \textbf{독립}''이라는 문장을 명시해야 곱셈정리 사용이 정당화된다.
+\item $q$는 조건부확률임을 정의식으로 보여 줄 것. $\Prob(\text{1회 흰})=1-p=\tfrac{26}{45}$을 재활용하면 계산이 준다.
+\item 면접 예상 질문: ``$q$가 $p$보다 큰 이유를 직관적으로 설명해 보라.''\; (흰 공이 빠지면 남은 상자에서 검은 공의 비율이 올라가므로)
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{defn}{조건부확률}{cond}
+표본공간 $S$의 두 사건 $A,B$에 대하여 $\Prob(A)>0$일 때, 사건 $A$가 일어났다고 가정할 때 사건 $B$가 일어날 확률을 \textbf{$A$가 일어났을 때의 $B$의 조건부확률}이라 하고
+\[
+\Prob(B\,|\,A)=\frac{\Prob(A\cap B)}{\Prob(A)}
+\]
+로 정의한다. 근원사건이 같은 정도로 기대되면 $\Prob(B\,|\,A)=\dfrac{n(A\cap B)}{n(A)}$이다.\\
+\src{정석 p.107 / 논증 p.64}
+\end{defn}
+
+\begin{thm}{확률의 곱셈정리}{mult}
+$\Prob(A)>0,\ \Prob(B)>0$이면
+\[\Prob(A\cap B)=\Prob(A)\,\Prob(B\,|\,A)=\Prob(B)\,\Prob(A\,|\,B).\]
+일반적으로 $\Prob(A_1\cap\cdots\cap A_{n-1})>0$이면
+\[\Prob(A_1\cap\cdots\cap A_n)=\Prob(A_1)\,\Prob(A_2|A_1)\cdots\Prob(A_n|A_1\cap\cdots\cap A_{n-1}).\]
+\src{정석 p.107}
+\end{thm}
+\begin{proof}
+첫 식은 정의 \ref{def:cond}의 양변에 $\Prob(A)$를 곱한 것이다. 일반형은 $n$에 대한 귀납법: $B=A_1\cap\cdots\cap A_{n-1}$로 두면 $\Prob(B\cap A_n)=\Prob(B)\Prob(A_n|B)$이고, $\Prob(B)$에 귀납 가정을 적용한다.
+\end{proof}
+
+\begin{thm}{전확률 공식}{total}
+사건 $B_1,\dots,B_k$가 서로 배반이고 $B_1\cup\cdots\cup B_k=S$, $\Prob(B_i)>0$이면 임의의 사건 $A$에 대하여
+\[\Prob(A)=\sum_{i=1}^{k}\Prob(B_i)\,\Prob(A\,|\,B_i).\]
+\end{thm}
+\begin{proof}
+$A=\bigcup_i (A\cap B_i)$이고 $A\cap B_i$들은 서로 배반이므로 덧셈정리에 의해 $\Prob(A)=\sum_i\Prob(A\cap B_i)$. 각 항에 곱셈정리를 적용한다.
+\end{proof}
+
+\begin{thm}{포함배제 원리 (두·세 집합)}{incl}
+유한집합 $A,B,C$에 대하여
+\begin{align*}
+n(A\cup B)&=n(A)+n(B)-n(A\cap B),\\
+n(A\cup B\cup C)&=\textstyle\sum n(A)-\sum n(A\cap B)+n(A\cap B\cap C).
+\end{align*}
+\src{정석 p.8 / 논증 p.7}
+\end{thm}
+\begin{proof}
+$A\cup B$의 원소 $x$가 우변에서 몇 번 세어지는지 본다. $x$가 정확히 $r\ (\ge1)$개의 집합에 속하면 세 집합의 경우 우변에서 $\C{r}{1}-\C{r}{2}+\C{r}{3}=1-(1-1)^r=1$번 세어진다. 두 집합도 같다.
+\end{proof}
+
+\textbf{적용}\quad 최솟값이 $m$, 최댓값이 $m+d$인 순서쌍의 개수: $T=\{m,\dots,m+d\}^3$에서 ``$m$이 없는 것''($U$), ``$m+d$가 없는 것''($V$)을 빼면
+\[ n(T)-n(U\cup V)=(d+1)^3-2d^3+(d-1)^3=6d\quad(d\ge1). \]
+$d=2$이면 $12$, $d=4$이면 $24$이고 $m$의 선택은 $6-d$가지이다.
+
+\subsection{예시 답안}
+\begin{answer}[(실제 답안지 작성 기준)]
+\textbf{(1) 상자 A가 선택될 확률}\par
+세 주사위의 눈을 순서쌍 $(x_1,x_2,x_3)$으로 나타내면 전체 경우의 수는 $6^3=216$이다.
+최솟값이 $m$, 최댓값이 $m+d$ $(d\ge1)$인 경우의 수는 $\{m,\dots,m+d\}^3$에서 $m$을 포함하지 않는 것과 $m+d$를 포함하지 않는 것을 포함배제로 빼서
+\[(d+1)^3-2d^3+(d-1)^3=6d\]
+이다. $m$이 될 수 있는 값은 $6-d$가지이므로 최댓값과 최솟값의 차이가 $d$인 경우의 수는 $6d(6-d)$이다. 따라서 $d=2$일 때 $48$, $d=4$일 때 $48$이고, 상자 A가 선택될 확률은
+\[ a=\frac{48+48}{216}=\frac49,\qquad \text{상자 B가 선택될 확률은 } \frac59 .\]
+
+\textbf{(2) $p$의 값}\par
+첫 번째 시행에서 상자 A, B가 선택되는 사건은 서로 배반이고 합이 전체이므로 전확률 공식에 의해
+\[p=\frac49\cdot\frac15+\frac59\cdot\frac35=\frac{4+15}{45}=\frac{19}{45}.\]
+
+\textbf{(3) $q$의 값}\par
+첫 번째 시행에서 흰 공이 나오는 사건을 $W_1$, 두 번째 시행에서 검은 공이 나오는 사건을 $K_2$라 하자. $\Prob(W_1)=1-p=\frac{26}{45}$이다.
+두 번째 시행의 상자 선택은 주사위를 새로 던져 정하므로 첫 번째 시행과 독립이다. 한편 공은 다시 넣지 않으므로, 첫 번째에 흰 공을 뽑은 상자는 흰 공이 한 개 줄어든다. 즉 A에서 흰 공이 빠지면 A는 (검 $1$, 흰 $3$), B에서 흰 공이 빠지면 B는 (검 $3$, 흰 $1$)이 된다.
+첫 번째, 두 번째 시행의 상자에 따라 나누면
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{cc|l}
+\toprule
+1회 상자 & 2회 상자 & $\Prob(W_1\cap K_2\cap\text{해당 경우})$\\
+\midrule
+A & A & $\frac49\cdot\frac45\cdot\frac49\cdot\frac14$\\
+A & B & $\frac49\cdot\frac45\cdot\frac59\cdot\frac35$\\
+B & A & $\frac59\cdot\frac25\cdot\frac49\cdot\frac15$\\
+B & B & $\frac59\cdot\frac25\cdot\frac59\cdot\frac34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+이므로
+\[\Prob(W_1\cap K_2)=\frac{16}{45}\left(\frac19+\frac13\right)+\frac29\left(\frac{4}{45}+\frac{5}{12}\right)=\frac{64}{405}+\frac{91}{810}=\frac{73}{270}.\]
+따라서 조건부확률의 정의에 의해
+\[q=\Prob(K_2\,|\,W_1)=\frac{\Prob(W_1\cap K_2)}{\Prob(W_1)}=\frac{73/270}{26/45}=\frac{73}{156}.\]
+\hfill \textbf{답} \; $p=\dfrac{19}{45},\quad q=\dfrac{73}{156}$
+\end{answer}
+
+\subsection{더 알아보기}
+\begin{deeper}{범위(range)의 분포와 순서통계량}
+$k$면 주사위 $n$개를 던질 때 최댓값 $M$, 최솟값 $m$에 대하여 범위 $R=M-m$의 분포는 포함배제로
+\[\Prob(R=d)=\frac{(k-d)\,\bigl[(d+1)^n-2d^n+(d-1)^n\bigr]}{k^n}\quad(1\le d\le k-1),\qquad \Prob(R=0)=\frac{k}{k^n}.\]
+$n=3,k=6$이면 $\Prob(R=d)=\dfrac{6d(6-d)}{216}$. 확인: $6+\sum_{d=1}^{5}6d(6-d)=6+210=216$.\\
+$\blacktriangleright$ 연속형으로 가면 $[0,1]$의 균등분포 $n$개의 범위의 밀도는 $n(n-1)r^{n-2}(1-r)$ (베타분포) — 대학 확률론의 \textbf{순서통계량}.
+\end{deeper}
+
+\begin{deeper}{베이즈 정리 — ``거꾸로'' 묻기}
+같은 상황에서 ``두 번째에 검은 공이 나왔을 때, 첫 번째 공이 상자 A에서 나왔을 확률''처럼 \emph{결과로부터 원인}을 묻는 확률은
+\[\Prob(B_i\,|\,A)=\frac{\Prob(B_i)\Prob(A|B_i)}{\sum_j\Prob(B_j)\Prob(A|B_j)}\]
+로 계산한다(정리 \ref{thm:total}와 정의 \ref{def:cond}의 결합). 서강대 [1-3]이 바로 이 구조이다.
+\end{deeper}
+
+% =====================================================================
+\newpage
+\section{II. 서강대학교(자연계 1차) 수시 — 확률변수와 기댓값}\label{sec:p2}
+
+\subsection{기출문제}
+\begin{problem}{[문항 1] 다음 제시문을 읽고 물음에 답하시오.}
+\begin{jesi}
+[가] 어떤 시행에서 표본공간 $S$의 각 원소에 단 하나의 실수가 대응되는 함수를 확률변수라 하고, 확률변수 $X$가 어떤 값 $x$를 가질 확률을 기호로 $\Prob(X=x)$와 같이 나타낸다.
+
+[나] 이산확률변수 $X$의 확률질량함수가 $\Prob(X=x_i)=p_i$ $(i=1,2,\cdots,n)$일 때 확률변수 $X$의 기댓값은 다음과 같다.
+\[\E(X)=x_1p_1+x_2p_2+\cdots+x_np_n=\sum_{i=1}^{n}x_ip_i\]
+
+[다] 함수 $f(x)$가 닫힌구간 $[a,b]$에서 연속이면 다음 등식이 성립한다.
+\[\lim_{n\to\infty}\sum_{k=1}^{n}f(x_k)\Delta x=\int_a^b f(x)\,dx\quad\Bigl(\text{단, }\Delta x=\frac{b-a}{n},\ x_k=a+k\Delta x\Bigr)\]
+\end{jesi}
+\begin{enumerate}[label={[1-\arabic*]},leftmargin=36pt,itemsep=4pt]
+\item 어느 봉사 동아리에서 신입 회원을 모집했는데, $20$명의 학생이 지원 서류를 제출하였다. 그중에서 $4$명의 남학생과 $3$명의 여학생은 자신의 성별을 밝혔으나, 나머지 $13$명은 성별을 밝히지 않았다. 그리고 성별을 밝히지 않은 학생이 남학생 또는 여학생일 확률은 각각 $\frac12$로 같다. $20$명의 신입회원 신청자들 중에서 여학생의 수를 확률변수 $X$라고 할 때, $X$의 확률질량함수와 분산을 구하시오.
+\item 이산확률변수 $X$가 자연수들로 이루어진 집합 $\{2n+1,\,2n+2,\,2n+3,\,\cdots,\,4n\}$에서 임의로 선택된 숫자일 때, $\displaystyle\lim_{n\to\infty}2n\,\E\!\left(\frac1X\right)$을 구하시오.
+\item 한 개의 주사위를 던져 $1,2,3$이 나오면 동전 한 개를 던진다. 이때 앞면이 나오면 주사위에서 얻은 결과에 $1$을 더하고 뒷면이 나오면 $2$를 더한다. 한편, $4,5,6$이 나오면 금화 $6$개와 은화 $4$개가 들어있는 주머니에서 임의로 두 개를 동시에 꺼내어 금화 두 개가 나오면 주사위에서 얻은 결과에서 $1$을 빼고 아니면 $2$를 뺀다. 이렇게 해서 얻어진 결과가 $4$ 이상일 때, 처음 던진 주사위의 눈이 짝수일 확률을 구하시오.
+\item 정상적인 동전의 한 면은 빨간색, 다른 면은 초록색이고 각 면이 나올 확률은 같다. 반면, 비정상적인 동전의 한 면은 빨간색, 다른 면은 파란색이고 빨간색 면이 나올 확률은 $p$이다.\\
+두 개의 주머니 $A$와 $B$가 있다. 주머니 $A$에는 정상적인 동전과 비정상적인 동전이 한 개씩 들어 있고, 주머니 $B$에는 정상적인 동전 한 개와 비정상적인 동전 두 개가 들어 있다.\\
+주머니 $B$에서 동전 한 개를 임의로 꺼내어 주머니 $A$에 넣은 후 주머니 $A$에서 두 개의 동전을 동시에 꺼내어 던졌다. 이때 같은 색의 면이 나올 확률이 $\frac49$가 되게 하는 $p$의 값을 구하시오.
+\end{enumerate}
+\end{problem}
+\src{2022 수리논술나침반 XIV, 21. 서강대학교(자연계 1차) 수시. [문항 2](미적분)는 생략}
+
+\subsection{문제 분석}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{c|X|X}
+\toprule
+소문항 & 논리 흐름 & 핵심 개념\\
+\midrule
+1-1 & 미공개 $13$명 중 여학생 수 $Y\sim\mathrm B(13,\frac12)$ $\to$ $X=Y+3$ (평행이동) & 이항분포, $\V(aX+b)=a^2\V(X)$\\
+1-2 & 균등분포 $\to$ $\E(1/X)$를 합으로 $\to$ $\frac1n$을 묶어 구분구적법 & 기댓값 정의, 정적분과 급수\\
+1-3 & 주사위 눈별로 결과값의 분포 표 작성 $\to$ $\Prob(A)$, $\Prob(A\cap B)$ & 곱셈정리, 조건부확률(베이즈)\\
+1-4 & B에서 옮긴 동전 종류로 분할 $\to$ 각 경우 두 동전의 조합별 계산 $\to$ $p$에 대한 이차방정식 & 전확률 공식, 독립시행\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item \textbf{[1-1]} 확률질량함수는 \textbf{정의역}($x=3,4,\dots,16$)까지 써야 완결. $X$를 직접 이항분포라 하면 틀린다 — $X$는 이항분포를 평행이동한 것.
+\item \textbf{[1-2]} 합 $\sum_{k=1}^{2n}\frac1{2n+k}$를 $[0,2]$ 위의 한 번의 구분구적으로 볼 수도 있다: $\sum_{k=1}^{2n}\frac{1}{2+k/n}\cdot\frac1n\to\int_0^2\frac{dx}{2+x}=\ln2$. 대학 답안처럼 둘로 나눌 필요가 없다. 제시문 [다]의 형태($\Delta x$, $x_k$)에 맞춰 \textbf{무엇이 $f$, $a,b$인지 명시}할 것.
+\item \textbf{[1-3]} ``동전/금화 시행은 주사위 결과에 따라 정해지고, 그 결과는 서로 독립''을 밝혀야 곱셈정리가 정당화된다. 금화 두 개 확률 $\frac{\C62}{\C{10}2}=\frac13$의 근거도 쓴다.
+\item \textbf{[1-4]} 이차방정식의 \textbf{두 근 중 하나를 버리는 이유}($0\le p\le1$)를 반드시 적는다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{defn}{확률변수·확률분포·기댓값·분산}{rv}
+표본공간 $S$의 각 원소에 실수 하나를 대응시키는 함수 $X$를 \textbf{확률변수}라 한다. 이산확률변수 $X$의 값 $x_1,\dots,x_n$과 $p_i=\Prob(X=x_i)$의 대응을 \textbf{확률분포}(확률질량함수)라 하며 $p_i\ge0$, $\sum p_i=1$이다.
+\[\E(X)=\sum_{i}x_ip_i,\qquad \V(X)=\E\bigl((X-m)^2\bigr)=\E(X^2)-\{\E(X)\}^2\quad(m=\E(X)),\qquad \sigma(X)=\sqrt{\V(X)}.\]
+\src{정석 p.142, 146 / 논증 p.102}
+\end{defn}
+
+\begin{thm}{평균·분산의 선형변환}{lin}
+상수 $a,b$에 대하여 $\E(aX+b)=a\E(X)+b$, \quad $\V(aX+b)=a^2\V(X)$.
+\end{thm}
+\begin{proof}
+$\E(aX+b)=\sum(ax_i+b)p_i=a\sum x_ip_i+b\sum p_i=a\E(X)+b$.
+$\V(aX+b)=\E\bigl((aX+b-(am+b))^2\bigr)=\E\bigl(a^2(X-m)^2\bigr)=a^2\V(X)$.
+\end{proof}
+
+\begin{defn}{이항분포}{binom}
+한 번의 시행에서 사건 $E$가 일어날 확률이 $p$일 때, 이 시행을 독립적으로 $n$회 반복하여 $E$가 일어나는 횟수를 $X$라 하면
+\[\Prob(X=r)=\C{n}{r}\,p^r q^{n-r}\quad(q=1-p,\ r=0,1,\dots,n).\]
+이 분포를 \textbf{이항분포}라 하고 $\mathrm B(n,p)$로 나타낸다. \src{정석 p.159 / 논증 p.125}
+\end{defn}
+
+\begin{thm}{이항분포의 평균과 분산}{binommv}
+$X\sim\mathrm B(n,p)$이면 \quad $\E(X)=np$,\quad $\V(X)=npq$.
+\end{thm}
+\begin{proof}
+$r\,\C nr=n\,\C{n-1}{r-1}$을 이용한다.
+\[\E(X)=\sum_{r=1}^{n}r\C nr p^rq^{n-r}=np\sum_{r=1}^{n}\C{n-1}{r-1}p^{r-1}q^{(n-1)-(r-1)}=np(p+q)^{n-1}=np.\]
+같은 방법으로 $r(r-1)\C nr=n(n-1)\C{n-2}{r-2}$에서 $\E\bigl(X(X-1)\bigr)=n(n-1)p^2$.
+따라서 $\V(X)=\E(X(X-1))+\E(X)-\{\E(X)\}^2=n(n-1)p^2+np-n^2p^2=np(1-p)=npq$.
+\end{proof}
+\textit{다른 증명}\; $i$번째 시행에서 $E$가 일어나면 $1$, 아니면 $0$인 $X_i$를 두면 $X=X_1+\cdots+X_n$, $\E(X_i)=p$, $\V(X_i)=pq$이고 $X_i$들이 독립이므로 합의 평균·분산이 각각 더해진다. (독립인 확률변수의 분산의 가법성은 교과 밖 — 더 알아보기 참고)
+
+\begin{thm}{정적분과 급수의 합 (구분구적법)}{riemann}
+$f$가 $[a,b]$에서 연속이면 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}f\!\left(a+\frac{(b-a)k}{n}\right)\frac{b-a}{n}=\int_a^b f(x)\,dx$.\quad 특히 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}f\!\left(\frac kn\right)\frac1n=\int_0^1f(x)\,dx$.
+\end{thm}
+\begin{proof}[증명 개요]
+$[a,b]$를 $n$등분한 소구간에서 $f$의 최솟값 $m_k$, 최댓값 $M_k$에 대해 $\sum m_k\Delta x\le\sum f(x_k)\Delta x\le\sum M_k\Delta x$. $f$가 닫힌구간에서 연속이면 균등연속이므로 $\sum(M_k-m_k)\Delta x\to0$이고, 양 끝이 모두 정적분으로 수렴한다. (균등연속성은 대학 해석학 내용)
+\end{proof}
+
+\subsection{예시 답안}
+\begin{answer}[{[1-1]}]
+성별을 밝히지 않은 $13$명 중 여학생의 수를 $Y$라 하자. 각 학생이 여학생일 확률은 $\frac12$이고 서로 독립이므로 $Y$는 이항분포 $\mathrm B\!\left(13,\frac12\right)$를 따른다. 여학생임을 밝힌 학생이 $3$명이므로 $X=Y+3$이다. 따라서
+\[\Prob(X=x)=\Prob(Y=x-3)=\C{13}{x-3}\left(\frac12\right)^{13}\quad(x=3,4,5,\dots,16).\]
+또한 $\V(Y)=13\cdot\frac12\cdot\frac12=\frac{13}4$이고 $\V(Y+3)=\V(Y)$이므로 \quad $\V(X)=\dfrac{13}{4}$.
+\end{answer}
+
+\begin{answer}[{[1-2]}]
+$X$는 $2n$개의 값 $2n+k\ (k=1,\dots,2n)$을 각각 확률 $\frac1{2n}$로 가지므로 제시문 [나]에 의해
+\[2n\,\E\!\left(\frac1X\right)=2n\sum_{k=1}^{2n}\frac1{2n}\cdot\frac1{2n+k}=\sum_{k=1}^{2n}\frac{1}{2n+k}=\sum_{k=1}^{2n}\frac{1}{2+\frac kn}\cdot\frac1n.\]
+$f(x)=\dfrac1{2+x}$는 $[0,2]$에서 연속이고, $\Delta x=\frac{2-0}{2n}=\frac1n$, $x_k=\frac kn$으로 두면 제시문 [다]에 의해
+\[\lim_{n\to\infty}2n\,\E\!\left(\frac1X\right)=\int_0^2\frac{dx}{2+x}=\Bigl[\ln(2+x)\Bigr]_0^2=\ln4-\ln2=\ln2.\]
+\end{answer}
+
+\begin{answer}[{[1-3]}]
+금화 $6$개, 은화 $4$개에서 두 개를 꺼낼 때 금화 두 개일 확률은 $\frac{\C62}{\C{10}2}=\frac{15}{45}=\frac13$이다. 주사위의 결과가 정해진 뒤의 시행(동전 또는 주머니)은 주사위와 독립이므로 곱셈정리에 의해 최종 결과의 분포는 다음과 같다.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}\small
+\begin{tabular}{c|cc|cc|cc||cc|cc|cc}
+\toprule
+주사위 & \multicolumn{2}{c|}{1} & \multicolumn{2}{c|}{2} & \multicolumn{2}{c||}{3} & \multicolumn{2}{c|}{4} & \multicolumn{2}{c|}{5} & \multicolumn{2}{c}{6}\\
+결과 & 2 & 3 & 3 & 4 & 4 & 5 & 3 & 2 & 4 & 3 & 5 & 4\\
+확률 & $\frac1{12}$ & $\frac1{12}$ & $\frac1{12}$ & $\frac1{12}$ & $\frac1{12}$ & $\frac1{12}$ & $\frac1{18}$ & $\frac19$ & $\frac1{18}$ & $\frac19$ & $\frac1{18}$ & $\frac19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+결과가 $4$ 이상인 사건을 $A$, 주사위 눈이 짝수인 사건을 $B$라 하면
+\[\Prob(A)=\frac3{12}+\frac1{18}+\frac1{18}+\frac19=\frac{17}{36},\qquad \Prob(A\cap B)=\frac1{12}+\frac1{18}+\frac19=\frac{9}{36}.\]
+따라서 \quad $\Prob(B\,|\,A)=\dfrac{\Prob(A\cap B)}{\Prob(A)}=\dfrac{9}{17}$.
+\end{answer}
+
+\begin{answer}[{[1-4]}]
+주머니 $B$에서 꺼낸 동전이 정상일 확률은 $\frac13$, 비정상일 확률은 $\frac23$이다. 두 동전의 앞뒤는 서로 독립이다.
+
+(i) 정상 동전을 옮긴 경우: $A$는 (정상 $2$, 비정상 $1$). 꺼낸 두 동전이 (정상, 비정상)일 확률 $\frac23$, 이때 같은 색은 둘 다 빨강뿐이므로 $\frac12p$. (정상, 정상)일 확률 $\frac13$, 같은 색일 확률 $\frac14+\frac14=\frac12$. 따라서 $\frac23\cdot\frac p2+\frac13\cdot\frac12=\frac p3+\frac16$.
+
+(ii) 비정상 동전을 옮긴 경우: $A$는 (정상 $1$, 비정상 $2$). (정상, 비정상)일 확률 $\frac23$, 같은 색일 확률 $\frac p2$. (비정상, 비정상)일 확률 $\frac13$, 같은 색일 확률 $p^2+(1-p)^2$. 따라서 $\frac p3+\frac13\{p^2+(1-p)^2\}=\frac23p^2-\frac13p+\frac13$.
+
+전확률 공식에 의해
+\[\frac13\left(\frac p3+\frac16\right)+\frac23\left(\frac23p^2-\frac13p+\frac13\right)=\frac49
+\iff 8p^2-2p-3=0\iff(4p-3)(2p+1)=0.\]
+$0\le p\le1$이므로 \quad $p=\dfrac34$.
+\end{answer}
+
+\subsection{더 알아보기}
+\begin{deeper}{조화수와 오일러 상수}
+$H_n=1+\frac12+\cdots+\frac1n$이라 하면 [1-2]의 값은 $H_{4n}-H_{2n}$이다. $H_n=\ln n+\gamma+O\!\left(\frac1n\right)$ ($\gamma\approx0.5772$, 오일러–마스케로니 상수)이므로 $H_{4n}-H_{2n}\to\ln\frac{4n}{2n}=\ln2$. 구분구적법 없이도 같은 결론.\\
+$\blacktriangleright$ 증명 아이디어: $\int_k^{k+1}\frac{dx}x<\frac1k<\int_{k-1}^{k}\frac{dx}x$를 더해 $H_n-\ln n$이 단조 감소하고 아래로 유계임을 보인다.
+\end{deeper}
+
+\begin{deeper}{젠센 부등식 — $\E(1/X)$와 $1/\E(X)$}
+$f$가 아래로 볼록이면 $\E(f(X))\ge f(\E(X))$ (\textbf{젠센 부등식}). $f(x)=\frac1x\ (x>0)$에 적용하면 $\E\!\left(\frac1X\right)\ge\frac1{\E(X)}$.
+[1-2]에서 $\E(X)=3n+\frac12$이므로 $2n\cdot\frac{1}{\E(X)}\to\frac23\approx0.667$, 실제 극한은 $\ln2\approx0.693$으로 부등식과 맞는다. 면접에서 ``$\E(1/X)=1/\E(X)$인가?''를 물으면 이 예로 반례를 들 수 있다.
+\end{deeper}
+
+\begin{deeper}{독립인 확률변수의 합의 분산}
+$X,Y$가 독립이면 $\E(XY)=\E(X)\E(Y)$이고 $\V(X+Y)=\V(X)+\V(Y)$. 일반적으로 $\V(X+Y)=\V(X)+\V(Y)+2\,\mathrm{Cov}(X,Y)$이며 공분산 $\mathrm{Cov}(X,Y)=\E(XY)-\E(X)\E(Y)$가 $0$이 되는 것이 독립의 결과이다. 정리 \ref{thm:binommv}의 ``다른 증명''의 근거.
+\end{deeper}
+
+% =====================================================================
+\newpage
+\section{III. 경희대학교(의학계) 모의 — 이항분포와 정규근사}\label{sec:p3}
+
+\subsection{기출문제}
+\begin{problem}{다음 제시문을 읽고 논제에 답하시오. (60점) \;—\; [논제 I-3]}
+\begin{jesi}
+[라] 서로 다른 $n$개에서 $r$ $(0\le r\le n)$개를 택하는 조합의 수는
+\[\C nr=\frac{n!}{r!\,(n-r)!}\]
+\end{jesi}
+\textbf{[논제 I-3]}\;
+대한과 민국 모두 현재 $1$원을 가지고 있다. 대한은 $1$원을 위험자산에 투자하고 민국은 $1$원을 은행에 예금한다. 대한과 민국의 $n$일 후의 재산을 각각 $A_n$과 $B_n$이라 하자. (단, $A_0=B_0=1$, $n=1,2,\cdots$) 대한의 $n+1$일 후 재산은 $p$의 확률로 $uA_n$, $q$의 확률로 $dA_n$이 되고 민국의 $n+1$일 후의 재산은 항상 $rB_n$이 된다. (단, $p+q=1$, $p>0$, $q>0$이고 $u>r>1>d>0$) $n$일 후의 대한의 재산은 각 $n$마다 서로 독립적으로 결정된다고 할 때, 다음 질문에 답하시오.
+
+\smallskip
+(1) $\mathrm P_k$을 $k$일 동안 대한의 재산이 정확히 $m$번 상승할 확률이라고 정의하자. 다음 식의 값이 $a_1,a_2,a_3,a_4$에 대하여 다음과 같이 표현될 때 $a_1+a_2+a_3$의 값을 구하시오. (단, $m$은 $2022$보다 작은 자연수) (15점)
+\[\sum_{k=m}^{2022}\mathrm P_k\times q^{-k}=p^{a_1}\times q^{a_2}\times{}_{a_3}\mathrm C_{a_4}\]
+
+(2) $r^4=ud^3$일 때, $64$일 후의 대한이의 재산이 민국의 재산보다 크거나 같을 확률이 $0.1587$이라고 한다. $p$와 $q$의 값을 구하시오. (단, $0.1<p<0.9$이며 $Z$가 표준정규분포를 따르는 확률변수일 때, $\Prob(0\le Z\le1)=0.3413$, $\Prob(0\le Z\le2)=0.4772$, $\Prob(0\le Z\le3)=0.4987$로 계산한다.) (10점)
+\end{problem}
+\src{2022 수리논술나침반 XIV, 11. 경희대학교(의학계) 모의. 제시문 [가]～[다], 논제 I-1, I-2(미적분·도형)는 생략}
+
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},itemsep=1pt,topsep=2pt]
+\item 상승 횟수 $X_k\sim\mathrm B(k,p)$를 세우면 $\mathrm P_k=\C km p^mq^{k-m}$.
+\item $q^{-k}$를 곱하면 $k$에 의존하는 부분이 $\C km$만 남는다: $\sum\mathrm P_kq^{-k}=\left(\frac pq\right)^m\sum_{k=m}^{2022}\C km$.
+\item \textbf{하키스틱 항등식} $\sum_{k=m}^{N}\C km=\C{N+1}{m+1}$으로 정리 $\Rightarrow$ $a_1=m,\ a_2=-m,\ a_3=2023$.
+\item (2) $A_{64}=u^Xd^{64-X}$, $B_{64}=r^{64}=(ud^3)^{16}=u^{16}d^{48}$ $\Rightarrow$ $A_{64}\ge B_{64}\iff (u/d)^{X-16}\ge1\iff X\ge16$.
+\item $X\sim\mathrm B(64,p)\approx\mathrm N(64p,64pq)$, 표준화 후 $0.1587=0.5-0.3413$에서 $\frac{16-64p}{8\sqrt{pq}}=1$.
+\item 이차방정식의 두 근 중 \textbf{부호 조건}으로 하나를 버린다.
+\end{enumerate}
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (1)의 표현은 유일하지 않다: $\C{2023}{m+1}=\C{2023}{2022-m}$. 그래도 $a_3=2023$은 변하지 않으므로 답은 $2023$. 이 점을 한 줄 언급하면 좋다.
+\item (2)에서 $u/d>1$이므로 $(u/d)^{X-16}\ge1\iff X\ge16$ — \textbf{밑이 1보다 크다}는 근거를 쓸 것.
+\item 정규근사를 쓰려면 ``$n$이 충분히 크다''의 근거($np\ge5,\ nq\ge5$)를 \textbf{$p$를 구한 뒤에} 확인하는 것이 논리적으로 맞다.
+\item \textbf{대학 예시답안의 빈틈}: $\left(16-64p\right)^2=64pq$를 풀면 $65p^2-33p+4=0$, 즉 $p=\frac15$ 또는 $p=\frac4{13}$. 두 값 모두 $0.1<p<0.9$를 만족하므로, $\frac{16-64p}{8\sqrt{pq}}=1>0$에서 $p<\frac14$임을 써서 $\frac4{13}$을 버려야 한다. 대학 답안은 이 과정을 생략했다 — 구술에서 짚으면 좋은 포인트.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{thm}{파스칼의 법칙과 하키스틱 항등식}{hockey}
+(1) $\C nr=\C{n-1}{r-1}+\C{n-1}{r}$ \quad $(1\le r\le n-1)$\\[2pt]
+(2) 자연수 $m\le N$에 대하여 \quad $\displaystyle\sum_{k=m}^{N}\C km=\C{m}{m}+\C{m+1}{m}+\cdots+\C Nm=\C{N+1}{m+1}$.\\
+\src{정석 p.48, 68 / 논증 p.26, 47}
+\end{thm}
+\begin{proof}
+(1) $\{1,\dots,n\}$에서 $r$개를 고를 때 원소 $n$을 포함하는 것 $\C{n-1}{r-1}$가지, 포함하지 않는 것 $\C{n-1}{r}$가지.
+
+(2) \textit{대수적 증명.} (1)에서 $\C km=\C{k+1}{m+1}-\C{k}{m+1}$이므로 합이 망원급수가 되어 $\C{N+1}{m+1}-\C{m}{m+1}=\C{N+1}{m+1}$ (단, $\C m{m+1}=0$).
+
+\textit{조합적 증명.} $\{1,\dots,N+1\}$에서 $m+1$개를 고르는 방법을 \textbf{가장 큰 원소} $k+1$로 분류하면, 나머지 $m$개는 $\{1,\dots,k\}$에서 고르므로 $\C km$가지. $k=m,\dots,N$에 대해 더하면 된다.
+
+\textit{생성함수 증명.} (대학 답안의 방법) $\sum_{k=m}^{N}(1+x)^k=\frac{(1+x)^{N+1}-(1+x)^m}{x}$에서 양변의 $x^m$의 계수를 비교한다.
+\end{proof}
+
+\begin{defn}{정규분포와 표준화}{normal}
+연속확률변수 $X$의 확률밀도함수가 $f(x)=\dfrac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-m)^2}{2\sigma^2}}$일 때 $X$는 \textbf{정규분포} $\mathrm N(m,\sigma^2)$를 따른다고 한다. $\E(X)=m$, $\V(X)=\sigma^2$.
+$X\sim\mathrm N(m,\sigma^2)$이면 $Z=\dfrac{X-m}{\sigma}\sim\mathrm N(0,1)$ (\textbf{표준화}).\\
+\src{정석 p.176 / 논증 p.135}
+\end{defn}
+
+\begin{thm}{이항분포의 정규근사}{approx}
+$X\sim\mathrm B(n,p)$이고 $n$이 충분히 크면($np\ge5$, $nq\ge5$) $X$는 근사적으로 정규분포 $\mathrm N(np,\,npq)$를 따른다. 즉
+\[\Prob(a\le X\le b)\approx\Prob\!\left(\frac{a-np}{\sqrt{npq}}\le Z\le\frac{b-np}{\sqrt{npq}}\right).\]
+\src{정석 p.184}
+\end{thm}
+\textbf{증명에 대하여}\quad 고교 과정에서는 그래프 관찰로 받아들인다. 엄밀한 증명은 드무아브르–라플라스 정리(아래 더 알아보기)로, 스털링 공식 $n!\sim\sqrt{2\pi n}\,(n/e)^n$을 이용해 $\C nr p^rq^{n-r}\approx\frac{1}{\sqrt{2\pi npq}}e^{-\frac{(r-np)^2}{2npq}}$를 보인다.
+
+\subsection{예시 답안}
+\begin{answer}[(1)]
+$k$일 동안 대한의 재산이 상승한 횟수를 $X_k$라 하면 매일의 상승 여부는 확률 $p$로 서로 독립이므로 $X_k\sim\mathrm B(k,p)$이고, $k\ge m$일 때
+\[\mathrm P_k=\Prob(X_k=m)=\C km\,p^mq^{k-m}.\]
+따라서
+\[\sum_{k=m}^{2022}\mathrm P_kq^{-k}=\sum_{k=m}^{2022}\C km\,p^mq^{-m}=p^mq^{-m}\sum_{k=m}^{2022}\C km.\]
+파스칼의 법칙 $\C km=\C{k+1}{m+1}-\C k{m+1}$에 의해 (단, $\C m{m+1}=0$)
+\[\sum_{k=m}^{2022}\C km=\sum_{k=m}^{2022}\bigl(\C{k+1}{m+1}-\C k{m+1}\bigr)=\C{2023}{m+1}.\]
+그러므로 $\displaystyle\sum_{k=m}^{2022}\mathrm P_kq^{-k}=p^m\,q^{-m}\,\C{2023}{m+1}$이고 $a_1=m,\ a_2=-m,\ a_3=2023$.
+($\C{2023}{m+1}=\C{2023}{2022-m}$로 써도 $a_3=2023$은 같다.)
+\hfill\textbf{답}\; $a_1+a_2+a_3=2023$
+\end{answer}
+
+\begin{answer}[(2)]
+$64$일 동안의 상승 횟수를 $X$라 하면 $X\sim\mathrm B(64,p)$이고 $A_{64}=u^Xd^{64-X}$, $B_{64}=r^{64}$이다. $r^4=ud^3$이므로 $B_{64}=(ud^3)^{16}=u^{16}d^{48}$. 따라서
+\[A_{64}\ge B_{64}\iff u^{X-16}\ge d^{X-16}\iff\left(\frac ud\right)^{X-16}\ge1\iff X\ge16\quad\left(\because\ \frac ud>1\right).\]
+$n=64$가 충분히 크므로 $X$는 근사적으로 $\mathrm N(64p,\,64pq)$를 따르고
+\[\Prob(X\ge16)=\Prob\!\left(Z\ge\frac{16-64p}{8\sqrt{pq}}\right)=0.1587=0.5-0.3413=\Prob(Z\ge1).\]
+$\Prob(Z\ge z)$는 $z$에 대해 감소하므로 $\dfrac{16-64p}{8\sqrt{pq}}=1$이다. 이로부터 $16-64p>0$, 즉 $p<\frac14$이고, 양변을 제곱하면
+\[(16-64p)^2=64p(1-p)\iff 65p^2-33p+4=0\iff(5p-1)(13p-4)=0.\]
+$p<\frac14$이므로 $p=\frac4{13}$은 버리고 $p=\frac15$, $q=\frac45$.
+이때 $np=12.8\ge5$, $nq=51.2\ge5$로 정규근사의 조건도 만족한다.
+\hfill\textbf{답}\; $p=\dfrac15,\ q=\dfrac45$
+\end{answer}
+
+\subsection{더 알아보기}
+\begin{deeper}{드무아브르–라플라스 정리 (중심극한정리의 특수한 경우)}
+$X_n\sim\mathrm B(n,p)$, $0<p<1$이면 임의의 $a<b$에 대하여
+\[\lim_{n\to\infty}\Prob\!\left(a\le\frac{X_n-np}{\sqrt{npq}}\le b\right)=\int_a^b\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\,dx.\]
+일반화: 독립이고 같은 분포를 따르는(평균 $m$, 분산 $\sigma^2$) $Y_1,Y_2,\dots$에 대해 $\dfrac{Y_1+\cdots+Y_n-nm}{\sigma\sqrt n}$의 분포는 $\mathrm N(0,1)$로 수렴한다 — \textbf{중심극한정리}.
+\end{deeper}
+
+\begin{deeper}{근사는 얼마나 정확한가? — 연속성 보정}
+$p=\frac15$일 때 실제 확률을 계산해 보면
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lc}
+\toprule
+방법 & $\Prob(X\ge16)$\\\midrule
+이항분포 정확값 $\sum_{k=16}^{64}\C{64}k(0.2)^k(0.8)^{64-k}$ & $0.1968$\\
+정규근사 (문제의 방식) $\Prob(Z\ge1)$ & $0.1587$\\
+연속성 보정 $\Prob\!\left(Z\ge\frac{15.5-12.8}{3.2}\right)$ & $0.1994$\\\bottomrule
+\end{tabular}
+\end{center}
+이산분포 $X\ge16$은 연속분포에서 $Y\ge15.5$로 보는 것이 더 정확하다(\textbf{연속성 보정}). 정석 p.184의 \fbox{보기 1}도 $\mathrm B(100,0.2)$에서 같은 $0.1587$을 얻는데, 이 역시 보정 없는 근사이다. 면접 질문 ``이 답이 정확한가?''에 대한 좋은 대답 소재.
+\end{deeper}
+
+\begin{deeper}{이항 자산가격 모형 (Cox–Ross–Rubinstein)}
+이 문제의 $A_{n+1}=uA_n$ 또는 $dA_n$은 금융수학의 \textbf{이항 트리 모형}이다. $\ln A_n=X\ln u+(n-X)\ln d$는 독립 증분의 합(랜덤워크)이므로 $n\to\infty$에서 $\ln A_n$은 정규분포에 가까워지고, $A_n$은 \textbf{로그정규분포}를 따르게 된다. 무위험이자 $r$에 대해 $\tilde p=\frac{r-d}{u-d}$로 두면 $\tilde pu+(1-\tilde p)d=r$ (``위험중립확률'')이 되며, 이것이 블랙–숄즈 옵션 가격 공식으로 이어진다. $u>r>d$ 조건은 차익거래가 없을 조건이다.
+\end{deeper}
+
+\vfill
+\begin{center}\small\color{gray}
+— 시안 끝 — \quad 수정 요청 예: 박스 색·글꼴, 학생 풀이 공간 추가 여부, 예시답안 분량, 더 알아보기 깊이
+\end{center}
+
+\end{document}

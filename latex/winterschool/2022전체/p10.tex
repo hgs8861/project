@@ -1,0 +1,184 @@
+\section{서강대학교(자연계 1차) 수시 — 확률변수와 기댓값}\label{sec:p10}
+
+\subsection{기출문제}
+\univhead{서강대학교(자연계 1차) 수시}
+{조건부 확률, 확률분포, 이항정리, 미분법의 활용, 함수의 극한, 수열의 극한}
+{4개 영역 중 3개 영역 등급합 6 이내이고 한국사 4등급 이내}
+{수학(2문항, 9문제)}
+{100분}
+
+\textbf{[문항 1]}
+\begin{jesi}
+[제시문]\par
+[가] 어떤 시행에서 표본공간 $S$의 각 원소에 단 하나의 실수가 대응되는 함수를 확률변수라 하고, 확률변수 $X$가 어떤 값 $x$를 가질 확률을 기호로 $\Prob(X=x)$와 같이 나타낸다.
+
+[나] 이산확률변수 $X$의 확률질량함수가 $\Prob(X=x_i)=p_i$ $(i=1,2,\cdots,n)$일 때 확률변수 $X$의 기댓값은 다음과 같다.
+\[\E(X)=x_1p_1+x_2p_2+\cdots+x_np_n=\sum_{i=1}^{n}x_ip_i\]
+
+[다] 함수 $f(x)$가 닫힌구간 $[a,b]$에서 연속이면 다음 등식이 성립한다.
+\[\lim_{n\to\infty}\sum_{k=1}^{n}f(x_k)\Delta x=\int_a^b f(x)\,dx\quad\Bigl(\text{단, }\Delta x=\frac{b-a}{n},\ x_k=a+k\Delta x\Bigr)\]
+\end{jesi}
+[1-1] 어느 봉사 동아리에서 신입 회원을 모집했는데, $20$명의 학생이 지원 서류를 제출하였다. 그중에서 $4$명의 남학생과 $3$명의 여학생은 자신의 성별을 밝혔으나, 나머지 $13$명은 성별을 밝히지 않았다. 그리고 성별을 밝히지 않은 학생이 남학생 또는 여학생일 확률은 각각 $\frac12$로 같다. $20$명의 신입회원 신청자들 중에서 여학생의 수를 확률변수 $X$라고 할 때, $X$의 확률질량함수와 분산을 구하시오.
+\solspace[5.5cm]
+
+[1-2] 이산확률변수 $X$가 자연수들로 이루어진 집합 $\{2n+1,\,2n+2,\,2n+3,\,\cdots,\,4n\}$에서 임의로 선택된 숫자일 때, $\displaystyle\lim_{n\to\infty}2n\,\E\!\left(\frac1X\right)$을 구하시오.
+\solspace[5.5cm]
+
+[1-3] 한 개의 주사위를 던져 $1,2,3$이 나오면 동전 한 개를 던진다. 이때 앞면이 나오면 주사위에서 얻은 결과에 $1$을 더하고 뒷면이 나오면 $2$를 더한다. 한편, $4,5,6$이 나오면 금화 $6$개와 은화 $4$개가 들어있는 주머니에서 임의로 두 개를 동시에 꺼내어 금화 두 개가 나오면 주사위에서 얻은 결과에서 $1$을 빼고 아니면 $2$를 뺀다. 이렇게 해서 얻어진 결과가 $4$ 이상일 때, 처음 던진 주사위의 눈이 짝수일 확률을 구하시오.
+\solspace[5.5cm]
+
+[1-4] 정상적인 동전의 한 면은 빨간색, 다른 면은 초록색이고 각 면이 나올 확률은 같다. 반면, 비정상적인 동전의 한 면은 빨간색, 다른 면은 파란색이고 빨간색 면이 나올 확률은 $p$이다.\\
+두 개의 주머니 $A$와 $B$가 있다. 주머니 $A$에는 정상적인 동전과 비정상적인 동전이 한 개씩 들어 있고, 주머니 $B$에는 정상적인 동전 한 개와 비정상적인 동전 두 개가 들어 있다.\\
+주머니 $B$에서 동전 한 개를 임의로 꺼내어 주머니 $A$에 넣은 후 주머니 $A$에서 두 개의 동전을 동시에 꺼내어 던졌다. 이때 같은 색의 면이 나올 확률이 $\frac49$가 되게 하는 $p$의 값을 구하시오.
+\solspace[5.5cm]
+
+\src{2022 수리논술나침반 XIV, 21. 서강대학교(자연계 1차) 수시. [문항 2](미적분)는 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+
+[1-1]
+\begin{flow}
+\item 성별 미공개 $13$명 중 여학생 수 $Y\sim\mathrm B(13,\frac12)$.
+\item $X=Y+3$ (평행이동) $\Rightarrow$ 확률질량함수는 $Y$의 것을 $3$만큼 옮기고, $\V(X)=\V(Y)$.
+\end{flow}
+[1-2]
+\begin{flow}
+\item $X$는 $2n$개의 값을 확률 $\frac1{2n}$씩 갖는 균등분포 $\Rightarrow$ $2n\E(1/X)=\sum_{k=1}^{2n}\frac1{2n+k}$.
+\item $\frac1n$을 묶어 $\sum f(x_k)\Delta x$ 꼴로 만들고 제시문 [다] 적용 $\Rightarrow\int_0^2\frac{dx}{2+x}$.
+\end{flow}
+[1-3]
+\begin{flow}
+\item 금화 두 개일 확률 $\frac{\C62}{\C{10}2}=\frac13$을 구한다.
+\item 주사위 눈별로 최종 결과와 확률의 표를 만든다(곱셈정리).
+\item 결과 $\ge4$인 사건 $A$, 짝수인 사건 $B$로 $\Prob(B|A)=\frac{\Prob(A\cap B)}{\Prob(A)}$.
+\end{flow}
+[1-4]
+\begin{flow}
+\item 옮긴 동전이 정상($\frac13$)/비정상($\frac23$)인 두 경우로 분할.
+\item 각 경우 꺼낸 두 동전의 조합(정+정, 정+비, 비+비)별로 같은 색이 나올 확률 계산.
+\item 전확률 공식으로 $\frac49$와 같다고 놓아 $p$의 이차방정식 $\to$ $0\le p\le1$로 근 선택.
+\end{flow}
+
+\textbf{사용 개념}\quad 이항분포, $\V(aX+b)=a^2\V(X)$, 기댓값의 정의, 정적분과 급수, 곱셈정리, 조건부확률, 전확률 공식.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item \textbf{[1-1]} 확률질량함수는 \textbf{정의역}($x=3,\dots,16$)까지 써야 완결. $X$ 자체를 이항분포라 하면 틀린다.
+\item \textbf{[1-2]} $[0,2]$ 위 한 번의 구분구적으로 끝난다(대학 답안처럼 둘로 나눌 필요 없음). 무엇이 $f$, $a,b$인지 \textbf{명시}.
+\item \textbf{[1-3]} ``주사위 결과가 정해진 뒤의 시행은 주사위와 독립''을 밝혀야 곱셈정리가 정당화된다.
+\item \textbf{[1-4]} 이차방정식의 \textbf{근 하나를 버리는 이유}($0\le p\le1$)를 반드시 적는다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{defn}{확률변수·확률분포·기댓값·분산}{rv}
+표본공간 $S$의 각 원소에 실수 하나를 대응시키는 함수 $X$를 \textbf{확률변수}라 한다. 이산확률변수 $X$의 값 $x_1,\dots,x_n$과 $p_i=\Prob(X=x_i)$의 대응을 \textbf{확률분포}(확률질량함수)라 하며 $p_i\ge0$, $\sum p_i=1$.
+\[\E(X)=\sum_{i}x_ip_i,\qquad \V(X)=\E\bigl((X-m)^2\bigr)=\E(X^2)-\{\E(X)\}^2\ (m=\E(X)),\qquad \sigma(X)=\sqrt{\V(X)}.\]
+\src{정석 p.142, 146 / 논증 p.102}
+\end{defn}
+
+\begin{thm}{평균·분산의 선형변환}{lin}
+상수 $a,b$에 대하여 $\E(aX+b)=a\E(X)+b$, \quad $\V(aX+b)=a^2\V(X)$.
+\end{thm}
+\begin{proof}
+$\E(aX+b)=\sum(ax_i+b)p_i=a\E(X)+b\sum p_i=a\E(X)+b$.
+$\V(aX+b)=\E\bigl((aX+b-(am+b))^2\bigr)=a^2\E\bigl((X-m)^2\bigr)=a^2\V(X)$.
+\end{proof}
+
+\begin{defn}{이항분포}{binom}
+한 번의 시행에서 사건 $E$가 일어날 확률이 $p$일 때, 이 시행을 독립적으로 $n$회 반복하여 $E$가 일어나는 횟수를 $X$라 하면
+\[\Prob(X=r)=\C{n}{r}\,p^r q^{n-r}\quad(q=1-p,\ r=0,1,\dots,n).\]
+이 분포를 \textbf{이항분포} $\mathrm B(n,p)$라 한다. \src{정석 p.159 / 논증 p.125}
+\end{defn}
+
+\begin{thm}{이항분포의 평균과 분산}{binommv}
+$X\sim\mathrm B(n,p)$이면 \quad $\E(X)=np$,\quad $\V(X)=npq$.
+\end{thm}
+\begin{proof}
+$r\,\C nr=n\,\C{n-1}{r-1}$을 이용하면
+\[\E(X)=\sum_{r=1}^{n}r\C nr p^rq^{n-r}=np\sum_{r=1}^{n}\C{n-1}{r-1}p^{r-1}q^{(n-1)-(r-1)}=np(p+q)^{n-1}=np.\]
+같은 방법으로 $r(r-1)\C nr=n(n-1)\C{n-2}{r-2}$에서 $\E\bigl(X(X-1)\bigr)=n(n-1)p^2$.
+따라서 $\V(X)=\E(X(X-1))+\E(X)-\{\E(X)\}^2=n(n-1)p^2+np-n^2p^2=npq$.
+\end{proof}
+
+\begin{thm}{정적분과 급수의 합 (구분구적법)}{riemann}
+$f$가 $[a,b]$에서 연속이면 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}f\!\left(a+\frac{(b-a)k}{n}\right)\frac{b-a}{n}=\int_a^b f(x)\,dx$.
+\end{thm}
+\begin{proof}[증명 개요]
+$n$등분한 소구간에서 $f$의 최솟값 $m_k$, 최댓값 $M_k$에 대해 $\sum m_k\Delta x\le\sum f(x_k)\Delta x\le\sum M_k\Delta x$. 닫힌구간에서 연속인 함수는 균등연속이므로 $\sum(M_k-m_k)\Delta x\to0$이고, 양 끝이 정적분으로 수렴한다(균등연속성은 대학 해석학 내용).
+\end{proof}
+
+\subsection{더 알아보기}
+\begin{deeper}{조화수와 오일러 상수}
+$H_n=1+\frac12+\cdots+\frac1n$이라 하면 [1-2]의 값은 $H_{4n}-H_{2n}$. $H_n=\ln n+\gamma+O\!\left(\frac1n\right)$ ($\gamma\approx0.5772$)이므로 $H_{4n}-H_{2n}\to\ln2$.\\
+$\blacktriangleright$ 증명 아이디어: $\int_k^{k+1}\frac{dx}x<\frac1k<\int_{k-1}^{k}\frac{dx}x$를 더해 $H_n-\ln n$이 단조 감소하고 아래로 유계임을 보인다.
+\end{deeper}
+
+\begin{deeper}{젠센 부등식 — $\E(1/X)$와 $1/\E(X)$}
+$f$가 아래로 볼록이면 $\E(f(X))\ge f(\E(X))$. $f(x)=\frac1x$에 적용하면 $\E\!\left(\frac1X\right)\ge\frac1{\E(X)}$.
+[1-2]에서 $\E(X)=3n+\frac12$이므로 $\frac{2n}{\E(X)}\to\frac23\approx0.667$, 실제 극한은 $\ln2\approx0.693$. 면접에서 ``$\E(1/X)=1/\E(X)$인가?''의 반례로 쓸 수 있다.
+\end{deeper}
+
+\begin{deeper}{독립인 확률변수의 합의 분산}
+$X,Y$가 독립이면 $\E(XY)=\E(X)\E(Y)$, $\V(X+Y)=\V(X)+\V(Y)$. 일반적으로 $\V(X+Y)=\V(X)+\V(Y)+2\,\mathrm{Cov}(X,Y)$. 이항분포를 $n$개의 $0/1$ 확률변수의 합으로 보면 정리 \ref{thm:binommv}가 한 줄로 증명된다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+{\small\color{notered} ※ 서강대는 소문항별 배점을 공개하지 않았다. 아래는 소문항당 25점(계 100점)으로 가정한 배분이다.}
+
+\begin{answer}[{[1-1]} (25점)]
+성별을 밝히지 않은 $13$명 중 여학생의 수를 $Y$라 하자. 각 학생이 여학생일 확률은 $\frac12$이고 서로 독립이므로 $Y\sim\mathrm B\!\left(13,\frac12\right)$. \pts{8점}
+
+여학생임을 밝힌 학생이 $3$명이므로 $X=Y+3$이고
+\[\Prob(X=x)=\Prob(Y=x-3)=\C{13}{x-3}\left(\frac12\right)^{13}\quad(x=3,4,5,\dots,16).\]
+\pts{10점}
+$\V(Y)=13\cdot\frac12\cdot\frac12=\frac{13}4$이고 $\V(Y+3)=\V(Y)$이므로 \quad $\V(X)=\dfrac{13}{4}$. \pts{7점}
+\end{answer}
+
+\begin{answer}[{[1-2]} (25점)]
+$X$는 $2n$개의 값 $2n+k\ (k=1,\dots,2n)$을 각각 확률 $\frac1{2n}$로 가지므로 제시문 [나]에 의해
+\[2n\,\E\!\left(\frac1X\right)=\sum_{k=1}^{2n}\frac{1}{2n+k}=\sum_{k=1}^{2n}\frac{1}{2+\frac kn}\cdot\frac1n.\]
+\pts{10점}
+$f(x)=\frac1{2+x}$는 $[0,2]$에서 연속이고 $\Delta x=\frac{2}{2n}=\frac1n$, $x_k=\frac kn$이므로 제시문 [다]에 의해 \pts{8점}
+\[\lim_{n\to\infty}2n\,\E\!\left(\frac1X\right)=\int_0^2\frac{dx}{2+x}=\Bigl[\ln(2+x)\Bigr]_0^2=\ln2.\]
+\pts{7점}
+\end{answer}
+
+\begin{answer}[{[1-3]} (25점)]
+금화 두 개일 확률은 $\frac{\C62}{\C{10}2}=\frac13$이다. 주사위 결과가 정해진 뒤의 시행은 주사위와 독립이므로 곱셈정리에 의해 결과의 분포는 다음과 같다. \pts{5점}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}\small
+\begin{tabular}{c|cc|cc|cc||cc|cc|cc}
+\toprule
+주사위 & \multicolumn{2}{c|}{1} & \multicolumn{2}{c|}{2} & \multicolumn{2}{c||}{3} & \multicolumn{2}{c|}{4} & \multicolumn{2}{c|}{5} & \multicolumn{2}{c}{6}\\
+결과 & 2 & 3 & 3 & 4 & 4 & 5 & 3 & 2 & 4 & 3 & 5 & 4\\
+확률 & $\frac1{12}$ & $\frac1{12}$ & $\frac1{12}$ & $\frac1{12}$ & $\frac1{12}$ & $\frac1{12}$ & $\frac1{18}$ & $\frac19$ & $\frac1{18}$ & $\frac19$ & $\frac1{18}$ & $\frac19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\pts{8점}
+결과가 $4$ 이상인 사건을 $A$, 주사위 눈이 짝수인 사건을 $B$라 하면
+\[\Prob(A)=\frac3{12}+\frac1{18}+\frac1{18}+\frac19=\frac{17}{36},\qquad \Prob(A\cap B)=\frac1{12}+\frac1{18}+\frac19=\frac{9}{36}.\]
+\pts{7점}
+따라서 \quad $\Prob(B\,|\,A)=\dfrac{\Prob(A\cap B)}{\Prob(A)}=\dfrac{9}{17}$. \pts{5점}
+\end{answer}
+
+\begin{answer}[{[1-4]} (25점)]
+$B$에서 꺼낸 동전이 정상일 확률은 $\frac13$, 비정상일 확률은 $\frac23$이다. 두 동전의 결과는 서로 독립이다. \pts{4점}
+
+(i) 정상 동전을 옮긴 경우: $A$는 (정상 $2$, 비정상 $1$). (정상, 비정상)일 확률 $\frac23$, 같은 색은 둘 다 빨강이므로 $\frac p2$. (정상, 정상)일 확률 $\frac13$, 같은 색일 확률 $\frac12$. 따라서 $\frac p3+\frac16$. \pts{6점}
+
+(ii) 비정상 동전을 옮긴 경우: $A$는 (정상 $1$, 비정상 $2$). (정상, 비정상)일 확률 $\frac23$, 같은 색일 확률 $\frac p2$. (비정상, 비정상)일 확률 $\frac13$, 같은 색일 확률 $p^2+(1-p)^2$. 따라서 $\frac23p^2-\frac13p+\frac13$. \pts{7점}
+
+전확률 공식에 의해
+\[\frac13\left(\frac p3+\frac16\right)+\frac23\left(\frac23p^2-\frac13p+\frac13\right)=\frac49
+\iff(4p-3)(2p+1)=0.\]
+\pts{5점}
+$0\le p\le1$이므로 \quad $p=\dfrac34$. \pts{3점}
+\end{answer}
+

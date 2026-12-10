@@ -1,0 +1,108 @@
+\section{경희대학교(의·약학계) 수시 — 모수를 가진 확률밀도함수}\label{sec:p07}
+
+\subsection{기출문제}
+\univhead{경희대학교(의·약학계) 수시}
+{삼수선의 정리, 이면각, 삼각함수 사이의 관계, 연속확률변수, 확률밀도함수, 적분, 확률}
+{국어, 수학, 영어, 사회/과학탐구(2과목) 중 3개 영역 등급의 합이 4 이내이고, 한국사 5등급 이내 ※ 탐구영역은 2과목 평균등급을 반영하되, 소수점 자리 버림 없이 그대로 반영함}
+{수학(3문항, 8문제)}
+{120분}
+
+\begin{jesi}
+※ 다음 제시문을 읽고 논제에 답하시오. (60점)
+
+(나) 연속확률변수 $X$의 확률밀도함수 $f(x)$ $(\alpha\le x\le\beta)$에 대하여
+(1) $f(x)\ge0$
+(2) $f(x)$의 그래프와 $x$축 및 두 직선 $x=\alpha$, $x=\beta$로 둘러싸인 부분의 넓이는 $1$이다.
+(3) 두 상수 $a$, $b$ $(\alpha\le a\le b\le\beta)$에 대하여 $\Prob(a\le X\le b)$는 $f(x)$의 그래프와 $x$축 및 두 직선 $x=a$, $x=b$로 둘러싸인 부분의 넓이이다.
+
+(가) (삼수선의 정리 — 생략)
+\end{jesi}
+
+\textbf{[논제 Ⅱ]} 제시문 (나)를 참고하여 다음 논제에 답하시오.
+
+상수 $a$, $b$에 대하여 함수
+\[f(x)=\begin{cases}a(bx+1)&(0\le x\le1)\\[2pt]-a(b+1)(x-2)&(1<x\le2)\end{cases}\]
+가 연속확률변수 $X$의 확률밀도함수일 때, 다음 물음에 답하시오. (단, $a>0$)
+
+(1) $a$를 $b$에 대한 식으로 나타낸 후, 이를 이용하여 $c=\displaystyle\int_0^2x^2f(x)\,dx$의 범위를 구하고, 그 근거를 논술하시오. (16점)
+\solspace[8cm]
+
+(2) $b>0$일 때, $\Prob(0\le X\le d)=\frac35$이 되는 $d$를 $b$에 대한 식 $d=g(b)$로 나타낸 후, 이를 이용하여 $g\left(\frac12\right)+g(39)$의 값을 구하고, 그 근거를 논술하시오. (16점)
+\solspace[8cm]
+
+\src{2026 수리논술나침반 XVIII, 11. 경희대학교(의·약학계) 수시. [논제 Ⅰ](삼수선의 정리)은 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{(1) 논리 흐름}
+\begin{flow}
+\item 그래프는 $(0,a)\to(1,a(b+1))\to(2,0)$의 꺾은선. $f\ge0$이려면 꼭짓점 값이 모두 $\ge0$: $a>0$이므로 $b\ge-1$.
+\item 넓이 $=$ 사다리꼴 $+$ 삼각형 $=\frac a2(2b+3)=1\Rightarrow a=\frac2{2b+3}$.
+\item $c=\frac{a(3b+4)}{12}+\frac{11a(b+1)}{12}=\frac{14b+15}{6(2b+3)}=\frac76-\frac1{2b+3}$.
+\item $b\ge-1$에서 $2b+3\ge1$이므로 $\frac16\le c<\frac76$ (하한은 $b=-1$에서 도달, 상한은 도달하지 않음).
+\end{flow}
+\textbf{(2) 논리 흐름}
+\begin{flow}
+\item 먼저 $d$가 어느 구간에 있는지 판단: $\Prob(0\le X\le1)=\frac{b+2}{2b+3}$와 $\frac35$의 비교 $\iff b\le1$.
+\item $0<b\le1$이면 $d\in(0,1]$: $a\left(\frac b2d^2+d\right)=\frac35$, 이차방정식의 양근.
+\item $b>1$이면 $d\in(1,2)$: 오른쪽 꼬리 $\Prob(d\le X\le2)=\frac{b+1}{2b+3}(2-d)^2=\frac25$.
+\item $g\left(\frac12\right)=2\sqrt{\frac{11}5}-2$, $g(39)=2-\frac9{10}$, 합 $2\sqrt{\frac{11}5}-\frac9{10}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 확률밀도함수의 조건, 넓이로서의 확률, $\E(X^2)$, 분수함수의 치역, 분위수(누적확률이 주어진 값이 되는 점), 이차방정식.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 채점 기준에 ``$b$의 범위($b\ge-1$)를 구한다''가 따로 5점 있다. $f\ge0$ 조건을 빠뜨리면 $c$의 범위가 틀린다.
+\item $c$의 범위에서 $\frac16$은 포함, $\frac76$은 불포함. 등호를 정확히 쓴다.
+\item (2)는 ``$d$가 $1$보다 작은가 큰가''의 경우 나누기를 먼저 보여야 한다. 경계 $b=1$에서 $d=1$이 되어 두 식이 이어진다는 확인도 좋다.
+\item $b>1$에서는 왼쪽 넓이 대신 \emph{오른쪽 삼각형의 넓이} $\frac25$를 쓰면 계산이 훨씬 짧다.
+\item 대학 예시답안의 오타: (2)(ⅰ)의 넓이 식 ``$a+a(bc+1)$''은 ``$a+a(bd+1)$''이어야 한다(결론에는 영향 없음).
+\item 검산: 기호 계산으로 전체 넓이 $1$, $c=\frac{14b+15}{6(2b+3)}$, $g\left(\frac12\right)+g(39)=2\sqrt{\frac{11}5}-\frac9{10}$을 확인했다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{연속확률변수의 기댓값}{cex-p07}
+확률밀도함수가 $f(x)$ ($\alpha\le x\le\beta$)인 연속확률변수 $X$에 대하여
+\[\E(X)=\int_\alpha^\beta xf(x)\,dx,\quad \E(X^2)=\int_\alpha^\beta x^2f(x)\,dx,\quad \V(X)=\E(X^2)-\{\E(X)\}^2.\]
+이 문제의 $c$는 $\E(X^2)$이다.\\
+\src{정석 p.172 (심화) / 논증 p.98}
+\end{defn}
+
+\begin{thm}{확률밀도함수의 조건}{pdfcond-p07}
+구간별 일차함수 $f$가 확률밀도함수이려면 (i) 각 꼭짓점에서 $f\ge0$ (일차함수는 구간 끝에서 최솟값을 가지므로 충분하다), (ii) 전체 넓이가 $1$이어야 한다.\\
+\src{정석 p.170 / 논증 p.96}
+\end{thm}
+
+\subsection{더 알아보기}
+\begin{deeper}{모수 $b$의 의미와 극한 분포}
+$b=-1$이면 $a=2$이므로 $f(x)=2(1-x)$ ($0\le x\le1$), $f=0$ ($1<x\le2$)이다. 이때 $c=\int_0^12x^2(1-x)\,dx=\frac16$으로 하한과 맞는다.
+
+$b\to\infty$이면 $a\to0$, $ab\to1$이므로 $f\to x$ ($0\le x\le1$), $2-x$ ($1<x\le2$)의 \emph{삼각형 분포}가 되고 $c\to\frac76$이다. 이 삼각형 분포는 $[0,1]$ 균등분포 두 개의 합 $U_1+U_2$의 분포이므로 $\E\{(U_1+U_2)^2\}=\frac13+2\cdot\frac14+\frac13=\frac76$으로 확인할 수 있다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[논제 Ⅱ] (32점, 단계별 배점은 대학 채점 기준)}]
+\textbf{(1)} $f$가 확률밀도함수이려면 $[0,2]$에서 $f(x)\ge0$이고 $\Prob(0\le X\le2)=1$이어야 한다. $f$는 $[0,1]$, $(1,2]$에서 각각 일차함수이므로 $f(x)\ge0$은 $f(0)=a\ge0$, $f(1)=a(b+1)\ge0$, $f(2)=0$과 같고, $a>0$이므로 $b\ge-1$이다. \pts{5점}
+
+전체 넓이는 사다리꼴과 삼각형의 넓이의 합이므로
+\[\frac12\{a+a(b+1)\}\cdot1+\frac12\cdot a(b+1)\cdot1=\frac{a(2b+3)}{2}=1,\qquad a=\frac{2}{2b+3}.\] \pts{5점}
+\[c=\int_0^1a(bx^3+x^2)\,dx-a(b+1)\int_1^2(x^3-2x^2)\,dx=\frac{a(3b+4)}{12}+\frac{11a(b+1)}{12}=\frac{14b+15}{6(2b+3)}=\frac76-\frac{1}{2b+3}.\]
+$b\ge-1$이면 $2b+3\ge1$이므로 $0<\frac1{2b+3}\le1$이고, $\frac1{2b+3}$은 $b$가 $-1$에서 커질 때 $1$에서 $0$으로 감소하며 $0$에 한없이 가까워진다. 따라서 $\dfrac16\le c<\dfrac76$이다. \pts{6점}
+
+\textbf{(2)} $\Prob(0\le X\le1)=\frac12\{a+a(b+1)\}=\frac{a(b+2)}2=\frac{b+2}{2b+3}$이고, $\frac{b+2}{2b+3}\ge\frac35\iff b\le1$이다 ($b>0$).
+
+(ⅰ) $0<b\le1$이면 $d\in(0,1]$이고
+\[\Prob(0\le X\le d)=\frac12\{a+a(bd+1)\}d=a\left(\frac b2d^2+d\right)=\frac35\iff bd^2+2d-\frac{3(2b+3)}{5}=0.\]
+$d>0$이므로 $d=\dfrac1b\left(-1+\sqrt{1+\dfrac{b(6b+9)}5}\right)$. \pts{7점}
+
+(ⅱ) $b>1$이면 $d\in(1,2)$이고, 오른쪽 삼각형의 넓이를 쓰면
+\[\Prob(d\le X\le2)=\frac12(2-d)\cdot a(b+1)(2-d)=\frac{b+1}{2b+3}(2-d)^2=\frac25.\]
+$2-d>0$이므로 $d=2-\sqrt{\dfrac{4b+6}{5b+5}}$. \pts{7점}
+
+따라서 $g\left(\frac12\right)=2\left(-1+\sqrt{\frac{11}5}\right)=2\sqrt{\frac{11}5}-2$, $g(39)=2-\sqrt{\frac{162}{200}}=2-\frac9{10}$이고
+\[g\left(\tfrac12\right)+g(39)=2\sqrt{\frac{11}5}-\frac9{10}.\] \pts{2점}
+\end{answer}

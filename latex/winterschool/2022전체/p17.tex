@@ -1,0 +1,89 @@
+\section{성균관대학교(자연계) 모의 — 삼차함수와 순서쌍의 개수}\label{sec:p17}
+
+\subsection{기출문제}
+\univhead{성균관대학교(자연계) 모의}
+{함수의 극대, 극소, 다항함수의 미분법, 경우의 수, 선분의 내분점, 기울기, 곡선의 법선, 접선의 방정식}
+{국어, 수학(미적, 기하중 택1)/과탐(2개평균)중 2개 등급합 4이내 및 영어 2등급, 한국사 4등급 이내\newline 약학, 반도체시스템공학, 소프트웨어학, 글로벌바이오메디칼공학: (수학, 과탐(1개 과목) 합3 이내 및 영어2등급·한국사 4등급 이내)}
+{수학(2문항, 6문제)필수, 물리학Ⅰ, 화학Ⅰ, 생명과학Ⅰ (택1)}
+{100분}
+
+[수학 1]\par
+다음 <제시문1>$\sim$<제시문3>을 읽고 [수학1-ⅰ]$\sim$[수학1-ⅲ]을 문항별로 풀이와 함께 답하시오. (30점)
+\begin{jesi}
+<제시문1>\par
+좌표평면 위의 두 점 $\mathrm A(x_1,y_1)$, $\mathrm B(x_2,y_2)$를 이은 선분 $\mathrm{AB}$를 $m:n$ ($m>0$, $n>0$)으로 내분하는 점 $\mathrm P$의 좌표는 다음과 같다.
+\[\left(\frac{mx_2+nx_1}{m+n},\ \frac{my_2+ny_1}{m+n}\right)\]
+
+<제시문3>\par
+삼차함수 $f(x)=x^3+ax^2+bx$가 서로 다른 두 개의 극값을 $x=\alpha$와 $x=\beta$에서 가진다고 한다. 이 때, 두 점 $\mathrm A(\alpha,f(\alpha))$와 $\mathrm B(\beta,f(\beta))$를 잇는 선분 $\mathrm{AB}$를 고려한다. (단, $a$와 $b$는 정수이고, $\alpha<\beta$이다.)
+\end{jesi}
+[수학1-ⅲ] <제시문3>에서 $-3\le a\le3$, $-3\le b\le3$일 때, 선분 $\mathrm{AB}$를 삼등분하는 두 점을 $\mathrm C$와 $\mathrm D$라고 하자. 선분 $\mathrm{CD}$가 $y$축과 만나지 않도록 하는 순서쌍 $(a,b)$의 개수를 구하고, 그 이유를 논하시오. (10점)
+\solspace[9cm]
+
+\src{2022 수리논술나침반 XIV, 31. 성균관대학교(자연계) 모의. <제시문2>(극값의 정의), [수학1-ⅰ], [수학1-ⅱ](미분)와 [수학 2]는 생략. 대학 채점 기준 5/5점}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 서로 다른 두 극값 $\iff f'(x)=3x^2+2ax+b=0$이 서로 다른 두 실근 $\iff a^2>3b$. 근과 계수의 관계: $\alpha+\beta=-\frac{2a}3$, $\alpha\beta=\frac b3$.
+\item 내분점 공식으로 $\mathrm C,\mathrm D$의 $x$좌표: $\frac{2\alpha+\beta}3$, $\frac{\alpha+2\beta}3$.
+\item 선분 $\mathrm{CD}$가 $y$축과 만나지 않음 $\iff$ 두 $x$좌표가 같은 부호(곱이 양수) $\iff 2(\alpha+\beta)^2+\alpha\beta>0\iff b>-\frac83a^2$.
+\item $-\frac83a^2<b<\frac{a^2}3$을 만족하는 정수 순서쌍을 $a$별로 센다. $a\to-a$ 대칭으로 $2\times(3+5+6)=28$.
+\end{flow}
+
+\textbf{사용 개념}\quad 이차방정식의 판별식, 근과 계수의 관계, 내분점, 합의 법칙(경우를 나누어 세기), 대칭성.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``만나지 않는다''를 ``$x$좌표의 곱 $>0$''으로 바꾸는 근거: 선분 위 점의 $x$좌표는 두 끝점의 $x$좌표 사이를 연속적으로 지난다. 곱이 $0$이면 끝점이 $y$축 위에 있으므로 만난다(등호 제외).
+\item 대칭식 $2\alpha^2+5\alpha\beta+2\beta^2=2(\alpha+\beta)^2+\alpha\beta$로 바꿔 근과 계수의 관계를 쓰는 과정이 5점.
+\item 셀 때 $a=0$인 경우(조건 $0<b<0$ 불가)를 언급하고, $a$와 $-a$가 같은 개수를 준다는 대칭을 밝힌다.
+\item 구술 확장: $\mathrm{AB}$의 중점은 변곡점 $x=-\frac a3$이다. 그러면 $\mathrm C,\mathrm D$의 $x$좌표는 $-\frac a3\mp\frac{\beta-\alpha}6$이다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{thm}{합의 법칙과 곱의 법칙}{sumprod-p17}
+두 사건 $A$, $B$가 동시에 일어나지 않을 때, $A$가 일어나는 경우가 $m$가지, $B$가 일어나는 경우가 $n$가지이면 $A$ 또는 $B$가 일어나는 경우의 수는 $m+n$이다. 순서쌍 $(a,b)$의 개수는 $a$의 값마다 가능한 $b$의 개수를 더하여 구한다.\\
+\src{정석 p.7 / 논증 p.7}
+\end{thm}
+
+\begin{thm}{삼차함수가 극값을 가질 조건}{cubic-p17}
+$f(x)=x^3+ax^2+bx+c$가 서로 다른 두 극값을 가질 필요충분조건은 $f'(x)=3x^2+2ax+b$의 판별식이 양수, 즉 $a^2-3b>0$이다.
+\end{thm}
+\begin{proof}
+$f'$이 서로 다른 두 실근 $\alpha<\beta$를 가지면 $f'$의 부호가 $+,-,+$로 바뀌므로 $x=\alpha$에서 극대, $x=\beta$에서 극소이다. 중근 또는 허근이면 $f'\ge0$이어서 $f$는 증가함수이고 극값이 없다.
+\end{proof}
+
+\begin{thm}{내분점}{div-p17}
+$\mathrm A(x_1,y_1)$, $\mathrm B(x_2,y_2)$에 대하여 선분 $\mathrm{AB}$를 $m:n$으로 내분하는 점은 $\left(\frac{mx_2+nx_1}{m+n},\frac{my_2+ny_1}{m+n}\right)$이다. 특히 선분 위의 점의 $x$좌표는 $x_1$과 $x_2$ 사이의 모든 값을 지난다.
+\end{thm}
+
+\subsection{더 알아보기}
+\begin{deeper}{격자점 세기와 넓이}
+조건 $-\frac83a^2<b<\frac{a^2}3$은 두 포물선 사이 영역이다. 범위를 $-N\le a,b\le N$으로 넓히면 격자점의 수는 대략 영역의 넓이와 같아진다(피크의 정리, 가우스의 원 문제와 같은 계열). 이처럼 ``정수 순서쌍의 개수 $\approx$ 넓이''라는 관점은 기하 확률과 정수론을 잇는 다리가 된다.
+\end{deeper}
+
+\begin{deeper}{임의의 삼차함수가 극값을 가질 확률}
+$a,b$를 $\{-3,\dots,3\}$에서 임의로 고를 때 $f$가 서로 다른 두 극값을 가질 확률은 $a^2>3b$인 순서쌍의 비율이다. 직접 세면 $33$개이므로 $\frac{33}{49}$이다. 이 중 선분 $\mathrm{CD}$가 $y$축과 만나지 않을 조건부확률은 $\frac{28}{33}$이다. 같은 계산을 연속 균등분포로 바꾸면 적분으로 확률을 구하는 기하적 확률 문제가 된다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[수학1-ⅲ]} (10점)]
+$f'(x)=3x^2+2ax+b$이고 $f$가 서로 다른 두 극값을 가지므로 $f'(x)=0$은 서로 다른 두 실근 $\alpha,\beta$를 가진다. 따라서 $a^2>3b$이고 근과 계수의 관계에 의해 $\alpha+\beta=-\frac{2a}3$, $\alpha\beta=\frac b3$이다.
+
+$\mathrm C,\mathrm D$는 선분 $\mathrm{AB}$를 $1:2$, $2:1$로 내분하는 점이므로 $x$좌표는 각각 $\frac{2\alpha+\beta}3$, $\frac{\alpha+2\beta}3$이다. 선분 $\mathrm{CD}$ 위의 점의 $x$좌표는 이 두 값 사이를 모두 지나므로, 선분 $\mathrm{CD}$가 $y$축과 만나지 않을 필요충분조건은 두 $x$좌표의 곱이 양수인 것이다.
+\[\frac{2\alpha+\beta}3\cdot\frac{\alpha+2\beta}3=\frac19\{2(\alpha+\beta)^2+\alpha\beta\}=\frac19\left(\frac{8a^2}9+\frac b3\right)>0\iff b>-\frac83a^2.\]
+\pts{5점}
+$a^2>3b$와 합하면 $-\frac83a^2<b<\frac{a^2}3$이다. $a=0$이면 $0<b<0$이 되어 불가능하다. $a$와 $-a$에 대한 조건은 같으므로 $a=1,2,3$에서 세고 $2$배 한다($-3\le b\le3$).
+\begin{itemize}[itemsep=0pt,leftmargin=18pt]
+\item $a=1$: $-\frac83<b<\frac13$이므로 $b=-2,-1,0$ \quad ($3$개)
+\item $a=2$: $-\frac{32}3<b<\frac43$이므로 $b=-3,-2,-1,0,1$ \quad ($5$개)
+\item $a=3$: $-24<b<3$이므로 $b=-3,-2,-1,0,1,2$ \quad ($6$개)
+\end{itemize}
+따라서 구하는 순서쌍의 개수는 $2\times(3+5+6)=28$이다. \pts{5점}
+\end{answer}

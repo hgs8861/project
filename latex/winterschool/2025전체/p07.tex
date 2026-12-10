@@ -1,0 +1,114 @@
+\section{고려대학교(자연계열-오전) 수시 — 전확률 공식과 조건부확률}\label{sec:p07}
+
+\subsection{기출문제}
+\univhead{고려대학교(자연계열-오전) 수시}
+{함수의 그래프, 적분법, 내적, 조건부확률}
+{국어, 수학, 영어, 탐구(상위 1과목) 4개 영역 등급의 합이 8 이내 및 한국사 4등급 이내 (탐구영역은 반드시 과학탐구 2개 과목에 응시하고, 서로 다른 2개 분야에 응시하는 경우만 인정)}
+{수학 (4문항, 9문제)}
+{80분}
+
+\begin{jesi}
+\textbf{[문항 4]} 제시문을 읽고 문제에 답하시오. (20점)
+
+실수 $x$와 $y$에 대하여, $x\wedge y=\begin{cases}x & (x\le y)\\ y & (x>y)\end{cases}$라고 하자.
+
+표본공간 $S$의 두 사건 $A$, $B$에 대하여 $\mathrm P(A)=\mathrm P(A\cap B)+\mathrm P(A\cap B^C)$이다.
+
+대한대학과 민국대학이 이틀에 걸쳐, 첫째 날은 야구 경기와 농구 경기를 하고, 둘째 날은 럭비 경기와 축구 경기를 한다. 대한대학이 야구 경기에서 이기는 사건과 농구 경기에서 이기는 사건은 서로 독립이다. 그리고 모든 경기에서 무승부는 없다.
+
+첫째 날, 대한대학이 야구 경기에서 이길 확률을 $x$, 그리고 대한대학이 농구 경기에서 이길 확률을 $y$라고 하자.
+
+둘째 날, 대한대학이 첫째 날 두 경기 중 한 경기 이상 이긴 경우, 럭비 경기에서 이길 확률은 $x$, 축구 경기에서 이길 확률은 $y$이다. 그리고 대한대학이 첫째 날 두 경기 모두 진 경우, 사기가 떨어져서, 럭비 경기와 축구 경기에서 이길 확률은 각각 $x\wedge y$가 된다.
+\end{jesi}
+
+\textbf{[문제 4-1]} (10점) 대한대학이 럭비 경기에서 이길 확률을 $x$와 $y$를 이용해서 표현하고, 그 이유를 설명하시오.
+\solspace[7cm]
+
+\textbf{[문제 4-2]} (10점) $x=\dfrac13$이고, $x\le y$일 때, 대한대학이 럭비 경기에서 이길 확률이 대한대학이 축구 경기에서 질 확률보다 작거나 같도록 하는 $y$의 값의 범위를 구하고, 그 이유를 설명하시오.
+\solspace[8cm]
+
+\src{2025 수리논술나침반 XVII, 14. 고려대학교(자연계열-오전) 수시. [문항 1]$\sim$[문항 3](함수의 그래프·적분·내적)은 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름} — 4-1
+\begin{flow}
+\item 사건 정의: $A$ = 첫째 날 한 경기 이상 승리, $B_1$ = 럭비 승리, $B_2$ = 축구 승리.
+\item 야구·농구가 독립이므로 $\mathrm P(A^C)=(1-x)(1-y)$, $\mathrm P(A)=x+y-xy$.
+\item 제시문의 분해 $\mathrm P(B_1)=\mathrm P(B_1\cap A)+\mathrm P(B_1\cap A^C)$에 곱셈정리 적용:
+$\mathrm P(B_1)=x(x+y-xy)+(x\wedge y)(1-x)(1-y)$.
+\end{flow}
+\textbf{논리 흐름} — 4-2
+\begin{flow}
+\item $x=\frac13\le y$이므로 $x\wedge y=\frac13$ $\Rightarrow$ 두 조건부확률이 모두 $\frac13$ $\Rightarrow$ $\mathrm P(B_1)=\frac13$.
+\item $\mathrm P(B_2)=y(x+y-xy)+\frac13(1-x)(1-y)=\frac23y^2+\frac19y+\frac29$.
+\item $\mathrm P(B_1)\le1-\mathrm P(B_2)\iff6y^2+y-4\le0\iff\frac{-1-\sqrt{97}}{12}\le y\le\frac{-1+\sqrt{97}}{12}$.
+\item $\frac13\le y\le1$과 공통 범위: $\frac13\le y\le\frac{-1+\sqrt{97}}{12}$ ($\approx0.737$).
+\end{flow}
+
+\textbf{사용 개념}\quad 사건의 독립, 여사건, 조건부확률, 확률의 곱셈정리, 전확률 공식, 이차부등식.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 문제의 문장 ``…인 경우, 럭비 경기에서 이길 확률은 $x$''는 \textbf{조건부확률} $\mathrm P(B_1\mid A)=x$로 번역해야 한다. 이 번역을 답안 첫머리에 기호로 적어 두면 이후가 기계적이다.
+\item 4-1의 답은 $x\wedge y$를 그대로 두거나 경우를 나누어 써도 된다: $x\le y$이면 $x$, $x>y$이면 $x(x+y-xy)+y(1-x)(1-y)$.
+\item 4-2에서 $\mathrm P(B_1)=\frac13$이 되는 이유(두 조건부확률이 같으면 조건과 무관)를 말로 설명하면 좋은 인상을 준다.
+\item $y$는 확률이므로 $y\le1$도 확인. $\frac{-1+\sqrt{97}}{12}<1$이므로 추가 제한은 없다.
+\item 대학 예시답안에는 ``야구 승, 축구 승''처럼 \textbf{농구}를 \textbf{축구}로 잘못 쓴 부분이 있다(첫째 날 경기는 야구와 농구).
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{사건의 독립}{ind-p07}
+$\mathrm P(A\cap B)=\mathrm P(A)\mathrm P(B)$일 때 두 사건 $A,B$는 서로 독립이라 한다. 이때 $A$와 $B^C$, $A^C$와 $B^C$도 각각 독립이다.\\
+\src{정석 p.120 / 논증 p.64}
+\end{defn}
+\begin{proof}
+$\mathrm P(A\cap B^C)=\mathrm P(A)-\mathrm P(A\cap B)=\mathrm P(A)(1-\mathrm P(B))=\mathrm P(A)\mathrm P(B^C)$. 나머지도 같은 방법.
+\end{proof}
+
+\begin{thm}{전확률 공식}{total-p07}
+$\mathrm P(A)>0$, $\mathrm P(A^C)>0$이면
+\[\mathrm P(B)=\mathrm P(A)\mathrm P(B\mid A)+\mathrm P(A^C)\mathrm P(B\mid A^C).\]
+일반적으로 $A_1,\dots,A_n$이 표본공간의 분할이면 $\mathrm P(B)=\sum\mathrm P(A_i)\mathrm P(B\mid A_i)$.\\
+\src{정석 p.107 / 논증 p.64}
+\end{thm}
+\begin{proof}
+$B=(B\cap A)\cup(B\cap A^C)$는 배반인 합이므로 덧셈정리와 곱셈정리 $\mathrm P(B\cap A)=\mathrm P(A)\mathrm P(B\mid A)$에서 바로 나온다.
+\end{proof}
+
+\subsection{더 알아보기}
+\begin{deeper}{조건부 독립과 ``공통 원인''}
+둘째 날 두 경기가 첫째 날 결과 $A$가 주어지면 독립(조건부 독립)이라고 하자. 일반적으로는 $A$가 두 경기에 함께 영향을 주므로 $B_1$, $B_2$는 독립이 아니다:
+\[\mathrm P(B_1\cap B_2)-\mathrm P(B_1)\mathrm P(B_2)=\mathrm P(A)\mathrm P(A^C)\,(p_1-q_1)(p_2-q_2),\]
+여기서 $p_i=\mathrm P(B_i\mid A)$, $q_i=\mathrm P(B_i\mid A^C)$이다(직접 전개해 보자). 그런데 이 문제의 설정에서는 $x\wedge y$가 $x$ 또는 $y$와 같으므로 $p_1=q_1$ 또는 $p_2=q_2$가 되어 우변이 $0$, 즉 $B_1$과 $B_2$가 \textbf{항상 독립}이 된다. 4-2에서 $\mathrm P(B_1)=\frac13$이 조건과 무관하게 나온 것도 같은 현상이다. 공통 원인이 상관을 만든다는 것은 통계에서 매우 중요한 관점이다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제 4-1] (10점, 단계별 배점은 가정)}]
+첫째 날 대한대학이 한 경기 이상 이기는 사건을 $A$, 럭비 경기에서 이기는 사건을 $B_1$, 축구 경기에서 이기는 사건을 $B_2$라 하자. 주어진 조건은
+\[\mathrm P(B_1\mid A)=x,\quad \mathrm P(B_2\mid A)=y,\quad \mathrm P(B_1\mid A^C)=\mathrm P(B_2\mid A^C)=x\wedge y\]
+이다. \pts{3점}
+
+$A^C$는 야구와 농구에서 모두 지는 사건이고, 두 경기의 승리 사건이 독립이므로 패배 사건끼리도 독립이다. 따라서
+\[\mathrm P(A^C)=(1-x)(1-y),\qquad \mathrm P(A)=1-(1-x)(1-y)=x+y-xy.\] \pts{3점}
+
+제시문의 식과 곱셈정리에 의해
+\[\mathrm P(B_1)=\mathrm P(A)\mathrm P(B_1\mid A)+\mathrm P(A^C)\mathrm P(B_1\mid A^C)=x(x+y-xy)+(x\wedge y)(1-x)(1-y).\] \pts{4점}
+\end{answer}
+
+\begin{answer}[{[문제 4-2] (10점, 단계별 배점은 가정)}]
+$x=\frac13\le y$이므로 $x\wedge y=\frac13$이다. 4-1에서 $\mathrm P(B_1\mid A)=\mathrm P(B_1\mid A^C)=\frac13$이므로
+\[\mathrm P(B_1)=\tfrac13\{\mathrm P(A)+\mathrm P(A^C)\}=\tfrac13.\] \pts{2점}
+
+같은 방법으로
+\[\mathrm P(B_2)=y\left(\tfrac13+y-\tfrac13y\right)+\tfrac13\cdot\tfrac23(1-y)=\tfrac23y^2+\tfrac19y+\tfrac29.\] \pts{3점}
+
+축구 경기에서 질 확률은 $1-\mathrm P(B_2)$이므로 조건은
+\[\tfrac13\le1-\left(\tfrac23y^2+\tfrac19y+\tfrac29\right)\iff6y^2+y-4\le0\iff\frac{-1-\sqrt{97}}{12}\le y\le\frac{-1+\sqrt{97}}{12}.\] \pts{3점}
+
+$y$는 확률이고 $y\ge\frac13$이다. $\frac{-1+\sqrt{97}}{12}$는 $\frac13$보다 크고 $1$보다 작으므로($9<\sqrt{97}<10$) 구하는 범위는
+\[\frac13\le y\le\frac{-1+\sqrt{97}}{12}.\] \pts{2점}
+\end{answer}

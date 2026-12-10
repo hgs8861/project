@@ -1,0 +1,135 @@
+\section{경북대학교(자연계열Ⅰ) 수시 — 직선과 삼각형의 개수}\label{sec:p05}
+
+\subsection{기출문제}
+\univhead{경북대학교(자연계열Ⅰ) 수시}
+{접선의 방정식, 점과 직선의 거리, 정적분, 도형의 넓이, 조합의 수, 직선의 방정식, 로그, 수열, 다항식의 나머지정리, 인수분해, 합성함수, 함수의 미분, 함수의 연속, 함수의 그래프의 개형}
+{지원학과에 따라 다름 (2022학년도 경북대학교 수시모집 요강 참조)}
+{수학(3문항, 8문제)}
+{100분}
+
+\textbf{[문항 2]} 다음 글을 읽고 물음에 답하시오.
+\begin{jesi}
+(가) 서로 다른 $n$개에서 $r$ $(0\le r\le n)$개를 택하는 조합의 수는
+\[\C nr=\frac{{}_n\mathrm P_r}{r!}=\frac{n!}{r!\,(n-r)!}\]
+(나) 점 $(x_1,y_1)$을 지나고 기울기가 $m$인 직선의 방정식은 $y-y_1=m(x-x_1)$
+
+(다) $a>0$, $a\ne1$, $b>0$일 때,\quad (a) $\log_ab^k=k\log_ab$ (단, $k$는 실수)\quad (b) $\log_ab=\dfrac{\log_cb}{\log_ca}$ (단, $c>0$, $c\ne1$)
+\end{jesi}
+모든 자연수 $n$에 대하여 선분 $\mathrm{XY}$를 지름으로 하는 반원에서 선분 $\mathrm{XY}$를 $2^n$등분한 각 분점($\mathrm X$와 $\mathrm Y$도 포함)과 호 $\mathrm{XY}$를 $2^n$등분한 각 분점으로 이루어진 집합을 $S_n$이라 하자. 예를 들어, 두 집합 $S_1$과 $S_2$의 원소는 각각 아래 [그림1], [그림2]의 점과 같다.
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw (-1,0)--(1,0); \draw (1,0) arc (0:180:1);
+\foreach \x in {-1,0,1} \fill (\x,0) circle (1.3pt);
+\fill (90:1) circle (1.3pt);
+\node[below] at (-1,0) {X}; \node[below] at (1,0) {Y};
+\node at (0,-0.55) {[그림1] $S_1$};
+\begin{scope}[xshift=3.2cm]
+\draw (-1,0)--(1,0); \draw (1,0) arc (0:180:1);
+\foreach \x in {-1,-0.5,0,0.5,1} \fill (\x,0) circle (1.3pt);
+\foreach \t in {45,90,135} \fill (\t:1) circle (1.3pt);
+\node[below] at (-1,0) {X}; \node[below] at (1,0) {Y};
+\node at (0,-0.55) {[그림2] $S_2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+집합 $S_n$의 원소인 점을 $2$개 이상 지나는 서로 다른 직선의 개수를 $a_n$, 집합 $S_n$의 원소인 점 $3$개를 꼭짓점으로 하는 삼각형의 개수를 $b_n$이라 하자.
+
+논제 1.\; $a_3$과 $b_3$의 값을 각각 구하시오. (30점)
+\solspace[5cm]
+
+논제 2.\; 수열 $\{c_n\}$의 일반항을 $c_n=\dfrac{9b_n}{7(a_n-1)}+\dfrac57$이라 하자. 좌표평면 위의 세 점 $\mathrm A_n(c_n,0)$, $\mathrm B_n(c_{n+1},0)$, $\mathrm C_n(0,c_{n+2})$에 대하여 직선 $y=d_nx$가 삼각형 $\mathrm A_n\mathrm B_n\mathrm C_n$의 넓이를 이등분한다. 직선 $y=d_nx$와 두 선분 $\mathrm A_n\mathrm C_n$과 $\mathrm B_n\mathrm C_n$의 교점의 $x$좌표를 각각 $p_n$과 $q_n$이라 하자.
+
+\quad(1) $\log_8(q_{100}-p_{100})$의 값을 구하시오. (40점)\qquad (2) $d_{100}$의 값을 구하시오. (50점)
+\solspace[6cm]
+
+\src{2022 수리논술나침반 XIV, 08. 경북대학교(자연계열Ⅰ) 수시. [문항 1], [문항 3](미적분)은 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+
+논제 1
+\begin{flow}
+\item $N=2^n$으로 두면 지름 위의 점 $N+1$개, 호 위의 점(양 끝 제외) $N-1$개 $\Rightarrow$ $|S_n|=2N$.
+\item 세 점 이상이 한 직선 위에 있는 경우는 \textbf{지름 위의 점들뿐}임을 확인한다(호 위의 두 점을 잇는 현은 지름과 만나지 않는다).
+\item 직선: $\C{2N}{2}$에서 지름 위 두 점이 만드는 $\C{N+1}{2}$개를 빼고 지름 직선 $1$개를 더한다.
+\item 삼각형: $\C{2N}{3}$에서 지름 위 세 점의 $\C{N+1}{3}$개를 뺀다.
+\end{flow}
+논제 2
+\begin{flow}
+\item 일반항으로 $a_n-1=\frac32N(N-1)$, $b_n=\frac16N(N-1)(7N-5)$를 구해 $c_n=2^n$.
+\item 넓이 이등분: $\triangle\mathrm P_n\mathrm Q_n\mathrm C_n=\frac12\triangle\mathrm A_n\mathrm B_n\mathrm C_n$, 이를 $\triangle\mathrm{OQ}_n\mathrm C_n-\triangle\mathrm{OP}_n\mathrm C_n$으로 표현해 $q_n-p_n$.
+\item 두 교점이 같은 직선 $y=d_nx$ 위에 있다는 조건에서 $p_nq_n$을 얻고 연립.
+\end{flow}
+
+\textbf{사용 개념}\quad 조합, 여사건적 세기(전체 $-$ 예외), 일직선 위의 점, 직선의 방정식, 삼각형의 넓이.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 가장 중요한 논증은 ``\textbf{지름 위의 점을 제외하면 세 점이 한 직선 위에 있는 경우가 없다}''이다. 원 위의 세 점은 한 직선 위에 있을 수 없고, 호 위의 두 점을 잇는 직선은 반원의 위쪽에서만 지름 직선과 만나지 않으므로 지름 위의 점을 지나지 않는다. 이 근거가 빠지면 공식이 정당화되지 않는다.
+\item $\mathrm X,\mathrm Y$는 지름과 호에 동시에 속하므로 \textbf{중복해서 세지 않도록} $|S_n|$을 정확히 쓴다.
+\item 일반항을 먼저 구해 두면 논제 2의 $c_n$ 계산이 바로 이어진다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{defn}{조합}{comb}
+서로 다른 $n$개에서 순서를 생각하지 않고 $r$개를 택하는 것을 조합이라 하고 그 수는 $\C nr=\dfrac{n!}{r!(n-r)!}$.\\
+\src{정석 p.40 / 논증 p.26}
+\end{defn}
+
+\begin{thm}{일직선 위의 점이 있을 때의 직선·삼각형의 개수}{lines}
+평면 위의 $M$개의 점 중 한 직선 $\ell$ 위에 $K$개가 있고, 그 밖에는 어느 세 점도 한 직선 위에 있지 않으며 $\ell$ 밖의 두 점을 잇는 직선은 $\ell$ 위의 주어진 점을 지나지 않을 때,
+\[(\text{직선의 수})=\C M2-\C K2+1,\qquad(\text{삼각형의 수})=\C M3-\C K3.\]
+\end{thm}
+\begin{proof}
+두 점을 고르면 직선이 하나 정해진다. 서로 다른 두 쌍이 같은 직선을 정하는 것은 두 쌍이 모두 $\ell$ 위에 있을 때뿐이므로, $\ell$ 위의 $\C K2$쌍이 직선 $1$개를 만들고 나머지 쌍은 모두 서로 다른 직선을 만든다. 삼각형은 한 직선 위에 있지 않은 세 점을 고르는 것이므로 $\ell$ 위의 세 점을 고르는 경우만 제외한다.
+\end{proof}
+
+\begin{thm}{원 위의 세 점}{circle3}
+원 위의 서로 다른 세 점은 한 직선 위에 있지 않다. 또, 반원의 호 위의 (지름의 양 끝이 아닌) 두 점을 잇는 현은 지름과 만나지 않는다.
+\end{thm}
+\begin{proof}
+직선과 원의 교점은 많아야 $2$개이다(연립하면 이차방정식). 반원을 $y\ge0$ 쪽에 두면 호 위의 두 점은 $y>0$이고, 현 위의 점은 두 점의 내분점이므로 $y>0$, 즉 지름($y=0$)과 만나지 않는다.
+\end{proof}
+
+\subsection{더 알아보기}
+\begin{deeper}{실베스터–갈라이 정리}
+평면 위의 유한 개의 점이 모두 한 직선 위에 있지 않으면, \textbf{정확히 두 점만 지나는 직선}이 반드시 존재한다(실베스터–갈라이 정리). 또 그런 점들이 결정하는 직선의 수는 적어도 점의 수만큼 있다(드 브루인–에르되시 정리). 이 문제의 $S_n$에서는 지름 직선을 제외한 모든 직선이 정확히 두 점만 지난다.
+\end{deeper}
+
+\begin{deeper}{격자점과 일직선 — 더 어려운 세기}
+$n\times n$ 격자점에서 삼각형의 개수를 세려면 기울기별로 한 직선 위의 점의 개수를 세야 하고, $\gcd$(최대공약수)가 등장한다. 예: 두 격자점 $(0,0)$, $(a,b)$를 잇는 선분 위의 격자점은 양 끝을 포함해 $\gcd(a,b)+1$개.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[논제 1 (30점)]
+$N=2^n$이라 하자. 지름 $\mathrm{XY}$ 위의 점은 $\mathrm X,\mathrm Y$를 포함해 $N+1$개, 호 위의 분점 중 $\mathrm X,\mathrm Y$가 아닌 것은 $N-1$개이므로 $S_n$의 원소는 $2N$개이다. \pts{8점}
+
+원 위의 세 점은 한 직선 위에 있지 않고, 호 위의 ($\mathrm X,\mathrm Y$가 아닌) 두 점을 잇는 직선은 지름과 반원 내부에서 만나지 않으므로 지름 위의 다른 점을 지나지 않는다. 따라서 세 점 이상이 한 직선 위에 있는 경우는 지름 위의 점들뿐이다. \pts{10점}
+
+그러므로
+\[a_n=\C{2N}2-\C{N+1}2+1,\qquad b_n=\C{2N}3-\C{N+1}3.\]
+$n=3$이면 $N=8$이고 \quad $a_3=\C{16}2-\C92+1=120-36+1=85$,\quad $b_3=\C{16}3-\C93=560-84=476$. \pts{12점}
+\end{answer}
+
+\begin{answer}[논제 2 (90점)]
+\textbf{(1)} 논제 1의 식을 정리하면
+\begin{gather*}a_n-1=N(2N-1)-\frac{N(N+1)}2=\frac{3N(N-1)}2,\\ b_n=\frac{2N(2N-1)(2N-2)-(N+1)N(N-1)}{6}=\frac{N(N-1)(7N-5)}6\end{gather*}
+이므로 $c_n=\dfrac{9b_n}{7(a_n-1)}+\dfrac57=\dfrac{7N-5}{7}+\dfrac57=N=2^n$. \pts{15점}
+
+따라서 $\mathrm A_n(2^n,0)$, $\mathrm B_n(2^{n+1},0)$, $\mathrm C_n(0,2^{n+2})$이고 $\triangle\mathrm A_n\mathrm B_n\mathrm C_n=\frac12\cdot2^n\cdot2^{n+2}=2^{2n+1}$.
+직선 $y=d_nx$와 $\mathrm A_n\mathrm C_n$, $\mathrm B_n\mathrm C_n$의 교점을 $\mathrm P_n$, $\mathrm Q_n$이라 하면 $\triangle\mathrm P_n\mathrm Q_n\mathrm C_n=2^{2n}$이고
+\[\triangle\mathrm P_n\mathrm Q_n\mathrm C_n=\triangle\mathrm{OQ}_n\mathrm C_n-\triangle\mathrm{OP}_n\mathrm C_n=\frac12\cdot2^{n+2}(q_n-p_n).\]
+따라서 $q_n-p_n=2^{n-1}$이고 $\log_8(q_{100}-p_{100})=\log_82^{99}=33$. \pts{25점}
+
+\textbf{(2)} 직선 $\mathrm A_n\mathrm C_n$: $y=-4x+2^{n+2}$, 직선 $\mathrm B_n\mathrm C_n$: $y=-2x+2^{n+2}$이므로 $\mathrm P_n(p_n,-4p_n+2^{n+2})$, $\mathrm Q_n(q_n,-2q_n+2^{n+2})$. 두 점이 모두 $y=d_nx$ 위에 있으므로
+\[d_n=\frac{-4p_n+2^{n+2}}{p_n}=\frac{-2q_n+2^{n+2}}{q_n}\ \Rightarrow\ 2^{n+2}\left(\frac1{p_n}-\frac1{q_n}\right)=2\ \Rightarrow\ p_nq_n=2^{n+1}(q_n-p_n)=2^{2n}.\]
+\pts{25점}
+$q_n=p_n+2^{n-1}$을 대입하면 $p_n^2+2^{n-1}p_n-2^{2n}=0$, $p_n>0$이므로 $p_n=(\sqrt{17}-1)2^{n-2}$. 따라서
+\[d_n=\frac{2^{n+2}}{p_n}-4=\frac{16}{\sqrt{17}-1}-4=\sqrt{17}+1-4=\sqrt{17}-3,\qquad d_{100}=\sqrt{17}-3.\]
+\pts{25점}
+\end{answer}

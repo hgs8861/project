@@ -1,0 +1,106 @@
+\section{서울시립대학교(자연Ⅰ) 수시 — 연속하지 않는 사건의 확률}\label{sec:p15}
+
+\subsection{기출문제}
+\univhead{서울시립대학교(자연Ⅰ) 수시}
+{함수의 최댓값, 조건부확률, 정적분, 수학적 귀납법}
+{없음}
+{수학(4문제)}
+{120분}
+
+[문제 2] (총 95점)\par
+한 개의 주사위를 $6$번 던질 때, 다음 물음에 답하여라.
+
+(a) $3$의 배수의 눈이 연속해서 나오지 않을 확률을 기약분수로 나타내어라. (45점)
+\solspace[7.5cm]
+
+(b) 적어도 한 번은 $2$ 이하의 눈이 나왔을 때, $3$의 배수의 눈이 연속해서 나오지 않을 확률을 기약분수로 나타내어라. (50점)
+\solspace[7.5cm]
+
+\src{2022 수리논술나침반 XIV, 29. 서울시립대학교(자연Ⅰ) 수시. [문제 1], [문제 3], [문제 4](미적분·수열)는 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+
+(a)
+\begin{flow}
+\item 각 시행에서 ``3의 배수''를 T(확률 $\frac13$), 아니면 F(확률 $\frac23$)로 본다. 독립시행.
+\item T가 $k$번 나오고 서로 이웃하지 않는 배열의 수는 F $6-k$개 사이·양끝의 $7-k$자리 중 $k$자리를 고르는 $\C{7-k}{k}$.
+\item $k=0,1,2,3$ ($k\ge4$는 불가)에 대해 $\C{7-k}k(\frac13)^k(\frac23)^{6-k}$를 더한다 $\Rightarrow\frac{448}{729}$.
+\end{flow}
+(b)
+\begin{flow}
+\item $A$: 3의 배수가 연속하지 않음, $B$: 2 이하의 눈이 적어도 한 번. 구하는 것은 $\Prob(A\,|\,B)$.
+\item $\Prob(A\cap B)=\Prob(A)-\Prob(A\cap B^c)$로 여사건 쪽을 계산한다.
+\item $B^c$: 모든 눈이 $3$ 이상 $\Rightarrow$ 이 조건에서 3의 배수 확률은 $\frac24=\frac12$. (a)와 같은 방법으로 $\Prob(A\,|\,B^c)=\frac{21}{64}$.
+\item $\Prob(A\,|\,B)=\dfrac{\frac{448}{729}-\frac{64}{729}\cdot\frac{21}{64}}{\frac{665}{729}}=\dfrac{427}{665}=\dfrac{61}{95}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 독립시행의 확률, 이웃하지 않는 배열(조합), 조건부확률, 여사건.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``이웃하지 않게 놓기''는 \textbf{칸막이(사이 자리) 논법}: F를 먼저 놓고 그 사이에 T를 끼운다. $\C{7-k}k$의 근거를 반드시 적는다.
+\item (b)에서 $B$를 직접 다루면 경우가 복잡하다. \textbf{여사건 $B^c$에서의 조건부확률}로 우회하는 것이 핵심 아이디어.
+\item $\Prob(A\,|\,B^c)$ 계산에서 ``눈이 $3,4,5,6$ 중 하나''라는 조건 아래 3의 배수 확률이 $\frac12$로 바뀐다는 점을 명시.
+\item 기약분수 요구: $\frac{427}{665}=\frac{7\cdot61}{7\cdot95}$까지 약분.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{thm}{이웃하지 않게 고르는 방법의 수}{nonadj-p15}
+일렬로 놓인 $n$개의 자리에서 서로 이웃하지 않는 $k$개의 자리를 고르는 방법의 수는 $\C{n-k+1}{k}$이다.\\
+\src{정석 p.40 / 논증 p.26}
+\end{thm}
+\begin{proof}
+고른 자리를 $a_1<a_2<\cdots<a_k$라 하면 이웃하지 않을 조건은 $a_{i+1}-a_i\ge2$이다. $b_i=a_i-(i-1)$로 두면 $1\le b_1<b_2<\cdots<b_k\le n-k+1$이고 이 대응은 일대일이다. 따라서 $\{1,\dots,n-k+1\}$에서 $k$개를 고르는 수 $\C{n-k+1}k$와 같다.
+\end{proof}
+
+\begin{thm}{독립시행의 확률}{indep-p15}
+성공 확률 $p$인 독립시행 $n$번에서 특정한 성공·실패의 배열 하나가 나올 확률은 $p^k(1-p)^{n-k}$ ($k$는 성공 횟수)이다. 따라서 조건을 만족하는 배열이 $N_k$개이면 그 확률은 $\sum_kN_kp^k(1-p)^{n-k}$.\\
+\src{정석 p.126 / 논증 p.64}
+\end{thm}
+
+\begin{defn}{조건부확률}{condp-p15}
+$\Prob(B)>0$일 때 $\Prob(A\,|\,B)=\dfrac{\Prob(A\cap B)}{\Prob(B)}$.\\
+\src{정석 p.107 / 논증 p.64}
+\end{defn}
+
+\subsection{더 알아보기}
+\begin{deeper}{점화식으로 풀기: 피보나치 구조}
+$n$번 던져 T가 연속하지 않을 확률을 $P_n$이라 하자. 첫 시행이 F이면 나머지 $n-1$번이, T이면 둘째가 F이고 나머지 $n-2$번이 조건을 만족해야 하므로
+\[P_n=(1-q)P_{n-1}+q(1-q)P_{n-2},\qquad P_0=P_1=1.\]
+$q=\frac13$이면 $P_2=\frac89,\ P_3=\frac{22}{27},\ P_4=\frac{20}{27},\ P_5=\frac{164}{243},\ P_6=\frac{448}{729}$로 (a)와 일치한다. $q=\frac12$이면 $2^nP_n$이 피보나치 수 $F_{n+2}$가 되어 $P_6=\frac{21}{64}$이다.
+\end{deeper}
+
+\begin{deeper}{전이행렬과 고윳값}
+점화식의 특성방정식 $x^2-(1-q)x-q(1-q)=0$의 큰 근을 $\lambda$라 하면 $P_n\approx c\lambda^n$으로 지수적으로 감소한다. 이것은 상태 \{직전이 F, 직전이 T\}의 $2\times2$ 전이행렬의 최대 고윳값이며, ``금지된 패턴이 없는 수열''을 세는 \textbf{기호 동역학}(symbolic dynamics)과 엔트로피 개념으로 이어진다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[(a) (45점)]
+주사위를 한 번 던질 때 3의 배수의 눈이 나올 확률은 $\frac13$이고, 각 시행은 서로 독립이다. $6$번 중 3의 배수가 $k$번 나오고 연속하지 않으려면, 3의 배수가 아닌 눈 $6-k$개 사이와 양 끝의 $7-k$개 자리 중 $k$개에 3의 배수를 배치해야 하므로 그 배열의 수는 $\C{7-k}{k}$이다. $k\ge4$이면 $7-k<k$이므로 불가능하다. \pts{15점}
+\begin{itemize}[itemsep=0pt,leftmargin=18pt]
+\item[(ⅰ)] $k=0$: $\left(\frac23\right)^6=\frac{64}{729}$ \qquad (ⅱ) $k=1$: $\C61\cdot\frac13\left(\frac23\right)^5=\frac{192}{729}$
+\item[(ⅲ)] $k=2$: $\C52\left(\frac13\right)^2\left(\frac23\right)^4=\frac{160}{729}$ \qquad (ⅳ) $k=3$: $\C43\left(\frac13\right)^3\left(\frac23\right)^3=\frac{32}{729}$
+\end{itemize}
+\pts{20점}
+(ⅰ)$\sim$(ⅳ)는 서로 배반이므로 구하는 확률은 $\dfrac{64+192+160+32}{729}=\dfrac{448}{729}$이다. \pts{10점}
+\end{answer}
+
+\begin{answer}[(b) (50점)]
+3의 배수의 눈이 연속해서 나오지 않는 사건을 $A$, 적어도 한 번은 $2$ 이하의 눈이 나오는 사건을 $B$라 하자. $\Prob(A)=\Prob(A\cap B)+\Prob(A\cap B^c)$이므로
+\[\Prob(A\,|\,B)=\frac{\Prob(A\cap B)}{\Prob(B)}=\frac{\Prob(A)-\Prob(B^c)\Prob(A\,|\,B^c)}{\Prob(B)}.\]
+\pts{15점}
+$B^c$는 $6$번 모두 $3$ 이상의 눈이 나오는 사건이므로 $\Prob(B^c)=\left(\frac23\right)^6=\frac{64}{729}$, $\Prob(B)=\frac{665}{729}$이다. \pts{10점}
+
+사건 $B^c$가 일어났을 때 각 눈은 $3,4,5,6$ 중 하나이고 그중 3의 배수가 나올 확률은 $\frac12$이다. (a)와 같은 방법으로
+\[\Prob(A\,|\,B^c)=\left(\C70+\C61+\C52+\C43\right)\left(\frac12\right)^6=\frac{1+6+10+4}{64}=\frac{21}{64}.\]
+\pts{15점}
+따라서
+\[\Prob(A\,|\,B)=\frac{\frac{448}{729}-\frac{64}{729}\cdot\frac{21}{64}}{\frac{665}{729}}=\frac{448-21}{665}=\frac{427}{665}=\frac{61}{95}.\]
+\pts{10점}
+\end{answer}

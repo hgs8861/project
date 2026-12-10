@@ -1,0 +1,93 @@
+\section{건국대학교(자연\_A) 수시 — 이항정리와 최대 계수}\label{sec:p04}
+
+\subsection{기출문제}
+\univhead{건국대학교(자연\_A) 수시}
+{함수의 극한, 삼각함수, 조합, 부등식, 합성함수의 미분, 음함수의 미분, 삼각함수의 미분}
+{국, 수(미적분, 기하 중 택1), 영, 과탐(1과목) 중 2개 등급합 5}
+{수학(2문항, 4문제)}
+{100분}
+
+\textbf{[제시문 1]}
+\begin{jesi}
+(나) $n$이 자연수일 때, 다음 식이 성립한다.
+\[(a+b)^n=\C n0a^n+\C n1a^{n-1}b^1+\C n2a^{n-2}b^2+\cdots+\C nka^{n-k}b^k+\cdots+\C nnb^n\]
+
+(라) $(5+2x)^{60}$을 전개했을 때 $x^k$의 계수를 $a_k$라 하자. 즉,
+\[(5+2x)^{60}=a_0+a_1x+a_2x^2+\cdots+a_kx^k+\cdots+a_{60}x^{60}\]
+\end{jesi}
+문제 1-2\; 제시문 1의 (라)에서 계수 $a_k\ (0\le k\le60)$ 중 가장 큰 것을 $a_p$, 두 번째로 큰 것을 $a_q$라 하자. $p$와 $q$를 구하고 풀이 과정을 쓰시오.
+\solspace[12cm]
+
+\src{2022 수리논술나침반 XIV, 04. 건국대학교(자연\_A) 수시. 제시문 1의 (가),(다)와 문제 1-1(극한), 제시문 2·문제 2(미분)는 생략. 원본 제시문의 ``$(5+20x)^{60}$''은 식과 대학 답안에 따라 $(5+2x)^{60}$으로 바로잡음. 배점 비공개}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 이항정리로 $a_k=\C{60}{k}\,5^{60-k}2^k$.
+\item 연속한 두 계수의 \textbf{비} $\dfrac{a_{k+1}}{a_k}=\dfrac{60-k}{k+1}\cdot\dfrac25$를 $1$과 비교한다.
+\item $\dfrac{a_{k+1}}{a_k}>1\iff k<\dfrac{115}{7}=16.4\cdots$ $\Rightarrow$ $a_0<a_1<\cdots<a_{17}>a_{18}>\cdots>a_{60}$ (단봉성) $\Rightarrow p=17$.
+\item 두 번째로 큰 것은 최댓값의 \textbf{이웃} $a_{16}$, $a_{18}$ 중 하나 $\Rightarrow$ $\dfrac{a_{18}}{a_{16}}$을 계산해 비교 $\Rightarrow q=16$.
+\end{flow}
+
+\textbf{사용 개념}\quad 이항정리, 조합의 성질 $\dfrac{\C n{k+1}}{\C nk}=\dfrac{n-k}{k+1}$, 수열의 증가·감소 판정(비 판정).
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 계수 자체를 계산하면 수가 너무 크다. \textbf{비를 $1$과 비교}하는 것이 핵심 아이디어임을 첫 줄에 밝힌다.
+\item $k=\frac{115}{7}$이 정수가 아니므로 $a_k=a_{k+1}$인 경우가 없다는 점(최댓값이 유일)을 언급한다.
+\item ``두 번째로 큰 값은 최댓값 바로 옆''이라는 주장의 근거는 단봉성 $(*)$이다. $a_{15}<a_{16}$, $a_{19}<a_{18}$이므로 후보는 둘뿐.
+\item 면접 연결: 이 계수 비율은 이항분포 $\mathrm B\!\left(60,\frac27\right)$의 확률 비율과 같다. 최빈값은 $[(n+1)p]=\left[\frac{122}{7}\right]=17$.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+
+\begin{thm}{이항정리}{binthm}
+자연수 $n$에 대하여 $(a+b)^n=\displaystyle\sum_{k=0}^{n}\C nk\,a^{n-k}b^k$. 이때 $\C nk$를 \textbf{이항계수}라 한다.\\
+\src{정석 p.64 / 논증 p.47}
+\end{thm}
+\begin{proof}
+$(a+b)^n=(a+b)(a+b)\cdots(a+b)$를 전개할 때 각 항은 $n$개의 인수에서 $a$ 또는 $b$를 하나씩 골라 곱한 것이다. $a^{n-k}b^k$는 $n$개 중 $b$를 고를 $k$개의 인수를 정하는 $\C nk$번 나타난다.
+\end{proof}
+
+\begin{thm}{이항계수의 비와 단봉성}{unimodal}
+$\dfrac{\C n{k+1}}{\C nk}=\dfrac{n-k}{k+1}$. 따라서 $b_k=\C nk\,x^k\ (x>0)$에 대하여
+\[\frac{b_{k+1}}{b_k}=\frac{(n-k)x}{k+1}>1\iff k<\frac{nx-1}{x+1}.\]
+즉 수열 $b_k$는 증가하다가 감소한다(\textbf{단봉}).
+\end{thm}
+\begin{proof}
+$\C n{k+1}=\dfrac{n!}{(k+1)!(n-k-1)!}=\dfrac{n!}{k!(n-k)!}\cdot\dfrac{n-k}{k+1}$. 부등식은 양변에 $k+1>0$을 곱해 정리한 것이다. $\frac{(n-k)x}{k+1}$은 $k$에 대한 감소함수이므로 $1$보다 큰 구간 뒤에 $1$보다 작은 구간이 온다.
+\end{proof}
+\textbf{적용}\quad $a_k=5^{60}\C{60}{k}\left(\frac25\right)^k$이므로 $x=\frac25$, $n=60$: $\frac{nx-1}{x+1}=\frac{24-1}{7/5}=\frac{115}{7}$.
+
+\subsection{더 알아보기}
+\begin{deeper}{이항분포의 최빈값}
+$X\sim\mathrm B(n,p)$이면 $\Prob(X=k)$가 최대가 되는 $k$는 $[(n+1)p]$ (단, $(n+1)p$가 정수이면 $(n+1)p-1$과 $(n+1)p$ 둘 다). 이 문제는 $(5+2x)^{60}=7^{60}\left(\frac57+\frac27x\right)^{60}$으로 보면 $\mathrm B\!\left(60,\frac27\right)$의 최빈값 문제와 같다: $\left[61\cdot\frac27\right]=\left[\frac{122}7\right]=17$.
+\end{deeper}
+
+\begin{deeper}{로그 오목성(log-concavity)}
+$b_k^2\ge b_{k-1}b_{k+1}$이 모든 $k$에서 성립하는 양수열을 \textbf{로그 오목}이라 한다. 이항계수는 $\C nk^2\ge\C n{k-1}\C n{k+1}$을 만족하며, 로그 오목인 수열은 항상 단봉이다. 대학 조합론에서 다항식의 계수(예: 그래프의 채색다항식)가 로그 오목인지는 중요한 연구 주제였다(2022년 필즈상 허준이 교수의 업적).
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+{\small\color{notered} ※ 배점 비공개 — 25점 만점으로 가정한 배분이다.}
+\begin{answer}[문제 1-2 (25점 가정)]
+제시문 (나)의 이항정리에 의해
+\[(5+2x)^{60}=\sum_{k=0}^{60}\C{60}{k}5^{60-k}(2x)^k\quad\Rightarrow\quad a_k=\C{60}{k}\,5^{60-k}\,2^k>0.\]
+\pts{5점}
+$0\le k\le59$에 대하여
+\[\frac{a_{k+1}}{a_k}=\frac{\C{60}{k+1}}{\C{60}{k}}\cdot\frac25=\frac{60-k}{k+1}\cdot\frac25\]
+이므로 $\dfrac{a_{k+1}}{a_k}>1\iff 2(60-k)>5(k+1)\iff k<\dfrac{115}{7}=16.4\cdots$ 이다. \pts{8점}
+
+$\frac{115}{7}$은 정수가 아니므로 $k\le16$이면 $a_k<a_{k+1}$, $k\ge17$이면 $a_k>a_{k+1}$이고
+\[a_0<a_1<\cdots<a_{16}<a_{17}>a_{18}>\cdots>a_{60}\qquad(*)\]
+이다. 따라서 가장 큰 계수는 $a_{17}$이고 $p=17$. \pts{6점}
+
+$(*)$에서 두 번째로 큰 계수는 $a_{16}$ 또는 $a_{18}$이다.
+\[\frac{a_{18}}{a_{16}}=\frac{a_{18}}{a_{17}}\cdot\frac{a_{17}}{a_{16}}=\left(\frac{43}{18}\cdot\frac25\right)\left(\frac{44}{17}\cdot\frac25\right)=\frac{7568}{7650}<1\]
+이므로 $a_{18}<a_{16}$이고 $q=16$. \pts{6점}
+\hfill\textbf{답}\; $p=17,\ q=16$
+\end{answer}

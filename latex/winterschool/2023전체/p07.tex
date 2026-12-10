@@ -1,0 +1,171 @@
+\section{서강대학교(자연계 1차) 수시 — 확률질량함수와 이항정리}\label{sec:p07}
+
+\subsection{기출문제}
+\univhead{서강대학교(자연계 1차) 수시}
+{중복조합, 이항분포, 이항정리, 정규분포, 확률변수, 표준정규분포, 확률질량함수, 미분계수, 접선의 방정식, 삼각함수의 극한과 미분, 원과 직선의 위치관계, 함수의 극한}
+{국어, 수학, 영어, 탐구 4개 영역 중 3개 영역 등급합 6이내, 한국사 4등급 이내}
+{수학(2문항, 8문제)}
+{100분}
+
+\textbf{[문항 1]}
+\begin{jesi}
+[가] 중복조합의 수\quad 서로 다른 $n$개에서 $r$개를 택하는 중복조합의 수는 $\Hh nr=\C{n+r-1}{r}$
+
+[나] 이항정리\quad $n$이 자연수일 때,
+\[(a+b)^n=\C n0a^n+\C n1a^{n-1}b^1+\cdots+\C nra^{n-r}b^r+\cdots+\C nnb^n\]
+
+[다] 이산확률변수 $X$의 확률질량함수 $\Prob(X=x_i)=p_i$ $(i=1,2,\dots,n)$에 대하여 다음이 성립한다.\quad ① $0\le p_i\le1$\quad ② $p_1+p_2+p_3+\cdots+p_n=1$
+
+[라] 이산확률변수 $X$의 확률질량함수 $\Prob(X=x_i)=p_i$ $(i=1,2,\dots,n)$일 때, $X$의 기댓값(평균) $\E(X)$는 $\E(X)=x_1p_1+x_2p_2+\cdots+x_np_n$
+
+[마] 확률변수 $X$가 이항분포 $\mathrm B(n,p)$를 따를 때, $n$이 충분히 크면 $X$는 근사적으로 정규분포 $\mathrm N(np,npq)$를 따른다. (단, $q=1-p$)
+\end{jesi}
+
+\textbf{[1-1]} 상자 속에 $0$부터 $10$까지의 정수 중 하나를 적은 종이가 여러 장 들어있고, 각 숫자가 적힌 종이의 개수는 동일하지 않을 수 있다. 상자에서 임의로 종이 한 장을 한 번 꺼낼 때, 꺼낸 종이에 적힌 숫자를 확률변수 $X$라 하자. $X$에 대한 확률질량함수가
+\[\Prob(X=i)=\frac{\Hh{11-i}{i}\times\Hh{11-i}{i}}{\Hh d{10}}\quad(i=0,1,2,\dots,10)\]
+일 때, 자연수 $d$의 값을 구하시오.
+\solspace[5cm]
+
+\textbf{[1-2]} 문항 [1-1]의 상자에서 각 숫자가 적힌 종이의 개수를 조정하였다. 이 상자에서 임의로 종이 한 장을 한 번 꺼낼 때, 꺼낸 종이에 적힌 숫자를 확률변수 $Y$라 하자. $Y$에 대한 확률질량함수
+\[\Prob(Y=i)=\frac{\C{21}{2i+1}}{b}s^{20-2i}(1-s)^{2i+1}\quad(i=0,1,2,\dots,10)\]
+일 때, $b$를 $s$에 대한 식으로 나타내시오. (단, $s$는 $0<s<1$을 만족하는 유리수)
+\solspace[5cm]
+
+\textbf{[1-3]} 숫자 $0$이 적힌 종이가 $50$장, $1$이 적힌 종이가 $50$장 들어있는 상자에서 임의로 종이를 한 장 꺼내어 숫자를 확인하고 다시 집어넣는 시행을 $10$회 반복한다. $10$회 시행 후 $1$이 적힌 종이를 꺼낸 횟수 $i$에 대한 상금 $g(i)$가 아래의 표와 같다고 할 때, 상금의 기댓값을 구하시오.
+\begin{center}\small
+\begin{tabular}{|c|*{11}{c|}}\hline
+$i$ & 0&1&2&3&4&5&6&7&8&9&10\\\hline
+$g(i)$ & 2&1&5&7&17&31&65&127&257&511&1025\\\hline
+\end{tabular}
+\end{center}
+\solspace[5cm]
+
+\textbf{[1-4]} 숫자 $0$이 적힌 종이가 $90$장, $1$이 적힌 종이가 $10$장 들어있는 상자에서 임의로 종이를 한 장 꺼내어 숫자를 확인하고 다시 집어넣는 시행을 $100$회 반복한다. $100$회 시행 후 $1$이 적힌 종이를 꺼낸 횟수가 $k$번 이상이면 상금을 준다고 한다. 상금을 받을 확률이 $23\%$ 이상이 되는 자연수 $k$의 최댓값을 아래의 표준정규분포표를 이용하여 구하시오.
+\begin{center}\small
+\begin{tabular}{|c|*{11}{c|}}\hline
+$z$ & 0&0.1&0.2&0.3&0.4&0.5&0.6&0.7&0.8&0.9&1.0\\\hline
+$\Prob(0\le Z\le z)$ & 0&.0398&.0793&.1179&.1554&.1915&.2257&.2580&.2881&.3159&.3413\\\hline
+\end{tabular}
+\end{center}
+\solspace[5cm]
+
+\src{2023 수리논술나침반 XV, 17. 서강대학교(자연계 1차) 수시. [문항 2](삼각형의 넓이·미분가능성·접선)는 생략. 소문항 배점 비공개}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름 — [1-1]}
+\begin{flow}
+\item $\Hh{11-i}{i}=\C{10}{i}$ $\Rightarrow$ 분자 $=(\C{10}i)^2$, 분모 $\Hh d{10}=\C{d+9}{10}$.
+\item 확률의 합 $=1$ $\Rightarrow$ $\sum_{i=0}^{10}(\C{10}i)^2=\C{d+9}{10}$.
+\item $(1+x)^{10}(1+x)^{10}=(1+x)^{20}$의 $x^{10}$ 계수 비교(방데르몽드) $\Rightarrow$ $\sum(\C{10}i)^2=\C{20}{10}$ $\Rightarrow$ $d=11$.
+\end{flow}
+\textbf{논리 흐름 — [1-2]}
+\begin{flow}
+\item 확률의 합 $=1$ $\Rightarrow$ $b=\sum_{i=0}^{10}\C{21}{2i+1}s^{20-2i}(1-s)^{2i+1}$: $(1-s)$의 지수가 \textbf{홀수}인 항만의 합.
+\item $\{s+(1-s)\}^{21}-\{s-(1-s)\}^{21}=2\times(\text{홀수 차수 항의 합})$ $\Rightarrow$ $b=\dfrac{1-(2s-1)^{21}}{2}$.
+\end{flow}
+\textbf{논리 흐름 — [1-3]}
+\begin{flow}
+\item 표에서 규칙 발견: $g(i)=2^i+(-1)^i$.
+\item $X\sim\mathrm B(10,\frac12)$, $\E[g(X)]=\frac1{2^{10}}\sum\C{10}i\{2^i+(-1)^i\}=\frac{3^{10}+0^{10}}{2^{10}}=\dfrac{59049}{1024}$.
+\end{flow}
+\textbf{논리 흐름 — [1-4]}
+\begin{flow}
+\item $X\sim\mathrm B(100,\frac1{10})\approx\mathrm N(10,3^2)$.
+\item $\Prob(X\ge k)\approx\Prob\left(Z\ge\frac{k-10}3\right)=0.5-\Prob\left(0\le Z\le\frac{k-10}3\right)\ge0.23$ $\iff$ $\Prob\left(0\le Z\le\frac{k-10}3\right)\le0.27$.
+\item 표에서 $0.2580\le0.27<0.2881$이므로 $\frac{k-10}3\le0.7$이면 충분, $k=13$이면 $\frac{k-10}{3}=1$로 $\Prob(X\ge13)\approx0.1587<0.23$ $\Rightarrow$ $k=12$.
+\end{flow}
+
+\textbf{사용 개념}\quad 확률질량함수의 성질, 중복조합, 이항정리와 이항계수의 항등식, 이항분포, 기댓값, 정규근사.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 네 소문항 모두 ``\textbf{확률의 합 $=1$}'' 또는 ``\textbf{기댓값의 정의}''에서 출발해 \textbf{이항정리로 합을 닫는} 같은 구조이다. 첫 줄에 어떤 제시문을 쓰는지 밝히면 논리가 선명해진다.
+\item {}[1-1] $\Hh{11-i}{i}=\C{(11-i)+i-1}{i}=\C{10}{i}$ 계산을 꼭 적는다.
+\item {}[1-2] 홀수 차수 항만 뽑는 \textbf{$(a+b)^n-(a-b)^n$} 기법. 이때 $b$를 $s$의 식으로 쓸 때 문자 $b$(제시문 [나]의 $b$)와 혼동하지 않게 주의.
+\item {}[1-3] 표의 규칙 $g(i)=2^i+(-1)^i$를 \textbf{추측만 하지 말고} 표의 모든 값과 맞는지 확인했다고 적는다. 그 뒤는 $\sum\C nix^i=(1+x)^n$.
+\item {}[1-4] 이항분포 그대로 계산하면 $\Prob(X\ge12)\approx0.297$, $\Prob(X\ge13)\approx0.198$로 답 $12$가 근사 없이도 맞다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{확률질량함수}{pmf-p07}
+이산확률변수 $X$가 값 $x_1,\dots,x_n$을 가질 때 $p_i=\Prob(X=x_i)$를 $X$의 확률질량함수라 한다. $0\le p_i\le1$, $\sum p_i=1$.\\
+\src{정석 p.142 / 논증 p.102}
+\end{defn}
+
+\begin{thm}{이항정리}{bin-p07}
+$(a+b)^n=\sum_{r=0}^n\C nr a^{n-r}b^r$. 특히
+\[\sum_r\C nr=2^n,\quad\sum_r(-1)^r\C nr=0,\quad\sum_r\C nrx^r=(1+x)^n.\]
+\src{정석 p.64 / 논증 p.47}
+\end{thm}
+\begin{proof}
+$(a+b)^n$을 전개하면 $n$개의 인수 각각에서 $a$ 또는 $b$를 하나씩 골라 곱한 항들의 합이다. $b$를 $r$개의 인수에서 고르는 방법이 $\C nr$가지이므로 $a^{n-r}b^r$의 계수는 $\C nr$.
+\end{proof}
+
+\begin{thm}{방데르몽드 항등식}{vdm-p07}
+\[\sum_{k=0}^{r}\C mk\C n{r-k}=\C{m+n}{r},\qquad\text{특히}\ \sum_{k=0}^n(\C nk)^2=\C{2n}{n}.\]
+\src{정석 p.68 / 논증 p.47}
+\end{thm}
+\begin{proof}
+$(1+x)^m(1+x)^n=(1+x)^{m+n}$의 양변에서 $x^r$의 계수를 비교한다. 좌변의 $x^r$ 계수는 $\sum_k\C mk\C n{r-k}$, 우변은 $\C{m+n}r$. 특수한 경우는 $m=n=r$과 $\C n{n-k}=\C nk$에서 나온다.\\
+(조합적 증명) 남자 $m$명, 여자 $n$명 중 $r$명을 뽑는 방법을 뽑힌 남자 수 $k$로 분류한다.
+\end{proof}
+
+\begin{thm}{홀수(짝수) 번째 항의 합}{oddsum-p07}
+\[\sum_{r\text{ 홀수}}\C nra^{n-r}b^r=\frac{(a+b)^n-(a-b)^n}{2},\qquad\sum_{r\text{ 짝수}}\C nra^{n-r}b^r=\frac{(a+b)^n+(a-b)^n}{2}.\]
+\end{thm}
+\begin{proof}
+$(a-b)^n=\sum\C nr a^{n-r}(-1)^rb^r$에서 홀수 $r$의 항만 부호가 바뀐다. $(a+b)^n$에서 빼면 짝수 항은 소거되고 홀수 항은 두 배가 된다.
+\end{proof}
+
+\begin{defn}{이항분포·정규근사}{bn-p07}
+$X\sim\mathrm B(n,p)$이면 $\Prob(X=r)=\C nrp^rq^{n-r}$, $\E(X)=np$, $\V(X)=npq$이고, $n$이 충분히 크면 $X\approx\mathrm N(np,npq)$.\\
+\src{정석 p.159, 184 / 논증 p.125, 135}
+\end{defn}
+
+\subsection{더 알아보기}
+\begin{deeper}{초기하분포와 [1-1]}
+[1-1]의 분포 $\Prob(X=i)=\dfrac{\C{10}i\C{10}{10-i}}{\C{20}{10}}$은 ``흰 공 $10$개, 검은 공 $10$개 중 $10$개를 뽑을 때 흰 공의 개수''의 분포, 즉 \textbf{초기하분포}이다. 방데르몽드 항등식은 바로 ``초기하분포의 확률의 합이 $1$''이라는 사실과 같다. 비복원추출이 초기하분포, 복원추출이 이항분포이다.
+\end{deeper}
+
+\begin{deeper}{생성함수와 기댓값 — [1-3]의 일반화}
+$X\sim\mathrm B(n,p)$일 때 $\E(t^X)=\sum\C nr(pt)^rq^{n-r}=(q+pt)^n$을 \textbf{확률생성함수}라 한다. [1-3]은 $t=2$와 $t=-1$을 넣은 것: $\E(2^X)+\E((-1)^X)=\left(\frac32\right)^{10}+0$. 또 $\frac{d}{dt}(q+pt)^n\big|_{t=1}=np$로 평균을, 두 번 미분해 분산을 얻는다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[1-1] (가정 배점 6점)}]
+제시문 [가]에 의해 $\Hh{11-i}{i}=\C{10}{i}$, $\Hh d{10}=\C{d+9}{10}$이다. 제시문 [다]의 ②에 의해 확률의 합은 $1$이므로
+\[\sum_{i=0}^{10}(\C{10}i)^2=\C{d+9}{10}.\]
+\pts{3점}
+
+제시문 [나]에 의해 $(1+x)^{10}(1+x)^{10}=(1+x)^{20}$의 양변에서 $x^{10}$의 계수를 비교하면 좌변은 $\sum_{i}\C{10}i\C{10}{10-i}=\sum_i(\C{10}i)^2$, 우변은 $\C{20}{10}$이다. 따라서 $\C{d+9}{10}=\C{20}{10}$이고 $\C{m}{10}$은 $m\ge10$에서 $m$에 대해 증가하므로 $d+9=20$, 즉 $d=11$. \pts{3점}
+\end{answer}
+
+\begin{answer}[{[1-2] (가정 배점 6점)}]
+확률의 합이 $1$이므로
+\[b=\sum_{i=0}^{10}\C{21}{2i+1}s^{20-2i}(1-s)^{2i+1},\]
+즉 $\{s+(1-s)\}^{21}$의 전개에서 $(1-s)$의 지수가 홀수인 항의 합이다. \pts{2점}
+제시문 [나]를 $a=s$, $b=1-s$와 $a=s$, $b=-(1-s)$에 적용하여 빼면 지수가 짝수인 항은 소거되고 홀수인 항은 두 배가 되므로
+\[b=\frac{\{s+(1-s)\}^{21}-\{s-(1-s)\}^{21}}{2}=\frac{1-(2s-1)^{21}}{2}.\]
+\pts{4점}
+
+\end{answer}
+
+\begin{answer}[{[1-3] (가정 배점 6점)}]
+$1$이 적힌 종이를 꺼낼 확률은 $\frac12$이고 복원추출이므로 독립시행이다. 꺼낸 횟수 $X$는 $\mathrm B(10,\frac12)$를 따르고 $\Prob(X=i)=\dfrac{\C{10}i}{2^{10}}$. \pts{2점}
+표의 모든 값은 $g(i)=2^i+(-1)^i$를 만족한다($i=0,1,\dots,10$에서 확인). 제시문 [라]에 의해
+\[\E[g(X)]=\frac1{2^{10}}\sum_{i=0}^{10}\C{10}i2^i+\frac1{2^{10}}\sum_{i=0}^{10}\C{10}i(-1)^i=\frac{(1+2)^{10}+(1-1)^{10}}{2^{10}}=\frac{59049}{1024}.\]
+\pts{4점}
+
+\end{answer}
+
+\begin{answer}[{[1-4] (가정 배점 7점)}]
+$1$이 적힌 종이를 꺼낸 횟수 $X$는 $\mathrm B(100,\frac1{10})$를 따르고, 평균 $10$, 분산 $100\cdot\frac1{10}\cdot\frac9{10}=9$이다. 시행 횟수가 충분히 크므로 제시문 [마]에 의해 $X$는 근사적으로 $\mathrm N(10,3^2)$을 따르고 $Z=\frac{X-10}{3}$은 표준정규분포를 따른다. \pts{3점}
+\[\Prob(X\ge k)=\Prob\!\left(Z\ge\tfrac{k-10}3\right)=0.5-\Prob\!\left(0\le Z\le\tfrac{k-10}3\right)\ge0.23\iff\Prob\!\left(0\le Z\le\tfrac{k-10}3\right)\le0.27.\]
+\pts{2점}
+
+$k=12$이면 $\frac{k-10}3=\frac23<0.7$이므로 $\Prob(0\le Z\le\frac23)<0.2580<0.27$로 조건을 만족한다. $k=13$이면 $\frac{k-10}3=1$이고 $\Prob(X\ge13)=0.5-0.3413=0.1587<0.23$. $\Prob(X\ge k)$는 $k$에 대해 감소하므로 $k$의 최댓값은 $12$. \pts{2점}
+\end{answer}

@@ -1,0 +1,85 @@
+\section{한양대학교(오후2) 수시 — 무게중심과 직선 사이의 거리 조건}\label{sec:p20}
+
+\subsection{기출문제}
+\univhead{한양대학교(오후2) 수시}
+{내분점, 점과 직선 사이의 거리, 경우의 수, 등비급수, 사인법칙, 삼각함수의 덧셈정리, 직선과 평면의 위치 관계, 정사영, 삼차방정식, 평행이동, 대칭이동, $\sum_{k=1}^na_k$, 연속, 불연속, 닫힌구간, 열린구간, 미분가능, 평면벡터, 위치벡터, 벡터의 성분}
+{전체(의예과 제외): 국어, 수학, 영어, 탐구(상위 1개 과목) 중 3개 영역 등급합 7 이내 / 의예과: 국어, 수학, 영어, 탐구(2개과목 평균) 중 3개 영역 등급합 4 이내}
+{수학(2문항, 6문제)}
+{90분}
+
+\begin{jesi}
+\textbf{[문제 1]} 다음 물음에 답하시오. (50점)
+
+1. 좌표평면 위에 있는 $5$개의 점 $\mathrm P_1(-6,-3)$, $\mathrm P_2(-6,3)$, $\mathrm P_3(-3,6)$, $\mathrm P_4(6,3)$, $\mathrm P_5(6,-3)$ 중에서 서로 다른 $3$개를 선택하여 그 점들을 꼭짓점으로 하는 삼각형을 만들 때, 그 삼각형의 무게중심과 직선 $y=-2x+30$ 사이의 거리가 $6\sqrt5$ 이하가 되는 경우의 수를 구하시오.
+\end{jesi}
+\solspace[12cm]
+
+\src{2026 수리논술나침반 XVIII, 41. 한양대학교(오후2) 수시. [문제 1]의 2, 3번과 [문제 2]는 생략. 배점은 대학 채점 기준(10점)}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 무게중심 $(a,b)$와 직선 $2x+y-30=0$ 사이의 거리 $\frac{|2a+b-30|}{\sqrt5}\le6\sqrt5\iff|2a+b-30|\le30$.
+\item 무게중심은 세 꼭짓점 좌표의 평균이므로 $2a+b=\frac13\sum(2x_i+y_i)$. 각 점의 값 $w_i=2x_i+y_i$를 먼저 구한다: $w=-15,\,-9,\,0,\,15,\,9$.
+\item 조건 $\iff0\le2a+b\le60\iff w_i+w_j+w_k\ge0$ (상한 $180$은 자동).
+\item $\C53=10$개의 세 점 조합 중 합이 $0$ 이상인 것을 센다: $6$개.
+\item (세 점이 한 직선 위에 있는 경우가 없음을 확인 — 모두 삼각형이 된다.)
+\end{flow}
+
+\textbf{사용 개념}\quad 조합, 점과 직선 사이의 거리, 무게중심, 일차식의 선형성, 경우 나누기.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 대학 예시답안은 $10$개의 무게중심을 모두 표로 계산한다. 정답이지만, $2x+y$가 일차식이라 ``무게중심에서의 값 = 세 꼭짓점 값의 평균''임을 쓰면 계산이 다섯 번으로 줄고 실수가 적다.
+\item 절댓값 부등식을 풀 때 상한쪽($2a+b\le60$)도 확인했다는 말을 한 줄 쓴다.
+\item ``삼각형을 만들 때''이므로 세 점이 한 직선 위에 있으면 제외해야 한다. 이 다섯 점에서는 그런 경우가 없음을 한 줄로 확인하면 완벽하다.
+\item 검산: $10$개 조합을 모두 계산하여 $6$을 확인했다. 대학 예시답안과 일치. (문제지의 ``뙤는''은 ``되는''의 오타.)
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{thm}{점과 직선 사이의 거리}{dist-p20}
+점 $(x_1,y_1)$과 직선 $ax+by+c=0$ 사이의 거리는 $\dfrac{|ax_1+by_1+c|}{\sqrt{a^2+b^2}}$.\\
+\src{공통수학2(수학 상) 직선의 방정식}
+\end{thm}
+
+\begin{thm}{무게중심과 일차식}{cent-p20}
+세 점 $(x_i,y_i)$의 무게중심은 $\left(\frac{x_1+x_2+x_3}3,\frac{y_1+y_2+y_3}3\right)$이다. 일차식 $L(x,y)=px+qy$에 대하여 $L(\text{무게중심})=\frac13\{L(x_1,y_1)+L(x_2,y_2)+L(x_3,y_3)\}$.
+\end{thm}
+\begin{proof}
+$L$이 일차(선형)이므로 $L\left(\frac{\sum x_i}3,\frac{\sum y_i}3\right)=\frac{p\sum x_i+q\sum y_i}{3}=\frac13\sum L(x_i,y_i)$.
+\end{proof}
+
+\begin{defn}{조합}{comb-p20}
+$5$개의 점에서 $3$개를 택하는 방법은 $\C53=10$가지.\\
+\src{정석 p.40 / 논증 p.30}
+\end{defn}
+
+\subsection{더 알아보기}
+\begin{deeper}{확률로 바꾸면: 무작위 삼각형의 무게중심}
+다섯 점에서 세 점을 임의로 고르면 조건을 만족할 확률은 $\frac6{10}=\frac35$이다. $W=w_i+w_j+w_k$의 평균은 기댓값의 선형성으로 $3\cdot\frac{(-15)+(-9)+0+15+9}{5}=0$이다. 즉 평균적으로 무게중심은 경계선 $2x+y=30$에서 정확히 $6\sqrt5$ 떨어진 직선 $2x+y=0$ 위에 있다. 한편 $W$의 분포는 $0$에 대해 대칭($w$의 값들이 $\pm15,\pm9,0$)이므로 $\Prob(W>0)=\Prob(W<0)$이고, $W=0$인 경우가 $\{-15,15,0\}$, $\{-9,9,0\}$의 $2$개이므로 $\Prob(W\ge0)=\frac{4+2}{10}=\frac35$. 계산 없이 대칭성만으로 답이 나온다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제 1]-1 (10점, 단계별 배점은 대학 채점 기준)}]
+삼각형의 무게중심을 $(a,b)$라 하면, 점 $(a,b)$와 직선 $2x+y-30=0$ 사이의 거리는 $\dfrac{|2a+b-30|}{\sqrt5}$이므로 조건은
+\[\frac{|2a+b-30|}{\sqrt5}\le6\sqrt5\iff|2a+b-30|\le30\iff0\le2a+b\le60.\]
+각 점에서 $2x+y$의 값은 $\mathrm P_1:-15$, $\mathrm P_2:-9$, $\mathrm P_3:0$, $\mathrm P_4:15$, $\mathrm P_5:9$이고, 무게중심에서 $2a+b$는 세 꼭짓점 값의 평균이다. 다섯 점 중 어느 세 점도 한 직선 위에 있지 않으므로 $\C53=10$가지 선택이 모두 삼각형을 만든다. \pts{5점}
+
+세 꼭짓점의 값의 합을 $W$라 하면 조건은 $0\le W\le180$이고, $|W|\le24$이므로 $W\ge0$과 같다.
+\begin{center}\small
+\begin{tabular}{c|c||c|c}
+세 점 & $W$ & 세 점 & $W$\\\hline
+$\mathrm P_1\mathrm P_2\mathrm P_3$ & $-24$ & $\mathrm P_2\mathrm P_3\mathrm P_4$ & $6$\\
+$\mathrm P_1\mathrm P_2\mathrm P_4$ & $-9$ & $\mathrm P_2\mathrm P_3\mathrm P_5$ & $0$\\
+$\mathrm P_1\mathrm P_2\mathrm P_5$ & $-15$ & $\mathrm P_2\mathrm P_4\mathrm P_5$ & $15$\\
+$\mathrm P_1\mathrm P_3\mathrm P_4$ & $0$ & $\mathrm P_3\mathrm P_4\mathrm P_5$ & $24$\\
+$\mathrm P_1\mathrm P_3\mathrm P_5$ & $-6$ & & \\
+$\mathrm P_1\mathrm P_4\mathrm P_5$ & $9$ & &
+\end{tabular}
+\end{center}
+$W\ge0$인 것은 $\mathrm P_1\mathrm P_3\mathrm P_4$, $\mathrm P_1\mathrm P_4\mathrm P_5$, $\mathrm P_2\mathrm P_3\mathrm P_4$, $\mathrm P_2\mathrm P_3\mathrm P_5$, $\mathrm P_2\mathrm P_4\mathrm P_5$, $\mathrm P_3\mathrm P_4\mathrm P_5$의 $6$가지이다. 따라서 구하는 경우의 수는 $6$이다. \pts{5점}
+\end{answer}

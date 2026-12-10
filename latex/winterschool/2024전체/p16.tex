@@ -1,0 +1,96 @@
+\section{중앙대학교(자연계열) 모의 — 점화식으로 움직이는 점과 기댓값}\label{sec:p16}
+
+\subsection{기출문제}
+\univhead{중앙대학교(자연계열) 모의}
+{이산확률변수, 기댓값, 수열의 귀납적 정의, 이항분포, 도함수, 함수의 최댓값과 최솟값, 삼각함수, 삼각함수의 덧셈정리, 치환적분법, 정적분, 함수의 극한의 대소관계}
+{서울 전체(약학부, 의학부 제외): 국어, 수학(미적분, 기하 중 택 1), 영어, 과탐(1과목) 중 3개 영역 등급 합 6 이내 / 약학부: 4개 영역 등급 합 5 이내 / 의학부: 과탐(2과목 평균) 4개 영역 등급 합 5 이내 / 다빈치: 과탐(1과목) 2개 영역 등급 합 6 이내}
+{수학(4문항, 7문제)}
+{120분}
+
+\textbf{[문제 1]} 검은 공 $4$개와 흰 공 $2$개가 들어있는 주머니가 있다. 이때, 원점에 놓여있는 점 P를 다음 규칙에 따라 좌표평면 위에서 이동시키는 시행을 한다.
+\begin{jesi}
+\textbullet\ 주머니에서 $1$개의 공을 꺼낸 후, 이 공이 검은 공일 경우 점 P를 $(x,y)$에서 $(2x+2,\ y)$로 이동시키고, 흰 공일 경우 $(x,y)$에서 $(x,\ 3y-3)$으로 이동시킨다.\par
+\textbullet\ 점 P를 이동시킨 후 꺼낸 공은 다시 주머니에 넣는다.
+\end{jesi}
+이와 같은 시행을 $4$번 반복한 후, 점 P의 $x$좌표와 $y$좌표의 합의 기댓값을 구하시오. [20점]
+\solspace[12cm]
+
+\src{2024 수리논술나침반 XVI, 33. 중앙대학교(자연계열) 모의. [문제 2]$\sim$[문제 4](미적분·공간도형)는 생략}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 검은 공은 $x$좌표만, 흰 공은 $y$좌표만 바꾼다 $\Rightarrow$ 최종 위치는 \textbf{순서와 무관}하고 검은 공의 횟수 $m$, 흰 공의 횟수 $n=4-m$에만 의존.
+\item 점화식 $a_{m+1}=2a_m+2$, $a_0=0$ $\Rightarrow$ $a_m+2=2(a_{m-1}+2)=\cdots=2^m\cdot2$, $a_m=2^{m+1}-2$. 같은 방법으로 $b_{n+1}=3b_n-3$, $b_0=0$ $\Rightarrow b_n-\frac32=3^n(-\frac32)$, $b_n=\frac{3-3^{n+1}}2$.
+\item $m\sim\mathrm B(4,\frac23)$ (복원 추출, 독립시행).
+\item $X=a_m+b_{4-m}$의 분포표: $m=0,\dots,4$에서 $X=-120,-37,-6,11,30$, 확률 $\frac{1}{81},\frac8{81},\frac{24}{81},\frac{32}{81},\frac{16}{81}$.
+\item $\E(X)=\frac{272}{81}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 수열의 귀납적 정의(일차 점화식), 독립시행과 이항분포, 이산확률변수의 기댓값.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 첫 문장으로 ``$x$와 $y$는 서로 다른 공에 의해서만 변하므로 최종 위치는 꺼낸 순서와 관계없이 횟수 $(m,n)$으로 결정된다''를 써야 이항분포를 쓸 근거가 생긴다.
+\item 점화식은 $a_{m+1}+2=2(a_m+2)$처럼 \textbf{고정점}을 빼서 등비수열로 바꾸는 과정을 보인다. 값 $0,2,6,14,30$과 $0,-3,-12,-39,-120$을 표로 함께 제시하면 채점자가 확인하기 쉽다.
+\item 기댓값 계산은 $-120-296-144+352+480=272$를 한 줄씩. 분모 $81$을 공통으로 두면 실수가 줄어든다.
+\item 구술 질문 예: 시행을 $n$번 하면? 아래 ``더 알아보기''의 생성함수 방법으로 일반항을 바로 얻는다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{thm}{일차 점화식 $a_{n+1}=pa_n+q$}{rec-p16}
+$p\ne1$일 때 $\alpha=\dfrac{q}{1-p}$ (고정점)라 하면 $a_{n+1}-\alpha=p(a_n-\alpha)$이므로
+\[a_n=\alpha+p^{\,n}(a_0-\alpha).\]
+\end{thm}
+\begin{proof}
+$\alpha=p\alpha+q$를 원래 식에서 빼면 $a_{n+1}-\alpha=p(a_n-\alpha)$. 따라서 $\{a_n-\alpha\}$는 공비 $p$인 등비수열.
+\end{proof}
+
+\begin{thm}{독립시행의 확률과 이항분포}{bin-p16}
+한 번의 시행에서 사건 $E$의 확률이 $p$일 때 $n$번의 독립시행에서 $E$가 일어나는 횟수 $X$는 $\Prob(X=r)=\C nrp^r(1-p)^{n-r}$인 이항분포 $\mathrm B(n,p)$를 따른다.\\
+\src{정석 p.126, 159 / 논증 p.64, 125}
+\end{thm}
+
+\begin{defn}{이산확률변수의 기댓값}{ev-p16}
+$\Prob(X=x_i)=p_i$ ($i=1,\dots,k$)일 때 $\E(X)=\sum x_ip_i$. 함수 $g$에 대하여 $\E(g(X))=\sum g(x_i)p_i$.\\
+\src{정석 p.146 / 논증 p.102}
+\end{defn}
+
+\subsection{더 알아보기}
+\begin{deeper}{확률생성함수로 한 줄에 — $\E(t^X)=(1-p+pt)^n$}
+$m\sim\mathrm B(n,p)$이면 이항정리에 의해
+\[\E(t^m)=\sum_r\C nr(pt)^r(1-p)^{n-r}=(1-p+pt)^n.\]
+이 문제에서 $\E(2^m)=\left(\frac13+\frac43\right)^4=\left(\frac53\right)^4$, 흰 공의 횟수 $4-m\sim\mathrm B(4,\frac13)$이므로 $\E(3^{4-m})=\left(\frac23+1\right)^4=\left(\frac53\right)^4$. 따라서
+\[\E(X)=2\E(2^m)-2+\frac{3-3\E(3^{4-m})}{2}=\frac{2\cdot625}{81}-2+\frac32-\frac{3\cdot625}{2\cdot81}=\frac{272}{81}.\]
+분포표 없이 답이 나온다. $\E(t^X)$를 \textbf{확률생성함수}라 하며, 독립인 확률변수의 합에 대해 곱이 되는 성질 때문에 매우 강력하다.
+\end{deeper}
+
+\begin{deeper}{$\E(2^m)\ne2^{\E(m)}$ — 젠센 부등식}
+$\E(m)=\frac83$이지만 $\E(2^m)=\frac{625}{81}\approx7.72>2^{8/3}\approx6.35$이다. 아래로 볼록인 함수 $\varphi$에 대해 $\E(\varphi(X))\ge\varphi(\E(X))$가 성립한다(\textbf{젠센 부등식}). ``평균값을 대입하면 된다''는 흔한 오류를 피해야 한다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제 1] (20점, 단계별 배점은 가정)}]
+검은 공을 꺼낼 확률은 $\frac46=\frac23$, 흰 공은 $\frac13$이고, 꺼낸 공을 다시 넣으므로 각 시행은 독립이다. $4$번의 시행에서 검은 공이 나온 횟수를 $m$, 흰 공이 나온 횟수를 $n$ ($m+n=4$)이라 하자. 검은 공은 $x$좌표만, 흰 공은 $y$좌표만 바꾸므로 $4$번 시행 후 P의 좌표는 꺼낸 순서에 관계없이 $m$, $n$에 의해 정해진다. \pts{4점}
+
+검은 공이 $m$번 나온 뒤의 $x$좌표를 $a_m$이라 하면 $a_0=0$, $a_{m+1}=2a_m+2$이므로 $a_{m+1}+2=2(a_m+2)$에서
+\[a_m=2^{m+1}-2\quad(a_0,\dots,a_4=0,2,6,14,30).\]
+흰 공이 $n$번 나온 뒤의 $y$좌표를 $b_n$이라 하면 $b_0=0$, $b_{n+1}=3b_n-3$이므로 $b_{n+1}-\frac32=3\left(b_n-\frac32\right)$에서
+\[b_n=\frac{3-3^{n+1}}{2}\quad(b_0,\dots,b_4=0,-3,-12,-39,-120).\] \pts{6점}
+
+$m$은 이항분포 $\mathrm B\!\left(4,\frac23\right)$을 따르므로 $\Prob(m=k)=\C4k\left(\frac23\right)^k\left(\frac13\right)^{4-k}$이다. $X=a_m+b_{4-m}$의 확률분포는 다음과 같다. \pts{5점}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|ccccc}
+$m$ & $0$ & $1$ & $2$ & $3$ & $4$\\\hline
+$X$ & $-120$ & $-37$ & $-6$ & $11$ & $30$\\
+$\Prob$ & $\frac1{81}$ & $\frac8{81}$ & $\frac{24}{81}$ & $\frac{32}{81}$ & $\frac{16}{81}$
+\end{tabular}
+\end{center}
+따라서
+\[\E(X)=\frac{-120-296-144+352+480}{81}=\frac{272}{81}.\] \pts{5점}
+\end{answer}

@@ -1,0 +1,91 @@
+\section{중앙대학교(자연계열Ⅱ) 수시 — 내분·외분으로 움직이는 점의 확률}\label{sec:p18}
+
+\subsection{기출문제}
+\univhead{중앙대학교(자연계열Ⅱ) 수시}
+{내분, 외분, 수학적 확률, 독립, 도함수, 증가, 감소, 치환적분법, 정적분, 수열의 합, 평면좌표, 여러 가지 미분법, 그래프의 개형, 타원, 접선의 방정식, 이차방정식의 근과 계수의 관계, 덧셈정리, 정사영}
+{서울 전체(약학부, 의학부 제외): 국어, 수학(미적분, 기하 중 택 1), 영어, 과탐(1과목) 중 3개 영역 등급 합 6 이내 / 약학부: 4개 영역 등급 합 5 이내 / 의학부: 과탐(2과목 평균) 4개 영역 등급 합 5 이내 / 다빈치: 과탐(1과목) 2개 영역 등급 합 6 이내}
+{수학(4문항, 7문제)}
+{120분}
+
+\begin{jesi}
+\textbf{[문제 1]} 좌표평면의 원점 O에 있는 점 A는 다음과 같은 규칙에 따라 이동한다.\par
+\textbullet\ 주머니에 숫자 $2$가 적힌 공 $1$개와 숫자 $3$이 적힌 공 $1$개가 들어 있다.\par
+\textbullet\ 주머니에서 임의로 $1$개의 공을 꺼낸 후 그 공에 적힌 숫자를 $m$이라 하자. 점 A는 $\frac1m$의 확률로 원점 O와 점 $\mathrm P(12,0)$을 이은 선분 OP를 $m:1$로 내분하는 점으로 이동하거나, $1-\frac1m$의 확률로 선분 OP를 $1:m$으로 외분하는 점으로 이동한다. 이때 이동한 점을 $\mathrm A_1(x_1,0)$이라 하고, 꺼낸 공은 다시 집어넣지 않는다.\par
+\textbullet\ 주머니에 남아 있는 공에 적힌 숫자를 $n$이라 하자. 점 $\mathrm A_1$은 $\frac2n$의 확률로 점 $\mathrm A_1$과 점 $\mathrm Q(x_1,8)$을 이은 선분 $\mathrm A_1\mathrm Q$를 $1:n$으로 내분하는 점으로 이동하거나, $1-\frac2n$의 확률로 선분 $\mathrm A_1\mathrm Q$를 $n:1$로 외분하는 점으로 이동한다. 이때 이동한 점을 $\mathrm A_2(x_1,y_1)$이라 한다.
+\end{jesi}
+두 점 $\mathrm A_2(x_1,y_1)$, $\mathrm P(12,0)$ 사이의 거리가 $|x_1|$보다 작을 확률을 구하시오. [20점]
+\solspace[11cm]
+
+\src{2024 수리논술나침반 XVI, 35. 중앙대학교(자연계열Ⅱ) 수시. [문제 2]$\sim$[문제 4](미적분·타원·정사영)는 생략. 대학 답안 (5)의 표에서 $\mathrm A_1(-6,0)$ 경로의 확률 ``$\frac12\times\frac13=\frac16$''은 $\frac12\times\frac23=\frac13$의 오기(최종 표와 답은 맞음)}
+
+\clearpage
+\subsection{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 첫 공 $m\in\{2,3\}$ 각 $\frac12$, 남은 공 $n=5-m$ (비복원).
+\item $\mathrm A_1$: $m:1$ 내분 $x_1=\frac{12m}{m+1}$ (확률 $\frac1m$), $1:m$ 외분 $x_1=\frac{12}{1-m}$ (확률 $1-\frac1m$).
+\item $\mathrm A_2$: $1:n$ 내분 $y_1=\frac{8}{n+1}$ (확률 $\frac2n$), $n:1$ 외분 $y_1=\frac{8n}{n-1}$ (확률 $1-\frac2n$).
+\item 조건 $\sqrt{(x_1-12)^2+y_1^2}<|x_1|$. $x_1<0$이면 $|x_1-12|=12+|x_1|>|x_1|$이므로 항상 불만족 $\Rightarrow$ 외분으로 간 $\mathrm A_1$은 모두 탈락.
+\item 내분인 경우만 검사: $m=2$: $\mathrm A_1(8,0)$, $\mathrm A_2(8,2)$ ($\sqrt{20}<8$ ○), $(8,12)$ ($\sqrt{160}>8$ ×). $m=3$: $\mathrm A_1(9,0)$, $\mathrm A_2(9,\frac83)$ (확률 $1$, $\sqrt{145}/3<9$ ○).
+\item $\frac12\cdot\frac12\cdot\frac23+\frac12\cdot\frac13\cdot1=\frac16+\frac16=\frac13$.
+\end{flow}
+
+\textbf{사용 개념}\quad 내분점·외분점, 확률의 곱셈정리(단계별 조건부확률), 배반사건의 덧셈, 두 점 사이의 거리.
+
+\begin{point}
+\textbf{\sffamily 답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``$x_1<0$이면 거리가 반드시 $|x_1|$보다 크다''를 한 줄로 보이면 경우가 절반으로 줄어든다. 대학 답안은 $6$가지 모두 거리를 계산했다.
+\item 비복원 추출이므로 $n$은 $m$에 의해 정해진다($n=5-m$). $n=2$이면 내분 확률 $\frac2n=1$이라 외분은 일어나지 않는다. 이런 ``확률 $0$ 경로''를 표에서 정리해 두자.
+\item 수형도(트리)를 그리고 각 가지에 확률을 적는 것이 이 유형의 표준 답안 형식이다. 모든 잎의 확률의 합이 $1$인지 검산($\frac16+\frac1{12}+\frac16+\frac1{12}+\frac16+\frac13=1$).
+\item 대학 답안의 중간 표에는 $\mathrm A_1(-6,0)$ 가지의 확률이 $\frac16$으로 적혀 있으나 $\frac12\times\frac23=\frac13$이 맞다. 합이 $1$이 되는지 확인하는 습관이 이런 오류를 잡아 준다.
+\end{itemize}
+\end{point}
+
+\subsection{개념 정리}
+\begin{defn}{내분점과 외분점}{div-p18}
+두 점 $\mathrm A(x_1,y_1)$, $\mathrm B(x_2,y_2)$에 대하여 선분 AB를 $m:n$으로 내분하는 점과 외분하는 점($m\ne n$)은 각각
+\[\left(\frac{mx_2+nx_1}{m+n},\frac{my_2+ny_1}{m+n}\right),\qquad\left(\frac{mx_2-nx_1}{m-n},\frac{my_2-ny_1}{m-n}\right).\]
+\end{defn}
+
+\begin{thm}{확률의 곱셈정리 (여러 단계)}{mult-p18}
+$\Prob(E_1\cap E_2\cap E_3)=\Prob(E_1)\Prob(E_2|E_1)\Prob(E_3|E_1\cap E_2)$. 수형도에서 한 잎의 확률은 그 경로 위의 조건부확률의 곱이다.\\
+\src{정석 p.107 / 논증 p.64}
+\end{thm}
+\begin{proof}
+조건부확률의 정의 $\Prob(E_2|E_1)=\frac{\Prob(E_1\cap E_2)}{\Prob(E_1)}$를 두 번 적용한다.
+\end{proof}
+
+\begin{thm}{확률의 덧셈정리 (배반)}{add-p18}
+$A\cap B=\varnothing$이면 $\Prob(A\cup B)=\Prob(A)+\Prob(B)$. 수형도의 서로 다른 잎은 배반사건이다.\\
+\src{정석 p.100 / 논증 p.64}
+\end{thm}
+
+\subsection{더 알아보기}
+\begin{deeper}{마르코프 연쇄}
+다음 위치의 분포가 \textbf{현재 위치와 남은 공}에만 의존하는 과정을 마르코프 연쇄라 한다. 상태를 (위치, 주머니 상태)로 잡으면 이 문제는 $2$단계 마르코프 연쇄이고, 각 단계는 전이 확률 행렬로 표현된다. 수형도가 커질 때(예: $10$단계) 행렬 곱셈이 수형도보다 효율적이다.
+\end{deeper}
+
+\begin{deeper}{거리 조건의 기하적 의미}
+$\sqrt{(x_1-12)^2+y_1^2}<|x_1|$은 $\mathrm A_2$가 P를 중심으로 하고 반지름이 $|x_1|$인 원의 내부에 있다는 뜻이다. 양변을 제곱하여 정리하면 $y_1^2<x_1^2-(x_1-12)^2=24x_1-144$, 즉 ``$x_1>6$이고 $|y_1|<\sqrt{24x_1-144}$이다. $x_1=8$이면 $|y_1|<\sqrt{48}\approx6.9$, $x_1=9$이면 $|y_1|<\sqrt{72}\approx8.5$로 판정이 빠르다.
+\end{deeper}
+
+\clearpage
+\subsection{예시 답안}
+\begin{answer}[{[문제 1] (20점, 단계별 배점은 가정)}]
+첫 번째로 꺼낸 공의 숫자 $m$은 $2$ 또는 $3$이고 각각의 확률은 $\frac12$이다. 꺼낸 공은 다시 넣지 않으므로 $n=5-m$이다.
+
+선분 OP를 $m:1$로 내분하는 점은 $\left(\frac{12m}{m+1},0\right)$, $1:m$으로 외분하는 점은 $\left(\frac{12}{1-m},0\right)$이다. 선분 $\mathrm A_1\mathrm Q$를 $1:n$으로 내분하는 점은 $\left(x_1,\frac{8}{n+1}\right)$, $n:1$로 외분하는 점은 $\left(x_1,\frac{8n}{n-1}\right)$이다. \pts{4점}
+
+$x_1<0$이면 $\overline{\mathrm A_2\mathrm P}\ge|x_1-12|=12-x_1>|x_1|$이므로 조건을 만족하지 않는다. 따라서 $\mathrm A_1$이 내분점으로 이동한 경우만 조사하면 된다. \pts{4점}
+
+(ⅰ) $m=2$, $n=3$: 확률 $\frac12\times\frac12=\frac14$로 $\mathrm A_1(8,0)$. 이어서 확률 $\frac23$로 $\mathrm A_2(8,2)$, 확률 $\frac13$로 $\mathrm A_2(8,12)$.
+\[\overline{\mathrm A_2\mathrm P}=\sqrt{4^2+2^2}=\sqrt{20}<8\ (\bigcirc),\qquad\sqrt{4^2+12^2}=\sqrt{160}>8\ (\times).\]
+이 경우의 확률은 $\frac14\times\frac23=\frac16$. \pts{5점}
+
+(ⅱ) $m=3$, $n=2$: 확률 $\frac12\times\frac13=\frac16$로 $\mathrm A_1(9,0)$. $n=2$이므로 확률 $\frac22=1$로 $\mathrm A_2\left(9,\frac83\right)$이고
+\[\overline{\mathrm A_2\mathrm P}=\sqrt{3^2+\left(\tfrac83\right)^2}=\frac{\sqrt{145}}{3}<\frac{\sqrt{729}}{3}=9\ (\bigcirc).\]
+이 경우의 확률은 $\frac16$. \pts{5점}
+
+(ⅰ), (ⅱ)는 서로 배반이므로 구하는 확률은 $\frac16+\frac16=\frac13$. \pts{2점}
+\end{answer}
