@@ -1,0 +1,130 @@
+\contentsline {section}{\numberline {1}경우의 수의 기본 — 합·곱의 법칙, 순열, 포함배제}{5}{section.1}%
+\contentsline {subsection}{\hspace {2.6em}개념 정리}{5}{table.1}%
+\contentsline {subsection}{\numberline {1-1}[2022] 가톨릭대(의예) 수시 [문항 3] — 원순열과 정수}{11}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1-2}[2022] 성균관대(자연계) 모의 [수학1-ⅲ] — 삼차함수와 순서쌍의 개수}{14}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1-3}[2022] 성균관대(자연3) 수시 [수학1-ⅰ$\sim $ⅲ] — 합성함수의 극댓값과 주사위}{17}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1-4}[2022] 중앙대(자연계열Ⅰ) 수시 [문제 1] — 조건이 있는 자리 배치}{22}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1-5}[2023] 서울시립대(자연Ⅱ) 수시 [문제3] — 같은 색으로 채워진 줄과 포함배제}{25}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1-6}[2023] 성균관대(자연2) 수시 [문제 1] — 등차·등비 삼각형의 개수}{28}{subsection.1.6}%
+\contentsline {subsection}{\numberline {1-7}[2023] 인하대(의예과) 수시 [문제 3] — 공평한 함수와 순열}{33}{subsection.1.7}%
+\contentsline {subsection}{\numberline {1-8}[2023] 중앙대(자연계열Ⅰ) 수시 [문제 1] — 이름표 뽑기 게임과 교란순열}{38}{subsection.1.8}%
+\contentsline {subsection}{\numberline {1-9}[2024] 서강대(자연 1차) 모의 [1-1, 1-2] — 열차 시각표와 중복순열}{41}{subsection.1.9}%
+\contentsline {subsection}{\numberline {1-10}[2024] 인하대(의예과) 수시 [문제 3] — 차이 수열의 부호와 재배열의 개수}{44}{subsection.1.10}%
+\contentsline {subsection}{\numberline {1-11}[2025] 부산대(자연계열) 수시 [문항 1] — 진리집합의 원소의 개수와 이웃하지 않는 순열}{49}{subsection.1.11}%
+\contentsline {subsection}{\numberline {1-12}[2025] 서울시립대(자연계열) 모의 [문제 2] — 세 숫자를 모두 쓰는 비밀번호와 성공 확률}{52}{subsection.1.12}%
+\contentsline {subsection}{\numberline {1-13}[2025] 인하대(의예과) 수시 [문제 3] — $a+b=c$인 순서쌍의 최대 개수와 귀납법}{55}{subsection.1.13}%
+\contentsline {subsection}{\numberline {1-14}[2026] 고려대(자연계열\_오후) 수시 [문제 4] — 여덟 숫자가 모두 다른 날짜}{59}{subsection.1.14}%
+\contentsline {subsection}{\numberline {1-15}[2026] 서강대(자연계열 1차) 수시 [1-1] — 원과 만나는 직선의 격자점 세기}{62}{subsection.1.15}%
+\contentsline {subsection}{\numberline {1-16}[2026] 한양대(오전) 수시 [문제 1-2] — 홀짝 조건을 만족하는 함수의 개수와 그 합}{65}{subsection.1.16}%
+\contentsline {section}{\numberline {2}같은 것이 있는 순열과 최단경로}{68}{section.2}%
+\contentsline {subsection}{\hspace {2.6em}개념 정리}{68}{table.2}%
+\contentsline {subsection}{\numberline {2-1}[2022] 가톨릭대(자연·공학) 수시 [문항 2] — 경우의 수}{70}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2-2}[2023] 중앙대(자연계열Ⅱ) 수시 [문제 1] — 대각선 도로가 있는 최단경로}{73}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2-3}[2024] 건국대(자연계A) 수시 [문제 2] — 같은 것이 있는 순열과 여사건}{77}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2-4}[2024] 서강대(자연 2차) 수시 [1-1, 1-2] — 만나지 않는 두 경로, 이웃하는 순열}{80}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2-5}[2024] 한양대(오후Ⅰ) 수시 [문항 1-1, 1-2] — 직육면체 위 최단경로, 근 사이 거리의 기댓값}{84}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2-6}[2024] 한양대(오후Ⅱ) 수시 [문항 1] — 색칠의 경우의 수, 넓이 순서쌍, 정적분의 기댓값}{87}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2-7}[2025] 한양대(오후1) 수시 [문항 1-2] — 방향 전환 횟수가 정해진 최단 경로}{92}{subsection.2.7}%
+\contentsline {section}{\numberline {3}조합과 도형·분할의 개수}{95}{section.3}%
+\contentsline {subsection}{\hspace {2.6em}개념 정리}{95}{table.3}%
+\contentsline {subsection}{\numberline {3-1}[2022] 경북대(자연계열Ⅰ) 수시 [문항 2] — 직선과 삼각형의 개수}{100}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3-2}[2022] 중앙대(자연계열Ⅱ) 수시 [문제 1] — 격자점으로 만드는 직사각형}{103}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3-3}[2023] 서울과기대(자연 오후) 수시 [1.1] — 조건이 붙은 분배}{106}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3-4}[2023] 성균관대(자연계) 모의 [문제 1] — 점화식과 동전 던지기의 경우의 수}{109}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3-5}[2024] 서울과기대(오후) 수시 [2-1, 2-2] — 격자 속 직사각형의 개수}{112}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3-6}[2025] 경북대(자연계열Ⅰ) 모의 [문항 1] — 짝짓기의 수와 $\ln n!$의 크기}{115}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3-7}[2025] 서울과기대(자연계 오후) 수시 [1.3] — 정사각형 둘레의 점으로 만드는 사각형}{119}{subsection.3.7}%
+\contentsline {subsection}{\numberline {3-8}[2025] 성균관대(자연계) 모의 [문제 1] — 두 원소의 합이 등차수열을 이루는 집합의 개수}{122}{subsection.3.8}%
+\contentsline {subsection}{\numberline {3-9}[2025] 한양대(자연계열) 모의 [1-1, 1-3, 2-2] — 주사위 눈의 조합, 정육각형 속 삼각형, 격자 색칠}{126}{subsection.3.9}%
+\contentsline {subsection}{\numberline {3-10}[2026] 부산대(자연계열) 수시 [문항 1] — 정원이 정해진 조 편성}{130}{subsection.3.10}%
+\contentsline {subsection}{\numberline {3-11}[2026] 서울과기대 모의 [1.1] — 원 위의 점으로 만드는 직각삼각형}{133}{subsection.3.11}%
+\contentsline {subsection}{\numberline {3-12}[2026] 서울과기대(자연계열) 수시 [1.4] — 연속 출전 금지 조건의 선수 선발}{136}{subsection.3.12}%
+\contentsline {subsection}{\numberline {3-13}[2026] 한양대(오후2) 수시 [문제 1-1] — 무게중심과 직선 사이의 거리 조건}{139}{subsection.3.13}%
+\contentsline {section}{\numberline {4}중복조합과 방정식의 정수해}{142}{section.4}%
+\contentsline {subsection}{\hspace {2.6em}개념 정리}{142}{table.4}%
+\contentsline {subsection}{\numberline {4-1}[2022] 서울과기대(자연 1차) 수시 [1.3] — 중복조합}{146}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4-2}[2022] 서울시립대(자연Ⅱ) 수시 [문제 1] — 김밥 사기와 중복조합}{149}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4-3}[2023] 건국대(자연계A) 수시 [문제 5] — 자릿수의 합과 중복조합}{152}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4-4}[2023] 건국대(자연계B) 수시 [문제 2] — 조건이 있는 중복조합}{155}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4-5}[2023] 서울시립대(자연Ⅰ) 수시 [문제1, 3] — 주사위 합과 중복조합, 순서쌍 세기}{158}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4-6}[2024] 건국대(자연계B) 수시 [문제 2] — 묶어서 세기와 칸막이 배치}{162}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4-7}[2024] 경희대(자연계) 수시 [논제 Ⅱ] — 동전 던지기의 연속 조건과 중복조합}{165}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4-8}[2024] 서강대(자연 1차) 수시 [문항 1] — 증가함수의 개수와 조건부확률}{168}{subsection.4.8}%
+\contentsline {subsection}{\numberline {4-9}[2024] 서울과기대(자연계) 모의 [1.1] — 조건을 만족하는 증가함수의 개수}{173}{subsection.4.9}%
+\contentsline {subsection}{\numberline {4-10}[2024] 서울시립대(자연계열) 모의 [문제 2] — 두 종류의 공 나누기와 변수 치환}{176}{subsection.4.10}%
+\contentsline {subsection}{\numberline {4-11}[2024] 서울시립대(자연계열) 수시 [문제 2] — 중복조합과 대칭성을 이용한 세기}{179}{subsection.4.11}%
+\contentsline {subsection}{\numberline {4-12}[2025] 가톨릭대(자연계) 모의 [문항 3] — 연속하는 묶음의 개수 세기}{182}{subsection.4.12}%
+\contentsline {subsection}{\numberline {4-13}[2025] 경희대(의·약학계) 모의 [논제 Ⅰ-1, 2] — 정수쌍의 개수와 비둘기집 원리}{186}{subsection.4.13}%
+\contentsline {subsection}{\numberline {4-14}[2025] 고려대(자연계열-오후) 수시 [문항 4] — 개수 제한이 있는 중복조합}{191}{subsection.4.14}%
+\contentsline {subsection}{\numberline {4-15}[2026] 건국대(통합) 수시 [문제 2] — 조건을 만족하는 함수의 개수}{194}{subsection.4.15}%
+\contentsline {subsection}{\numberline {4-16}[2026] 고려대(자연계열\_오전) 수시 [문제 4] — 비밀번호의 개수: 중복순열과 중복조합}{197}{subsection.4.16}%
+\contentsline {section}{\numberline {5}이항정리와 이항계수의 성질}{200}{section.5}%
+\contentsline {subsection}{\hspace {2.6em}개념 정리}{200}{table.5}%
+\contentsline {subsection}{\numberline {5-1}[2022] 건국대(자연A) 수시 [문제 1-2] — 이항정리와 최대 계수}{203}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5-2}[2023] 한양대(자연계 오후Ⅰ) 수시 [문제 2-2, 3] — 삼각형 순서쌍의 점화식과 이항계수의 합}{206}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5-3}[2023] 한양대(자연계 오후Ⅱ) 수시 [문제 1] — 세 칸씩 건너뛴 이항계수의 합}{210}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5-4}[2024] 한양대(자연계열) 모의 [1-1, 2-3] — 이항계수의 대칭성, 주사위 이동의 기댓값}{214}{subsection.5.4}%
+\contentsline {section}{\numberline {6}수학적 확률과 확률의 기본 성질}{217}{section.6}%
+\contentsline {subsection}{\hspace {2.6em}개념 정리}{217}{table.6}%
+\contentsline {subsection}{\numberline {6-1}[2022] 경희대(자연계) 모의 [논제 2] — 이차방정식의 정수해와 확률}{219}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6-2}[2022] 경희대(자연계 오전) 수시 [논제 Ⅲ] — 가위바위보와 띠 모양 세기}{222}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6-3}[2022] 중앙대(자연계) 모의 [문제 1] — 정다면체 주사위와 현의 길이}{226}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6-4}[2023] 중앙대(자연계) 모의 [문제 1] — 로그 부등식을 만족하는 순서쌍 세기}{229}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6-5}[2025] 서울시립대(자연계) 수시 [문제 3] — 전광판 게임과 이웃한 칸의 개수}{232}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6-6}[2026] 서울시립대(자연계열) 모의 [문제 2] — 공비가 $2^k$인 등비수열을 이룰 확률}{236}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6-7}[2026] 중앙대(자연계열1) 수시 [문제 1] — 조건이 있는 원순열과 확률}{239}{subsection.6.7}%
+\contentsline {section}{\numberline {7}조건부확률과 사건의 독립}{242}{section.7}%
+\contentsline {subsection}{\hspace {2.6em}개념 정리}{242}{table.7}%
+\contentsline {subsection}{\numberline {7-1}[2022] 가톨릭대(의예) 수시 [문항 1] — 조건부확률}{246}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7-2}[2022] 경희대(자연계 오후) 수시 [논제 Ⅱ] — 대진표와 우승 확률}{249}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7-3}[2022] 서울시립대(자연계) 모의 [문제 3] — 화살표 뒤집기와 조건부확률}{253}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7-4}[2022] 서울시립대(자연Ⅰ) 수시 [문제 2] — 연속하지 않는 사건의 확률}{256}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7-5}[2023] 경희대(자연계 오후) 수시 [논제 3] — 불꽃의 갈래 수와 조건부확률}{259}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7-6}[2023] 경희대(의·약학계) 수시 [논제 2] — 불꽃의 갈래 수(범위 확장)}{263}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7-7}[2023] 서울시립대(자연계열) 모의 [문제2] — 폴리아 항아리와 조건부확률}{266}{subsection.7.7}%
+\contentsline {subsection}{\numberline {7-8}[2023] 연세대(자연계) 수시 [문항 1] — 전등 문제와 약수의 개수}{270}{subsection.7.8}%
+\contentsline {subsection}{\numberline {7-9}[2024] 고려대(자연계) 모의 [문항 4] — 회로의 신뢰도와 베이즈 정리}{273}{subsection.7.9}%
+\contentsline {subsection}{\numberline {7-10}[2024] 중앙대(자연계열Ⅱ) 수시 [문제 1] — 내분·외분으로 움직이는 점의 확률}{276}{subsection.7.10}%
+\contentsline {subsection}{\numberline {7-11}[2025] 가톨릭대(의·약학과) 수시 [문항 1] — 멈추는 시각의 확률과 조건부확률}{279}{subsection.7.11}%
+\contentsline {subsection}{\numberline {7-12}[2025] 경희대(의·약학계) 수시 [논제 Ⅰ-2] — 좌표평면 위의 이동과 조건부확률}{283}{subsection.7.12}%
+\contentsline {subsection}{\numberline {7-13}[2025] 고려대(자연계열-오전) 수시 [문항 4] — 전확률 공식과 조건부확률}{287}{subsection.7.13}%
+\contentsline {subsection}{\numberline {7-14}[2025] 연세대(자연계) 수시 [문제 1] — 도로망 위의 자동차와 조건부확률}{290}{subsection.7.14}%
+\contentsline {subsection}{\numberline {7-15}[2026] 경희대(의·약학계) 모의 [논제 Ⅰ] — 스위치 회로와 독립사건}{293}{subsection.7.15}%
+\contentsline {subsection}{\numberline {7-16}[2026] 중앙대(자연계열2) 수시 [문제 1] — 팀 재구성과 조건부확률}{297}{subsection.7.16}%
+\contentsline {section}{\numberline {8}독립시행과 이항분포}{300}{section.8}%
+\contentsline {subsection}{\hspace {2.6em}개념 정리}{300}{table.8}%
+\contentsline {subsection}{\numberline {8-1}[2022] 서강대(자연계 2차) 수시 [1-1] — 한국시리즈 우승 확률}{303}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8-2}[2022] 서울과기대(자연 4차) 수시 [1.3] — 여사건과 독립시행}{306}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8-3}[2022] 한양대(오후2) 수시 [문제 1-1] — 같은 면이 연속으로 나올 때까지}{309}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8-4}[2023] 서강대(자연계 1차) 수시 [문항 1] — 확률질량함수와 이항정리}{312}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8-5}[2024] 경희대(자연계) 모의 [논제 Ⅰ] — 조건부확률과 이항분포의 기댓값}{317}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8-6}[2024] 서강대(자연 2차) 모의 [1-4] — 격자 위 두 말의 만남}{320}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8-7}[2025] 중앙대(자연계열Ⅰ) 수시 [문제 1] — 두 단계 시행의 반복과 여사건}{323}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8-8}[2026] 경희대(자연계열) 수시 [논제 Ⅱ] — 윷짝 말판과 음이항 확률}{326}{subsection.8.8}%
+\contentsline {section}{\numberline {9}이산확률변수의 기댓값과 분산}{329}{section.9}%
+\contentsline {subsection}{\hspace {2.6em}개념 정리}{329}{table.9}%
+\contentsline {subsection}{\numberline {9-1}[2022] 서강대(자연계 1차) 수시 [문항 1] — 확률변수와 기댓값}{333}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9-2}[2022] 연세대(자연계) 수시 [문항1] — 격자점의 개수와 기댓값}{339}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9-3}[2022] 한양대(오후1) 수시 [문제 2-1] — 3선승제 시합 횟수의 기댓값}{342}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9-4}[2023] 경희대(자연계) 모의 [논제 Ⅲ] — 금값의 이항 모형과 기댓값}{345}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9-5}[2024] 연세대(자연계) 수시 [문제 1-1, 3] — 방향 전환 경로의 수, 짝짓기와 분산의 최대}{349}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9-6}[2024] 중앙대(자연계열) 모의 [문제 1] — 점화식으로 움직이는 점과 기댓값}{353}{subsection.9.6}%
+\contentsline {subsection}{\numberline {9-7}[2024] 중앙대(자연계열Ⅰ) 수시 [문제 1] — 원뿔에 내접하는 원기둥의 부피의 기댓값}{356}{subsection.9.7}%
+\contentsline {subsection}{\numberline {9-8}[2025] 고려대(자연계) 모의 [문항 4] — 비복원추출의 대칭성과 기댓값의 선형성}{359}{subsection.9.8}%
+\contentsline {subsection}{\numberline {9-9}[2025] 연세대(자연계) 수시(추가) [문제 1] — 비복원 추출의 기댓값과 서로소 분해의 개수}{362}{subsection.9.9}%
+\contentsline {subsection}{\numberline {9-10}[2025] 중앙대(자연계열) 모의 [문제 1] — 두 주머니 시행의 기댓값}{365}{subsection.9.10}%
+\contentsline {subsection}{\numberline {9-11}[2025] 중앙대(자연계열Ⅱ) 수시 [문제 1] — 공을 제거하는 비용과 상금의 기댓값 비교}{368}{subsection.9.11}%
+\contentsline {subsection}{\numberline {9-12}[2025] 한양대(오전) 수시 [문항 1] — 0과 1로 이루어진 수, 확률과 분산}{371}{subsection.9.12}%
+\contentsline {subsection}{\numberline {9-13}[2026] 가톨릭대(의·약학과) 수시 [문항 4] — 세 조각 중 가장 짧은 조각의 분포}{375}{subsection.9.13}%
+\contentsline {subsection}{\numberline {9-14}[2026] 건국대(자연계열) 수시 [문제 2] — 범위(최댓값$-$최솟값)의 기댓값}{379}{subsection.9.14}%
+\contentsline {subsection}{\numberline {9-15}[2026] 서울시립대(자연계열) 수시 [문제 4] — 두 선분이 겹치는 길이의 평균}{382}{subsection.9.15}%
+\contentsline {subsection}{\numberline {9-16}[2026] 연세대(자연계열) 수시 [문제 1, 2] — 카드 뒤집기와 기댓값, 이항정리}{385}{subsection.9.16}%
+\contentsline {section}{\numberline {10}연속확률분포·정규분포와 통계적 추정}{389}{section.10}%
+\contentsline {subsection}{\hspace {2.6em}개념 정리}{389}{table.10}%
+\contentsline {subsection}{\numberline {10-1}[2022] 경희대(의학계) 모의 [논제 I-3] — 이항분포와 정규근사}{392}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10-2}[2022] 한양대(오전) 수시 [문제 2-1] — 표본평균의 분포}{397}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10-3}[2023] 경희대(자연계 오전) 수시 [논제 3] — 방 통과 게임과 이항분포}{400}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10-4}[2023] 한양대(자연계 오전) 수시 [문항 2-2, 3] — 표본평균의 분포와 윷짝의 홀짝}{404}{subsection.10.4}%
+\contentsline {subsection}{\numberline {10-5}[2024] 한양대(오전) 수시 [문항 2] — 초기하분포, 최단경로의 분포, 신뢰구간의 길이}{407}{subsection.10.5}%
+\contentsline {subsection}{\numberline {10-6}[2026] 경희대(자연계열) 모의 [논제 Ⅰ] — 삼각형·사다리꼴 모양 확률밀도함수와 중앙값}{411}{subsection.10.6}%
+\contentsline {subsection}{\numberline {10-7}[2026] 경희대(의·약학계) 수시 [논제 Ⅱ] — 모수를 가진 확률밀도함수}{414}{subsection.10.7}%
