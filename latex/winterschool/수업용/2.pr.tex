@@ -1,0 +1,154 @@
+\documentclass{article}
+\usepackage{kotex}
+\ifdefined\XeTeXversion % xelatex: 나눔명조가 있으면 사용, 없으면 kotex 기본 글꼴
+  \IfFontExistsTF{NanumMyeongjo}{\setmainhangulfont{NanumMyeongjo}[BoldFont=NanumMyeongjo Bold,
+    ItalicFont=NanumMyeongjo,ItalicFeatures={FakeSlant=0.15}]}{}
+\fi
+\usepackage[a4paper,left=3cm, right=3cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,matrix,calc}
+\usepackage[hidelinks]{hyperref}
+
+\title{2. 같은 것이 있는 순열과 최단경로}
+\date{}
+\author{}
+\setstretch{1.3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{5em}
+
+\titleformat{name=\section, numberless}
+  {\normalfont\large\bfseries\color{blue}}
+  {}
+  {0pt}
+  {}
+\geometry{a4paper, margin=1in}
+
+\newcommand{\redheading}[1]{\Needspace{11\baselineskip}{\vspace{2mm}\noindent\Large\bfseries\color{red!55!black} #1\par}\vspace{2mm}}
+
+% ---------- 상자: 정의(파랑), 정리(주황), 제시문(검은 테두리) ----------
+\newtcbtheorem[number within=section]{defn}{정의}{enhanced,
+  colback=blue!5, colframe=blue!60!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{def}
+\newtcbtheorem[use counter from=defn]{thm}{정리}{enhanced,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{thm}
+\newtcolorbox{jesi}{enhanced, breakable, colback=white, colframe=black,
+  boxrule=0.5pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt}
+\renewcommand{\proofname}{\normalfont\bfseries 증명}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---------- 문항 서식 ----------
+% \probhead{번호}{제목}{연도}{대학·전형}
+\newcommand{\probhead}[4]{\section*{문제 #1 \textbar\ #2}{\itshape\color{blue!45!black}#3 수리논술나침반 \textbar\ #4\par}}
+% \univhead{대학}{핵심개념}{출제분야}{시험시간}
+\newcommand{\univhead}[4]{%
+  \begin{center}{\large\bfseries #1}\end{center}\vspace{-6pt}
+  {\small\renewcommand{\arraystretch}{1.2}\noindent
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{28mm}|X|}\hline
+  핵심개념 및 용어 & #2\\\hline
+  출제 분야 & #3\\\hline
+  시험 시간 & #4\\\hline
+  \end{tabularx}}\par\medskip}
+\newcommand{\solspace}[1][5.5cm]{\par\vspace{\dimexpr#1\relax minus \dimexpr#1*6/10\relax}\par} % 풀이 공간
+\newcommand{\pts}[1]{\leavevmode\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\small\color{red!55!black}[#1]}} % 배점(오른쪽 끝)
+\newcommand{\src}[1]{{\small\color{gray}[#1]}} % 출처
+\newcommand{\usedby}[1]{\par{\small\color{gray}[사용 문항: #1]}}
+\newcommand{\relconcepts}[1]{\par\textbf{관련 개념.}\quad #1\par}
+\newenvironment{flow}{\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},itemsep=1pt,topsep=2pt]}{\end{enumerate}}
+% 더 알아보기: 정리 상자와 같은 모양
+\newtcolorbox{deeper}[1]{enhanced, breakable,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  before upper={\widowpenalty=10000\clubpenalty=10000},
+  title={#1}, boxrule=0.5mm, arc=3mm}
+\newenvironment{answer}[1]{\subsection*{#1}}{\par}
+
+% ---------- 기호 ----------
+\newcommand{\Prob}{\mathrm{P}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\C}[2]{{}_{#1}\mathrm{C}_{#2}}
+\newcommand{\Hh}[2]{{}_{#1}\mathrm{H}_{#2}}
+
+\begin{document}
+
+[문항 1] (20점) \\
+다음의 그림과 같은 도로망이 있다. $(i,j)$ 좌표에서 $(i+1,j)$ 또는 $(i,j+1)$ 좌표로의 이동비용은 $1000$원이고 소요 시간은 $1$시간이다. $(i,i)$ 좌표에서 $(i+1,i+1)$ 좌표로의 이동비용은 $2400$원이며 소요 시간은 $30$분이다. 원점 O 지점에서 출발하여 A$(4,4)$ 지점까지 도로를 따라갈 때, $9000$원 이하의 비용으로 $7$시간 이내에 도착하기 위한 모든 경로의 수를 구하시오. (단, 왼쪽($\leftarrow$) 또는 아래($\downarrow$) 방향과 왼쪽 아래로의 대각선($\swarrow$) 방향으로 이동할 수 없다.) 
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[step=1] (0,0) grid (4,4);
+\foreach \k in {0,1,2,3} \draw[thick] (\k,\k)--(\k+1,\k+1);
+\fill (0,0) circle (2pt) node[below left] {O};
+\fill (4,4) circle (2pt) node[above right] {A$(4,4)$};
+\end{tikzpicture}
+\end{center}
+\solspace[10cm]
+
+[문항 2] \\
+\begin{minipage}[t]{0.68\linewidth}
+다음 그림과 같은 도로망이 있다. 서강이와 한국이는 P지점을 동시에 출발하여 같은 속력으로 Q지점까지 최단 경로로 이동한다. 서강이와 한국이가 이동 중에 만나지 않고 Q지점에 도착할 확률을 구하시오.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}
+\vspace{-6pt}
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\draw[thick] (0,0) grid (2,3);
+\fill (0,0) circle (2.5pt) node[below left] {P};
+\fill (2,3) circle (2.5pt) node[above right] {Q};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\solspace[10cm]
+
+\clearpage
+
+[문항 3] \\
+\begin{minipage}[t]{0.6\linewidth}
+오른쪽 그림은 크기가 같은 정육면체 $25$개를 가로로 $5$개, 세로로 $5$개씩 쌓아 만든 직육면체이다. 정육면체의 모서리를 따라 꼭짓점 P에서 꼭짓점 Q까지 최단거리로 이동할 때, 색칠된 정육면체의 꼭짓점을 지나지 않고 이동하는 경우의 수를 구하시오.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{-2pt}\centering
+\includegraphics[width=0.85\linewidth]{fig/h38_cube.png}
+\end{minipage}
+\solspace[6cm]
+
+[문항 4] (50점) \\
+\begin{minipage}[t]{0.6\textwidth}
+ 그림과 같이 정사각형이 가로로 $n$개, 세로로 $n$개씩 놓여 있는 정사각형 모양으로 연결된 도로망이 있다. 지점 A에서 출발하여 지점 B까지 최단 거리로 갈 때, 지점 A와 지점 B를 제외하고 이동 방향이 바뀌는 지점의 개수가 $4$인 경우의 수를 $f(n)$, 이동 방향이 바뀌는 지점의 개수가 $7$인 경우의 수를 $g(n)$이라 하자. $f(6)$과 $\sqrt{2\times g(32)}$의 값을 구하시오.
+(오른쪽 그림에서 굵은 선은 이동 방향이 바뀌는 지점의 개수가 $4$인 경로 중 하나이다.)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.5]
+\draw[gray] (0,0) grid (6,6);
+\draw[line width=2.2pt] (0,0)--(2,0)--(2,3)--(5,3)--(5,6)--(6,6);
+\fill (0,0) circle (3pt) node[below left]{A};
+\fill (6,6) circle (3pt) node[above right]{B};
+\node[below] at (4.5,-0.4) {\footnotesize (그림은 $n=6$)};
+\end{tikzpicture}
+\end{minipage}
+\solspace[9cm]
+
+\clearpage
+
+
+
+\end{document}

@@ -1,0 +1,147 @@
+\documentclass{article}
+\usepackage{kotex}
+\ifdefined\XeTeXversion % xelatex: 나눔명조가 있으면 사용, 없으면 kotex 기본 글꼴
+  \IfFontExistsTF{NanumMyeongjo}{\setmainhangulfont{NanumMyeongjo}[BoldFont=NanumMyeongjo Bold,
+    ItalicFont=NanumMyeongjo,ItalicFeatures={FakeSlant=0.15}]}{}
+\fi
+\usepackage[a4paper,left=3cm, right=3cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,matrix,calc}
+\usepackage[hidelinks]{hyperref}
+
+\title{4. 중복조합과 방정식의 정수해}
+\date{}
+\author{}
+\setstretch{1.3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{5em}
+
+\titleformat{name=\section, numberless}
+  {\normalfont\large\bfseries\color{blue}}
+  {}
+  {0pt}
+  {}
+\geometry{a4paper, margin=1in}
+
+\newcommand{\redheading}[1]{\Needspace{11\baselineskip}{\vspace{2mm}\noindent\Large\bfseries\color{red!55!black} #1\par}\vspace{2mm}}
+
+% ---------- 상자: 정의(파랑), 정리(주황), 제시문(검은 테두리) ----------
+\newtcbtheorem[number within=section]{defn}{정의}{enhanced,
+  colback=blue!5, colframe=blue!60!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{def}
+\newtcbtheorem[use counter from=defn]{thm}{정리}{enhanced,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{thm}
+\newtcolorbox{jesi}{enhanced, breakable, colback=white, colframe=black,
+  boxrule=0.5pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt}
+\renewcommand{\proofname}{\normalfont\bfseries 증명}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---------- 문항 서식 ----------
+% \probhead{번호}{제목}{연도}{대학·전형}
+\newcommand{\probhead}[4]{\section*{문제 #1 \textbar\ #2}{\itshape\color{blue!45!black}#3 수리논술나침반 \textbar\ #4\par}}
+% \univhead{대학}{핵심개념}{출제분야}{시험시간}
+\newcommand{\univhead}[4]{%
+  \begin{center}{\large\bfseries #1}\end{center}\vspace{-6pt}
+  {\small\renewcommand{\arraystretch}{1.2}\noindent
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{28mm}|X|}\hline
+  핵심개념 및 용어 & #2\\\hline
+  출제 분야 & #3\\\hline
+  시험 시간 & #4\\\hline
+  \end{tabularx}}\par\medskip}
+\newcommand{\solspace}[1][5.5cm]{\par\vspace{\dimexpr#1\relax minus \dimexpr#1*6/10\relax}\par} % 풀이 공간
+\newcommand{\pts}[1]{\leavevmode\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\small\color{red!55!black}[#1]}} % 배점(오른쪽 끝)
+\newcommand{\src}[1]{{\small\color{gray}[#1]}} % 출처
+\newcommand{\usedby}[1]{\par{\small\color{gray}[사용 문항: #1]}}
+\newcommand{\relconcepts}[1]{\par\textbf{관련 개념.}\quad #1\par}
+\newenvironment{flow}{\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},itemsep=1pt,topsep=2pt]}{\end{enumerate}}
+% 더 알아보기: 정리 상자와 같은 모양
+\newtcolorbox{deeper}[1]{enhanced, breakable,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  before upper={\widowpenalty=10000\clubpenalty=10000},
+  title={#1}, boxrule=0.5mm, arc=3mm}
+\newenvironment{answer}[1]{\subsection*{#1}}{\par}
+
+% ---------- 기호 ----------
+\newcommand{\Prob}{\mathrm{P}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\C}[2]{{}_{#1}\mathrm{C}_{#2}}
+\newcommand{\Hh}[2]{{}_{#1}\mathrm{H}_{#2}}
+
+\begin{document}
+
+[문항 1] (35점) \\
+어느 김밥집에서 파는 김밥의 종류는 $4$가지다. 이 김밥집에서 서울이와 시립이가 다음을 모두 만족시키도록 김밥을 사는 경우의 수를 구하여라. (단, 모든 종류의 김밥은 충분하다.)
+\begin{jesi}
+(1) 서울이와 시립이는 각각 김밥 $5$줄을 산다.\par
+(2) 서울이가 산 김밥의 종류와 시립이가 산 김밥의 종류는 겹치지 않는다.
+\end{jesi}
+\solspace[12cm]
+
+[문항 2] (30점) \\
+\begin{jesi}
+(가) 실수 $x$에 대하여 $x$보다 크지 않은 최대의 정수를 $[x]$로 나타내자. 예를 들어 $[4]=4$이고 $\left[\frac{21}{5}\right]=4$이다.
+
+\medskip
+(나) 자연수 $n$에 대하여 함수 $f(n)$은 다음과 같이 정의한다.
+\[f(n)=\sum_{k=1}^{\infty}\left[\frac{n}{10^k}\right]\]
+예를 들어, $f(123)=\left[\frac{123}{10}\right]+\left[\frac{123}{10^2}\right]+\left[\frac{123}{10^3}\right]+\cdots=12+1+0+\cdots=13$이다.
+\end{jesi}
+
+(나)에서 정의된 함수 $f(n)$을 이용하여 함수 $g(n)$을 다음과 같이 정의한다.
+\[g(n)=f(10n)-10f(n)\]
+다음을 만족하는 자연수 $n$의 개수를 구하고 풀이 과정을 쓰시오.
+\[g(n)=8,\qquad 1\le n\le 6200\]
+\solspace[9cm]
+
+\clearpage
+
+[문항 3] (40점)\\
+시립이는 아래와 같은 규칙으로 주사위를 반복해 던져서 나오는 눈의 수만큼 주머니에 공을 넣는 게임을 한다. 게임을 시작할 때 주머니에 있는 공의 개수는 $0$이다.
+\begin{jesi}
+(1) 주머니에 있는 공의 개수가 $5$ 이하이면 시립이는 주사위를 새로 던져서 나오는 눈의 수만큼 공을 넣는다.\\
+(2) 주머니에 있는 공의 개수가 $6$ 이상이면 시립이는 주사위를 던지는 것을 멈추고 게임을 끝낸다.
+\end{jesi}
+시립이는 주사위를 $4$번 던져서 게임이 끝났을 때 주머니에 있는 공의 개수가 $6$일 확률 $\dfrac sr$를 구하여라. (단, $r$와 $s$는 서로소인 자연수이다.) (40점)
+\solspace[6.5cm]
+
+[문항 4] (25점) \\
+다음 제시문을 읽고 물음에 답하시오. 
+\begin{jesi}
+(ㄱ) 자연수 $n$에 대하여 반지름이 $1$이고 중심의 좌표가 $(n,\,0)$인 원을 $P_n$이라고 하자.
+
+(ㄴ) 제시문 (ㄱ)의 원 $P_n$에 대하여 $P_1,\,P_2,\,\cdots,\,P_{10}$ 중 $6$개의 서로 다른 원을 선택한 후 선택한 모든 원의 내부를 색칠할 때, 색칠된 부분의 넓이를 $M$이라고 하자.
+
+(ㄷ) 제시문 (ㄴ)의 $M$이 가질 수 있는 모든 값 중에서 네 번째로 큰 수를 $a$라고 하자.
+\end{jesi}
+제시문에서 원 $P_1,\,P_2,\,\cdots,\,P_{10}$ 중 $6$개의 서로 다른 원을 선택할 때, $M$의 값이 $a$가 되도록 하는 모든 경우의 수를 구하고 그 근거를 논술하시오.
+\solspace[7.5cm]
+
+\clearpage
+
+[문항 5] (55점) \\
+빨간 공 6개와 파란 공 4개를 서로 다른 세 상자에 나누어 넣으려고 한다. (단, 빨간 공들은 서로 구별할 수 없고 파란 공들도 서로 구별할 수 없다.)
+모든 상자에서 빨간 공의 개수가 파란 공의 개수보다 같거나 많도록 나누어 넣는 경우의 수를 구하여라. (55점)
+\solspace[8cm]
+
+\end{document}
