@@ -1,0 +1,1683 @@
+% !TeX program = xelatex
+% 광주과학고 2학년 겨울 방과후 | 확률과 통계 수리논술 학습지 제4장
+% 출처: 2022-2026 수리논술나침반 XIV-XVIII. 서식: 2.1.tex
+% 이 파일 하나로 컴파일됩니다(xelatex 2회, pdflatex도 가능).
+\documentclass{article}
+\usepackage{kotex}
+\ifdefined\XeTeXversion % xelatex: 나눔명조가 있으면 사용, 없으면 kotex 기본 글꼴
+  \IfFontExistsTF{NanumMyeongjo}{\setmainhangulfont{NanumMyeongjo}[BoldFont=NanumMyeongjo Bold,
+    ItalicFont=NanumMyeongjo,ItalicFeatures={FakeSlant=0.15}]}{}
+\fi
+\usepackage[a4paper,left=3cm, right=3cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,matrix,calc}
+\usepackage[hidelinks]{hyperref}
+
+\title{4. 중복조합과 방정식의 정수해}
+\date{}
+\author{}
+\setstretch{1.3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{5em}
+
+\titleformat{name=\section, numberless}
+  {\normalfont\large\bfseries\color{blue}}
+  {}
+  {0pt}
+  {}
+\geometry{a4paper, margin=1in}
+
+\newcommand{\redheading}[1]{\Needspace{11\baselineskip}{\vspace{2mm}\noindent\Large\bfseries\color{red!55!black} #1\par}\vspace{2mm}}
+
+% ---------- 상자: 정의(파랑), 정리(주황), 제시문(검은 테두리) ----------
+\newtcbtheorem[number within=section]{defn}{정의}{enhanced,
+  colback=blue!5, colframe=blue!60!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{def}
+\newtcbtheorem[use counter from=defn]{thm}{정리}{enhanced,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{thm}
+\newtcolorbox{jesi}{enhanced, breakable, colback=white, colframe=black,
+  boxrule=0.5pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt}
+\renewcommand{\proofname}{\normalfont\bfseries 증명}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---------- 문항 서식 ----------
+% \probhead{번호}{제목}{연도}{대학·전형}
+\newcommand{\probhead}[4]{\section*{문제 #1 \textbar\ #2}{\itshape\color{blue!45!black}#3 수리논술나침반 \textbar\ #4\par}}
+% \univhead{대학}{핵심개념}{출제분야}{시험시간}
+\newcommand{\univhead}[4]{%
+  \begin{center}{\large\bfseries #1}\end{center}\vspace{-6pt}
+  {\small\renewcommand{\arraystretch}{1.2}\noindent
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{28mm}|X|}\hline
+  핵심개념 및 용어 & #2\\\hline
+  출제 분야 & #3\\\hline
+  시험 시간 & #4\\\hline
+  \end{tabularx}}\par\medskip}
+\newcommand{\solspace}[1][5.5cm]{\par\vspace{\dimexpr#1\relax minus \dimexpr#1*6/10\relax}\par} % 풀이 공간
+\newcommand{\pts}[1]{\leavevmode\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\small\color{red!55!black}[#1]}} % 배점(오른쪽 끝)
+\newcommand{\src}[1]{{\small\color{gray}[#1]}} % 출처
+\newcommand{\usedby}[1]{\par{\small\color{gray}[사용 문항: #1]}}
+\newcommand{\relconcepts}[1]{\par\textbf{관련 개념.}\quad #1\par}
+\newenvironment{flow}{\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},itemsep=1pt,topsep=2pt]}{\end{enumerate}}
+% 더 알아보기: 정리 상자와 같은 모양
+\newtcolorbox{deeper}[1]{enhanced, breakable,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  before upper={\widowpenalty=10000\clubpenalty=10000},
+  title={#1}, boxrule=0.5mm, arc=3mm}
+\newenvironment{answer}[1]{\subsection*{#1}}{\par}
+
+% ---------- 기호 ----------
+\newcommand{\Prob}{\mathrm{P}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\C}[2]{{}_{#1}\mathrm{C}_{#2}}
+\newcommand{\Hh}[2]{{}_{#1}\mathrm{H}_{#2}}
+
+\begin{document}
+\maketitle
+\setcounter{section}{4}
+
+\begin{tcolorbox}[enhanced, colback=blue!5, colframe=blue!60!black,
+  title={\textbf{제4장: 중복조합과 방정식의 정수해}}, boxrule=0.5mm, arc=3mm]
+\textbf{수록 문항}\par\vspace{1mm}
+{\footnotesize\setstretch{1.05}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}Xr@{}}\toprule
+번호 & 연도 & 대학·전형 [문항] & 핵심 개념 & 쪽\\\midrule
+4-1 & 2022 & 서울과기대(자연 1차) 수시 [1.3] & 중복조합, 방정식의 자연수해 & \pageref{sec:2022-p12}\\
+4-2 & 2022 & 서울시립대(자연Ⅱ) 수시 [문제 1] & 중복조합, 포함배제, 생성함수 & \pageref{sec:2022-p16}\\
+4-3 & 2023 & 건국대(자연계A) 수시 [문제 5] & 가우스 기호, 자릿수의 합, 중복조합 & \pageref{sec:2023-p01}\\
+4-4 & 2023 & 건국대(자연계B) 수시 [문제 2] & 조건이 있는 중복조합, 홀짝 분류 & \pageref{sec:2023-p02}\\
+4-5 & 2023 & 서울시립대(자연Ⅰ) 수시 [문제1, 3] & 자연수해, 조건부확률, 포함배제 & \pageref{sec:2023-p10}\\
+4-6 & 2024 & 건국대(자연계B) 수시 [문제 2] & 묶어서 세기, 틈에 넣기(중복조합) & \pageref{sec:2024-p02}\\
+4-7 & 2024 & 경희대(자연계) 수시 [논제 Ⅱ] & 이웃하지 않는 배열, 중복조합 & \pageref{sec:2024-p04}\\
+4-8 & 2024 & 서강대(자연 1차) 수시 [문항 1] & 증가함수의 개수, 조건부확률 & \pageref{sec:2024-p08}\\
+4-9 & 2024 & 서울과기대(자연계) 모의 [1.1] & 증가함수와 조합 & \pageref{sec:2024-p10}\\
+4-10 & 2024 & 서울시립대(자연계열) 모의 [문제 2] & 중복조합, 변수 치환 & \pageref{sec:2024-p12}\\
+4-11 & 2024 & 서울시립대(자연계열) 수시 [문제 2] & 중복조합, 대칭성(나눗셈 원리) & \pageref{sec:2024-p13}\\
+4-12 & 2025 & 가톨릭대(자연계) 모의 [문항 3] & 연속하는 묶음, 원순열 & \pageref{sec:2025-p01}\\
+4-13 & 2025 & 경희대(의·약학계) 모의 [논제 Ⅰ-1, 2] & 정수쌍의 개수, 비둘기집 원리 & \pageref{sec:2025-p04}\\
+4-14 & 2025 & 고려대(자연계열-오후) 수시 [문항 4] & 개수 제한이 있는 중복조합 & \pageref{sec:2025-p08}\\
+4-15 & 2026 & 건국대(통합) 수시 [문제 2] & 곱의 법칙, 증가함수의 개수 & \pageref{sec:2026-p02}\\
+4-16 & 2026 & 고려대(자연계열\_오전) 수시 [문제 4] & 중복순열, 중복조합 & \pageref{sec:2026-p08}\\
+\bottomrule\end{tabularx}}
+\end{tcolorbox}
+
+\vspace{2mm}
+\redheading{개념 정리}
+
+\subsection*{핵심 개념}
+
+\begin{defn}{중복조합}{H}
+서로 다른 $n$개에서 중복을 허락하여 $r$개를 택하는 조합을 $n$개에서 $r$개를 택하는 \textbf{중복조합}이라 하고, 그 수를 $\Hh nr$로 나타낸다.
+\[\Hh nr=\C{n+r-1}{r}.\]
+\src{정석 p.54 / 논증 p.38}
+\end{defn}
+\begin{proof}
+택한 $r$개를 종류 순으로 늘어놓고 종류 사이에 칸막이 $n-1$개를 넣으면, $r$개의 $\circ$와 $n-1$개의 $|$를 일렬로 나열하는 방법과 일대일대응한다. 그 수는 $\dfrac{(n+r-1)!}{r!\,(n-1)!}=\C{n+r-1}{r}$이다.
+\end{proof}
+
+\begin{thm}{방정식의 음이 아닌 정수해의 개수}{Hsol}
+$x_1+x_2+\cdots+x_n=r$의 음이 아닌 정수해 $(x_1,\dots,x_n)$의 개수는 $\Hh nr=\C{n+r-1}{r}$이다. 자연수해의 개수는 $x_i=y_i+1$로 바꾸어 $\Hh n{r-n}=\C{r-1}{n-1}$이다.\\
+\src{정석 p.54 / 논증 p.38}
+\end{thm}
+\begin{proof}
+해 하나는 $r$개의 $\circ$와 $n-1$개의 칸막이를 일렬로 나열한 것과 일대일 대응한다($i$번째 칸의 $\circ$의 개수가 $x_i$). 이 나열의 수는 $n+r-1$개의 자리 중 $\circ$의 자리 $r$개를 고르는 수 $\C{n+r-1}{r}$이다.
+\end{proof}
+
+\begin{thm}{방정식의 자연수해 개수}{Nsol}
+$x_1+x_2+\cdots+x_r=N$ ($x_i\ge1$)의 정수해의 개수는 $\C{N-1}{r-1}$, ($x_i\ge0$)이면 $\Hh{r}{N}=\C{N+r-1}{N}$이다.\\
+\src{정석 p.54 / 논증 p.36}
+\end{thm}
+\begin{proof}
+$N$개의 $\circ$를 일렬로 놓고 사이 $N-1$곳 중 $r-1$곳에 칸막이를 넣으면 각 칸의 $\circ$ 개수가 해가 된다. 이 대응은 일대일이므로 $\C{N-1}{r-1}$. $x_i\ge0$이면 $y_i=x_i+1$로 바꾸어 $\C{N+r-1}{r-1}$.
+\end{proof}
+
+\begin{thm}{상한이 있는 정수해 (포함배제)}{upper}
+$x_1+\cdots+x_n=N$, $0\le x_i\le m$인 정수해의 개수는
+\[\sum_{j\ge0}(-1)^j\C nj\,\Hh{n}{N-j(m+1)}\quad(\text{음수 첨자 항은 }0).\]
+\src{교과 외 — 정석 p.54, p.22의 응용}
+\end{thm}
+\begin{proof}
+$x_i\ge m+1$인 해의 집합을 $A_i$라 하면 $A_{i_1}\cap\cdots\cap A_{i_j}$의 원소 수는 해당 $x_i$에서 $m+1$씩 뺀 방정식의 해의 수 $\Hh n{N-j(m+1)}$이다. 포함배제의 원리로 전체에서 $|A_1\cup\cdots\cup A_n|$을 빼면 된다.
+\end{proof}
+
+\begin{thm}{증가함수의 개수}{incfun}
+$|X|=r$, $|Y|=n$인 두 순서집합에 대하여 $X$에서 $Y$로의 함수 중
+\begin{itemize}[itemsep=0pt,topsep=0pt]
+\item $a<b\Rightarrow f(a)<f(b)$ (순증가)인 것: $\C nr$개
+\item $a<b\Rightarrow f(a)\le f(b)$ (단조증가)인 것: $\Hh nr=\C{n+r-1}{r}$개
+\end{itemize}
+\src{정석 p.45, p.57 / 논증 p.36}
+\end{thm}
+\begin{proof}
+순증가 함수의 치역은 서로 다른 $r$개 원소의 집합이고, 거꾸로 $r$개를 고르면 작은 것부터 $f(1),f(2),\dots$에 배정하는 방법이 하나뿐이다. 단조증가이면 같은 값을 허락하므로 $Y$에서 중복을 허락하여 $r$개를 고르는 중복조합과 대응한다.
+\end{proof}
+
+\begin{thm}{이웃하지 않게 고르는 방법의 수}{nonadj}
+일렬로 놓인 $n$개의 자리에서 서로 이웃하지 않는 $k$개의 자리를 고르는 방법의 수는 $\C{n-k+1}{k}$이다.\\
+\src{정석 p.40 / 논증 p.26}
+\end{thm}
+\begin{proof}
+고른 자리를 $a_1<a_2<\cdots<a_k$라 하면 이웃하지 않을 조건은 $a_{i+1}-a_i\ge2$이다. $b_i=a_i-(i-1)$로 두면 $1\le b_1<b_2<\cdots<b_k\le n-k+1$이고 이 대응은 일대일이다. 따라서 $\{1,\dots,n-k+1\}$에서 $k$개를 고르는 수 $\C{n-k+1}k$와 같다.
+\end{proof}
+
+\begin{thm}{나눗셈 원리 (대칭에 의한 대표 세기)}{division}
+집합 $S$의 원소들이 크기가 모두 $k$인 묶음들로 빠짐없이 겹치지 않게 나뉘면, 묶음의 개수는 $n(S)/k$이다. 특히 서로 다른 세 수의 순서쌍 $(x,y,z)$ 전체는 ``같은 세 수로 이루어진 $3!=6$개''씩 묶이므로, 대칭인 가중치 $w$에 대하여
+\[\sum_{x<y<z}w(x,y,z)=\frac16\sum_{x,y,z\text{ 서로 다름}}w(x,y,z).\]
+\src{정석 p.33 / 논증 p.18}
+\end{thm}
+\begin{proof}
+서로 다른 $x,y,z$로 된 순서쌍 $6$개는 모두 같은 가중치를 가지며, 그중 정확히 하나만 $x<y<z$를 만족한다.
+\end{proof}
+
+\subsection*{다른 장에서 다룬 관련 개념}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 정리 1.1 합의 법칙과 곱의 법칙 \dotfill 제1장
+\item 정의 1.4 중복순열 \dotfill 제1장
+\item 정리 1.5 포함배제 원리 \dotfill 제1장
+\item 정리 1.6 비둘기집 원리 \dotfill 제1장
+\item 정리 2.1 같은 것이 있는 순열 \dotfill 제2장
+\item 정의 3.1 조합 \dotfill 제3장
+\item 정리 5.1 이항정리 \dotfill 제5장
+\item 정의 6.1 수학적 확률 \dotfill 제6장
+\item 정의 7.1 조건부확률 \dotfill 제7장
+\end{itemize}
+
+\clearpage
+\probhead{4-1}{중복조합}{2022}{서울과기대(자연 1차) 수시 [1.3]}\label{sec:2022-p12}
+
+\redheading{기출문제}
+\univhead{서울과학기술대학교(자연계열-1차) 수시}
+{중복조합}
+{수학(3문항, 10문제)}
+{100분}
+
+[문제 1] 다음 물음에 답하시오. (34점)
+
+[1.3] 자연수 $a$, $b$, $c$, $d$에 대하여 $a(b+c+d)=14$를 만족하는 순서쌍 $(a,b,c,d)$의 개수를 구하시오. (10점)
+\solspace[9cm]
+
+\src{2022 수리논술나침반 XIV, 24. 서울과학기술대학교(자연계열-1차) 수시. [1.1](급수), [1.2](삼각함수), [문제 2], [문제 3]은 생략. 대학 채점 기준 4/3/3점}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item $a$와 $b+c+d$는 곱이 $14$인 자연수이므로 $a$는 $14$의 약수: $a\in\{1,2,7,14\}$.
+\item $b,c,d\ge1$이므로 $b+c+d\ge3$ $\Rightarrow$ $a=7$ ($b+c+d=2$), $a=14$ ($b+c+d=1$)는 불가능.
+\item $a=1$: $b+c+d=14$, $a=2$: $b+c+d=7$의 자연수해 개수를 \textbf{중복조합}으로 센다.
+\item $b'=b-1$ 등으로 치환하면 $b'+c'+d'=11$, $4$의 음이 아닌 정수해 $\Rightarrow \Hh{3}{11}+\Hh34=78+15=93$.
+\end{flow}
+
+\textbf{사용 개념}\quad 약수, 중복조합, 방정식의 자연수해.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 대학 채점 기준: $a$의 값에 따른 경우 분류(4점), 각 경우의 해의 개수(3점), 최종 답(3점).
+\item ``자연수해''를 ``음이 아닌 정수해''로 바꾸는 치환을 반드시 적고, $\Hh nr=\C{n+r-1}{r}$를 명시한다.
+\item $a=7,14$가 불가능한 이유($b+c+d\ge3$)를 한 줄이라도 써야 경우 분류가 완결된다.
+\end{itemize}
+
+\relconcepts{정의~\ref{def:H}, 정리~\ref{thm:Hsol}}
+
+\redheading{더 알아보기}
+\begin{deeper}{약수에 대한 합으로 쓰기}
+같은 방법으로 $a(b+c+d)=N$의 자연수해 개수는
+\[\sum_{a\mid N}\C{N/a-1}{2}\]
+이다. 이처럼 ``약수 $d$에 대해 $f(N/d)$를 더하는'' 꼴은 정수론의 \textbf{디리클레 합성곱} $(1*f)(N)=\sum_{d\mid N}f(N/d)$이며, 뫼비우스 반전공식으로 거꾸로 $f$를 복원할 수 있다. 한편 생성함수로 보면 $\Hh nr$은 $(1+x+x^2+\cdots)^n=(1-x)^{-n}$에서 $x^r$의 계수이고, 변수에 상한이 있을 때도 같은 방법으로 셀 수 있다.
+\end{deeper}
+
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[1.3] (10점)}
+$a$, $b+c+d$는 자연수이고 곱이 $14$이므로 $a$는 $14$의 양의 약수, 즉 $a\in\{1,2,7,14\}$이다. 또 $b,c,d\ge1$이므로 $b+c+d\ge3$이고, $a=7$이면 $b+c+d=2$, $a=14$이면 $b+c+d=1$이 되어 불가능하다. 따라서 $a=1$ 또는 $a=2$이다. \pts{4점}
+
+$b'=b-1$, $c'=c-1$, $d'=d-1$로 두면 $b',c',d'$은 음이 아닌 정수이다.
+\begin{itemize}[itemsep=0pt,leftmargin=18pt]
+\item $a=1$: $b+c+d=14\iff b'+c'+d'=11$. 해의 개수는 $\Hh3{11}=\C{13}{11}=78$.
+\item $a=2$: $b+c+d=7\iff b'+c'+d'=4$. 해의 개수는 $\Hh34=\C64=15$.
+\end{itemize}
+\pts{3점}
+
+두 경우는 $a$의 값이 달라 겹치지 않으므로 구하는 순서쌍의 개수는 $78+15=93$이다. \pts{3점}
+\end{answer}
+
+\clearpage
+\probhead{4-2}{김밥 사기와 중복조합}{2022}{서울시립대(자연Ⅱ) 수시 [문제 1]}\label{sec:2022-p16}
+
+\redheading{기출문제}
+\univhead{서울시립대학교(자연Ⅱ) 수시}
+{중복순열}
+{수학(4문제)}
+{120분}
+
+[문제 1] (총 85점)\par
+어느 김밥집에서 파는 김밥의 종류는 $4$가지다. 이 김밥집에서 서울이와 시립이가 다음을 모두 만족시키도록 김밥을 사는 경우의 수를 구하여라. (단, 모든 종류의 김밥은 충분하다.)
+\begin{jesi}
+(1) 서울이와 시립이는 각각 김밥 $5$줄을 산다.\par
+(2) 서울이가 산 김밥의 종류와 시립이가 산 김밥의 종류는 겹치지 않는다.
+\end{jesi}
+\solspace[12cm]
+
+\src{2022 수리논술나침반 XIV, 30. 서울시립대학교(자연Ⅱ) 수시. [문제 2]$\sim$[문제 4](역함수·수열·미분)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 서울이가 \textbf{실제로 산 종류의 수} $j$ ($1\le j\le3$)로 경우를 나눈다. $j=4$이면 시립이가 살 종류가 없다.
+\item 종류 선택 $\C4j$, 그 $j$종류를 \textbf{모두 포함해} 5줄 사기: 각 종류 1줄씩 먼저 사고 나머지 $5-j$줄을 중복조합 $\Hh j{5-j}$.
+\item 시립이는 남은 $4-j$종류에서 자유롭게 5줄: $\Hh{4-j}5$ (일부 종류를 안 사도 됨).
+\item $84+144+24=252$.
+\end{flow}
+
+\textbf{사용 개념}\quad 조합, 중복조합, 곱의 법칙, 합의 법칙.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 서울이는 ``정확히 $j$종류'', 시립이는 ``남은 종류 안에서 자유롭게''로 \textbf{비대칭 분류}해야 중복·누락이 없다. 둘 다 ``정확히''로 나누면 시립이 쪽이 복잡해지고, 둘 다 ``자유롭게''로 하면 중복 계산된다.
+\item 서울이가 정해진 $j$종류를 모두 사는 경우의 수 $\Hh j{5-j}=\C4{j-1}$의 근거(먼저 1줄씩 배정)를 써야 한다.
+\item 구술 질문 예: ``서울이와 시립이를 바꿔서 세어도 같은 답이 나오는가?'' $\to$ 대칭이므로 같아야 하며, 검산 수단이 된다.
+\end{itemize}
+
+\relconcepts{정의~\ref{def:H}, 정리~\ref{thm:Nsol}}
+
+\redheading{더 알아보기}
+\begin{deeper}{포함배제로 검산하기}
+서울이가 종류 집합 $T$ 안에서 5줄을 사는 방법의 수를 $f(T)=\Hh{|T|}5$라 하면, ``정확히 $T$의 종류를 모두 사는'' 방법의 수는 포함배제 원리에 의해
+\[g(T)=\sum_{U\subseteq T}(-1)^{|T|-|U|}f(U).\]
+예: $|T|=2$이면 $g=\Hh25-2\Hh15=6-2=4=\C41$. 이것은 정리 \ref{thm:Nsol}와 일치한다. 이런 ``부분집합에 대한 반전''은 뫼비우스 반전의 한 예이다.
+\end{deeper}
+
+\begin{deeper}{생성함수}
+한 종류의 김밥을 서울이가 사거나, 시립이가 사거나, 아무도 안 사는 세 가지가 배타적이므로, 한 종류의 생성함수는
+\[1+\frac{x}{1-x}+\frac{y}{1-y}.\]
+4종류이므로 답은 $\left(1+\frac{x}{1-x}+\frac{y}{1-y}\right)^4$에서 $x^5y^5$의 계수이다. 전개하면 $\sum_j\C4j\C{4-j}{k}\cdots$ 꼴로 위의 경우 분류가 그대로 나타난다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 1] (85점)}
+서울이가 산 김밥의 종류의 수를 $j$라 하자. $j=4$이면 시립이가 살 수 있는 종류가 없으므로 $j\in\{1,2,3\}$이다. 서울이가 $j$종류를 정한 뒤 그 $j$종류를 모두 포함하여 $5$줄을 사는 방법은, 각 종류를 $1$줄씩 먼저 사고 나머지 $5-j$줄을 $j$종류에서 중복을 허락해 택하는 것이므로 $\Hh j{5-j}$가지이다. 시립이는 남은 $4-j$종류에서 중복을 허락하여 $5$줄을 사므로 $\Hh{4-j}5$가지이다. \pts{25점}
+
+\begin{itemize}[itemsep=2pt,leftmargin=18pt]
+\item[(ⅰ)] $j=1$: $\C41\times\Hh14\times\Hh35=4\times1\times\C75=84$ \pts{20점}
+\item[(ⅱ)] $j=2$: $\C42\times\Hh23\times\Hh25=6\times\C43\times\C65=6\times4\times6=144$ \pts{20점}
+\item[(ⅲ)] $j=3$: $\C43\times\Hh32\times\Hh15=4\times\C42\times1=24$ \pts{10점}
+\end{itemize}
+(ⅰ)$\sim$(ⅲ)은 서로 겹치지 않으므로 구하는 경우의 수는 $84+144+24=252$이다. \pts{10점}
+\end{answer}
+
+\clearpage
+\probhead{4-3}{자릿수의 합과 중복조합}{2023}{건국대(자연계A) 수시 [문제 5]}\label{sec:2023-p01}
+
+\redheading{기출문제}
+\univhead{건국대학교(자연계A) 수시}
+{중복조합}
+{수학(5문제)}
+{100분}
+
+\textbf{[제시문 5]}
+\begin{jesi}
+(가) 실수 $x$에 대하여 $x$보다 크지 않은 최대의 정수를 $[x]$로 나타내자. 예를 들어 $[4]=4$이고 $\left[\frac{21}{5}\right]=4$이다.
+
+\medskip
+(나) 자연수 $n$에 대하여 함수 $f(n)$은 다음과 같이 정의한다.
+\[f(n)=\sum_{k=1}^{\infty}\left[\frac{n}{10^k}\right]\]
+예를 들어, $f(123)=\left[\frac{123}{10}\right]+\left[\frac{123}{10^2}\right]+\left[\frac{123}{10^3}\right]+\cdots=12+1+0+\cdots=13$이다.
+\end{jesi}
+\textbf{[문제 5]} (나)에서 정의된 함수 $f(n)$을 이용하여 함수 $g(n)$을 다음과 같이 정의한다.
+\[g(n)=f(10n)-10f(n)\]
+다음을 만족하는 자연수 $n$의 개수를 구하고 풀이 과정을 쓰시오. [30점]
+\[g(n)=8,\qquad 1\le n\le 6200\]
+\solspace[9cm]
+
+\src{2023 수리논술나침반 XV, 05. 건국대학교(자연계A) 수시. [문제 1]$\sim$[문제 4](미적분·도형)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item $n$의 각 자리 숫자를 $a_1a_2\cdots a_m$이라 쓰면 $\left[\dfrac{n}{10^k}\right]$은 $n$의 끝 $k$자리를 지운 수이다.
+\item $f(10n)$의 각 항과 $10f(n)$의 각 항을 짝지어 빼면 한 자리씩만 남는다 $\Rightarrow$ $g(n)=a_1+a_2+\cdots+a_m$ (자릿수의 합).
+\item $0\le n\le 9999$를 네 자리 $x_1x_2x_3x_4$ (앞자리 $0$ 허용)로 보면, $g(n)=8$인 $n$의 개수는 $x_1+x_2+x_3+x_4=8$ ($x_i\ge0$)의 해의 개수 $\Rightarrow$ $\Hh48=165$. (합이 $8$이므로 $x_i\le 9$ 조건은 자동, $n=0$은 합이 $0$이라 섞이지 않는다.)
+\item $6200$보다 큰 것을 뺀다: 천의 자리가 $8$인 것 $1$개, $7$인 것 $3$개. 천의 자리가 $6$이면 나머지 합이 $2$이므로 최대 $6200$.
+\item $165-4=161$.
+\end{flow}
+
+\textbf{사용 개념}\quad 가우스 기호, 십진법 전개, 중복조합(방정식의 음이 아닌 정수해), 여사건식 세기.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 배점의 절반 가까이는 ``$g(n)$은 자릿수의 합''을 \textbf{일반적으로} 보이는 데 있다. 예 하나($5432$)로 끝내지 말고 $n=\sum a_i10^{m-i}$로 놓고 증명할 것.
+\item 앞자리 $0$을 허용해 ``네 자리 수열''로 바꾸는 것이 중복조합으로 가는 다리이다. 이때 각 자리가 $9$ 이하라는 조건이 \textbf{자동으로} 성립함을 한 줄 적어야 감점이 없다.
+\item 범위 $1\le n\le6200$을 처리할 때 ``$6200$보다 큰 것''을 빠짐없이 세는 근거(천의 자리로 분류)를 쓴다. 경계값 $6200$ 자체가 포함됨을 확인.
+\item 구술 질문 예: 합이 $10$이라면? (그때는 $x_i\le9$ 조건 때문에 $(10,0,0,0)$ 꼴 $4$개를 빼야 한다.)
+\end{itemize}
+
+\medskip
+\textbf{적용}\quad $g(n)=\sum_{k\ge1}\left(\left[\frac{n}{10^{k-1}}\right]-10\left[\frac{n}{10^k}\right]\right)$이고, 정리 \ref{thm:aux-2023-01-gauss-p01}에 의해 각 괄호가 자리 숫자 하나이다.
+
+\relconcepts{정의~\ref{def:H}, 정리~\ref{thm:Hsol}, 정리~\ref{thm:aux-2023-01-gauss-p01}}
+
+\redheading{보조 개념}
+\begin{thm}{가우스 기호와 자릿수}{aux-2023-01-gauss-p01}
+$n=a_1a_2\cdots a_m$ (십진법)일 때 $\left[\dfrac{n}{10^k}\right]=a_1a_2\cdots a_{m-k}$ ($k<m$), $k\ge m$이면 $0$이다. 또한 $\left[\dfrac{n}{10^{k-1}}\right]-10\left[\dfrac{n}{10^k}\right]=a_{m-k+1}$ (끝에서 $k$번째 자리 숫자).
+\end{thm}
+\begin{proof}
+$n=10^kq+r$ ($0\le r<10^k$)이면 $\frac{n}{10^k}=q+\frac{r}{10^k}$, $0\le\frac r{10^k}<1$이므로 $[\,n/10^k\,]=q$. 둘째 식은 $q_{k-1}=10q_k+(\text{끝에서 }k\text{번째 숫자})$에서 바로 나온다.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{르장드르 공식과 $f(n)$}
+$f(n)$과 꼴이 같은 식이 소수 $p$에 대한 \textbf{르장드르 공식} $v_p(n!)=\sum_{k\ge1}\left[\frac{n}{p^k}\right]$이다($n!$을 나누는 $p$의 최고 지수). 같은 계산으로
+\[v_p(n!)=\frac{n-s_p(n)}{p-1}\qquad(s_p(n)\text{은 }p\text{진법 자릿수의 합})\]
+이 성립한다. 이 문제의 $g(n)=f(10n)-10f(n)$도 $f(n)=\dfrac{n-s_{10}(n)}{9}$로부터 $g(n)=\dfrac{10n-s(n)}{9}-\dfrac{10n-10s(n)}{9}=s(n)$으로 한 줄에 얻어진다.
+\end{deeper}
+
+\begin{deeper}{상한이 있는 중복조합 — 포함배제}
+각 자리가 $9$ 이하라는 조건이 실제로 걸리는 경우(합 $r\ge10$)에는 포함배제로
+\[\#\{x_1+\cdots+x_4=r,\ 0\le x_i\le9\}=\sum_{j\ge0}(-1)^j\C4j\,\C{r-10j+3}{3}\]
+이다. 예: $r=18$이면 $\C{21}3-4\C{11}3=1330-660=670$.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 5] (30점)}
+$n$의 각 자리 숫자를 $a_1,a_2,\dots,a_m$이라 하자. 즉 $n=a_1\times10^{m-1}+\cdots+a_{m-1}\times10+a_m$.
+$\left[\dfrac{n}{10^k}\right]$은 $n$의 끝 $k$자리를 지운 수이고 $k\ge m$이면 $0$이므로
+\begin{align*}
+f(10n)&=(a_1\cdots a_m)+(a_1\cdots a_{m-1})+\cdots+(a_1a_2)+a_1,\\
+10f(n)&=(a_1\cdots a_{m-1}0)+(a_1\cdots a_{m-2}0)+\cdots+(a_10).
+\end{align*}
+같은 자리의 항끼리 빼면 $(a_1\cdots a_m)-(a_1\cdots a_{m-1}0)=a_m$, $\dots$, $(a_1a_2)-(a_10)=a_2$이고 $a_1$이 남으므로
+\[g(n)=a_1+a_2+\cdots+a_m,\]
+즉 $g(n)$은 $n$의 자릿수의 합이다. \pts{12점}
+
+$0\le n\le 9999$인 정수를 앞자리에 $0$을 허용하여 $n=x_1x_2x_3x_4$로 나타내면 $g(n)=8$인 $n$의 개수는 방정식
+\[x_1+x_2+x_3+x_4=8\quad(x_i\ge0\text{인 정수})\]
+의 해의 개수와 같다. 합이 $8$이므로 $x_i\le 9$는 자동으로 성립하고, $n=0$은 $g=0$이라 포함되지 않는다. 따라서 그 개수는
+\[\Hh48=\C{11}{3}=165.\] \pts{10점}
+
+이 중 $6200$보다 큰 것은 천의 자리가 $8$인 $8000$ ($1$개), 천의 자리가 $7$인 $7100,7010,7001$ ($3$개)뿐이다. 천의 자리가 $6$이면 나머지 세 자리의 합이 $2$이므로 $n\le6200$이고, $5$ 이하이면 당연히 $n<6200$이다. \pts{6점}
+
+따라서 구하는 개수는 $165-4=161$. \pts{2점}
+\end{answer}
+
+\clearpage
+\probhead{4-4}{조건이 있는 중복조합}{2023}{건국대(자연계B) 수시 [문제 2]}\label{sec:2023-p02}
+
+\redheading{기출문제}
+\univhead{건국대학교(자연계B) 수시}
+{중복조합}
+{수학(5문제)}
+{100분}
+
+\textbf{[제시문 2]}
+\begin{jesi}
+(가) 서로 다른 $n$개에서 택하는 조합의 수는 $\C nr=\dfrac{n!}{r!\,(n-r)!}$이고 중복조합의 수는 $\Hh nr=\C{n+r-1}{r}$이다.
+
+\medskip
+(나) 서로 구별되지 않는 구슬들을 다섯 개의 상자 A, B, C, D, E에 다음 조건을 모두 만족하도록 넣으려 한다.
+\begin{enumerate}[label=(\arabic*),itemsep=0pt,topsep=2pt]
+\item 각 상자에 $1$개 이상의 구슬을 넣는다.
+\item 상자 A와 B에는 각각 홀수 개의 구슬을 넣는다.
+\item 상자 C와 D에는 각각 짝수 개의 구슬을 넣는다.
+\item 상자 E에 넣는 구슬의 개수는 $5$의 배수이다.
+\end{enumerate}
+\end{jesi}
+\textbf{[문제 2]} (나)에서 제시한 방법으로 서로 구별되지 않는 $40$개의 구슬을 상자에 넣는 방법의 수를 구하고 풀이 과정을 쓰시오. [15점]
+\solspace[9cm]
+
+\src{2023 수리논술나침반 XV, 06. 건국대학교(자연계B) 수시. [문제 1], [문제 3]$\sim$[문제 5](미적분)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 구별되지 않는 구슬을 구별되는 상자에 넣는 방법 $=$ 방정식 $x_A+x_B+x_C+x_D+x_E=40$의 해.
+\item 조건을 변수 치환으로 흡수: $x_A=2k_1+1$, $x_B=2k_2+1$, $x_C=2k_3+2$, $x_D=2k_4+2$, $x_E=5t+5$ ($k_i,t\ge0$). (``$1$개 이상''이므로 짝수는 $2$부터, $5$의 배수는 $5$부터.)
+\item 대입하면 $2(k_1+k_2+k_3+k_4)=29-5t$. 좌변이 짝수이므로 $t$는 홀수, $29-5t\ge0$에서 $t=1,3,5$.
+\item 각 $t$에 대해 $k_1+\cdots+k_4=12,\,7,\,2$ $\Rightarrow$ $\Hh4{12}+\Hh47+\Hh42=455+120+10=585$.
+\end{flow}
+
+\textbf{사용 개념}\quad 중복조합, 방정식의 음이 아닌 정수해, 홀짝(패리티)에 의한 경우 나누기.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``구슬은 구별되지 않고 상자는 구별된다''를 명시하고 방정식의 해와 \textbf{일대일 대응}임을 밝히는 문장이 첫 득점 포인트이다.
+\item 치환에서 최솟값을 정확히: 짝수이면서 $1$개 이상 $\Rightarrow$ $2$ 이상, $5$의 배수이면서 $1$개 이상 $\Rightarrow$ $5$ 이상. 이 부분을 틀리면 전체가 틀린다.
+\item $t$의 범위를 \textbf{패리티}와 \textbf{부등식} 두 조건으로 확정하는 과정을 쓴다.
+\item 구술 확장: 생성함수로 검산 가능 — $\left(\dfrac{x}{1-x^2}\right)^2\left(\dfrac{x^2}{1-x^2}\right)^2\dfrac{x^5}{1-x^5}$의 $x^{40}$ 계수.
+\end{itemize}
+
+\medskip
+\textbf{적용}\quad 이 문제는 $d_i$가 $2,2,2,2,5$로 섞여 있으므로, 서로 다른 하나($t$)를 먼저 고정하고 나머지를 중복조합으로 센다.
+
+\relconcepts{정의~\ref{def:H}, 정리~\ref{thm:aux-2023-02-sub-p02}}
+
+\redheading{보조 개념}
+\begin{thm}{조건이 있는 정수해의 개수 — 치환}{aux-2023-02-sub-p02}
+$x_1+\cdots+x_n=r$에서 각 $x_i$가 ``$x_i\equiv c_i\pmod{d_i}$, $x_i\ge m_i$'' 꼴의 조건을 가지면, $x_i=d_iy_i+m_i'$ ($m_i'$은 조건을 만족하는 최솟값, $y_i\ge0$)로 바꾸어
+\[\sum d_iy_i=r-\sum m_i'\]
+의 음이 아닌 정수해를 센다. $d_i$가 모두 같으면($=d$) 해의 개수는 $\Hh n{(r-\sum m_i')/d}$ (나누어떨어질 때), 아니면 $0$이다.\\
+\src{정석 p.54 / 논증 p.38}
+\end{thm}
+\begin{proof}
+$x_i\mapsto y_i=(x_i-m_i')/d_i$는 조건을 만족하는 $x_i$ 전체와 음이 아닌 정수 전체 사이의 일대일 대응이다. 따라서 두 방정식의 해 집합도 일대일 대응한다. $d_i=d$이면 $\sum y_i=(r-\sum m_i')/d$이므로 정리 \ref{thm:Hsol}을 쓴다.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{생성함수로 한 번에 세기}
+상자 하나에 넣을 수 있는 개수의 집합을 거듭제곱으로 적은 급수를 곱하면, $x^{40}$의 계수가 방법의 수이다.
+\[\underbrace{(x+x^3+\cdots)^2}_{\text{A, B}}\underbrace{(x^2+x^4+\cdots)^2}_{\text{C, D}}\underbrace{(x^5+x^{10}+\cdots)}_{\text{E}}=\frac{x^{6}}{(1-x^2)^4}\cdot\frac{x^5}{1-x^5}.\]
+$\dfrac1{(1-x^2)^4}=\sum_k\Hh4k\,x^{2k}$, $\dfrac{x^5}{1-x^5}=\sum_{t\ge0}x^{5t+5}$이므로 $x^{40}$의 계수는 $11+2k+5t=40$인 $(k,t)$에 대한 $\Hh4k$의 합 — 논리 흐름 ③④와 똑같은 계산이 자동으로 나온다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 2] (15점)}
+구슬은 서로 구별되지 않고 상자는 구별되므로, 상자 A, B, C, D, E에 넣는 구슬의 개수를 $x_1,x_2,x_3,x_4,x_5$라 하면 구하는 방법의 수는
+\[x_1+x_2+x_3+x_4+x_5=40\]
+을 만족하고 $x_1,x_2$는 홀수, $x_3,x_4$는 $2$ 이상의 짝수, $x_5$는 $5$ 이상의 $5$의 배수인 정수해의 개수와 같다. \pts{3점}
+
+음이 아닌 정수 $k_1,k_2,k_3,k_4,t$에 대하여
+\[x_1=2k_1+1,\ x_2=2k_2+1,\ x_3=2k_3+2,\ x_4=2k_4+2,\ x_5=5t+5\]
+로 나타낼 수 있고 이 대응은 일대일이다. 대입하면
+\[2(k_1+k_2+k_3+k_4)=29-5t.\] \pts{4점}
+
+좌변은 음이 아닌 짝수이므로 $5t$는 홀수, 즉 $t$는 홀수이고 $29-5t\ge0$에서 $t\le5$. 따라서 $t=1,3,5$. \pts{3점}
+
+$t=1$: $k_1+k_2+k_3+k_4=12$, 해의 개수 $\Hh4{12}=\C{15}{3}=455$.\\
+$t=3$: $k_1+k_2+k_3+k_4=7$, 해의 개수 $\Hh47=\C{10}{3}=120$.\\
+$t=5$: $k_1+k_2+k_3+k_4=2$, 해의 개수 $\Hh42=\C{5}{2}=10$. \pts{4점}
+
+따라서 구하는 방법의 수는 $455+120+10=585$. \pts{1점}
+\end{answer}
+
+\clearpage
+\probhead{4-5}{주사위 합과 중복조합, 순서쌍 세기}{2023}{서울시립대(자연Ⅰ) 수시 [문제1, 3]}\label{sec:2023-p10}
+
+\redheading{기출문제}
+\univhead{서울시립대학교(자연Ⅰ) 수시}
+{중복조합, 조건부확률}
+{수학(4문항, 5문제)}
+{120분}
+
+\textbf{[문제1]} (85점)\\
+시립이는 아래와 같은 규칙으로 주사위를 반복해 던져서 나오는 눈의 수만큼 주머니에 공을 넣는 게임을 한다. 게임을 시작할 때 주머니에 있는 공의 개수는 $0$이다.
+\begin{jesi}
+(1) 주머니에 있는 공의 개수가 $5$ 이하이면 시립이는 주사위를 새로 던져서 나오는 눈의 수만큼 공을 넣는다.\\
+(2) 주머니에 있는 공의 개수가 $6$ 이상이면 시립이는 주사위를 던지는 것을 멈추고 게임을 끝낸다.
+\end{jesi}
+(a) 게임이 끝났을 때 주머니에 있는 공의 개수가 $6$일 확률 $\dfrac qp$를 구하여라. (단, $p$와 $q$는 서로소인 자연수이다.) (45점)
+\solspace[6cm]
+
+(b) 시립이는 주사위를 $4$번 던져서 게임이 끝났을 때 주머니에 있는 공의 개수가 $6$일 확률 $\dfrac sr$를 구하여라. (단, $r$와 $s$는 서로소인 자연수이다.) (40점)
+\solspace[6.5cm]
+
+\textbf{[문제3]} (105점)\\
+다음을 만족시키는 서로 다른 세 자연수 $a$, $b$, $c$의 모든 순서쌍 $(a,b,c)$의 개수를 구하여라.
+\[\log_2(a+4b)+2\log_2c-\log_23=100\]
+\solspace[9cm]
+
+\src{2023 수리논술나침반 XV, 23. 서울시립대학교(자연Ⅰ) 수시. [문제2](정적분), [문제4](타원·쌍곡선)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름 — [문제1] (a)}
+\begin{flow}
+\item 공의 수는 매번 $1$ 이상 늘어나므로 ``끝날 때 $6$개'' $\iff$ 어떤 $k$번째 던지기에서 누적합이 \textbf{정확히 $6$}.
+\item $k$번 던져 합이 $6$인 눈의 열 $=$ $a_1+\cdots+a_k=6$의 자연수해 $=\Hh k{6-k}=\C5{k-1}$ (각 $a_i\le6$은 자동).
+\item 서로 다른 $k$는 배반: $\displaystyle\sum_{k=1}^6\frac{\C5{k-1}}{6^k}=\frac16\left(1+\frac16\right)^5=\frac{7^5}{6^6}$ (이항정리).
+\end{flow}
+\textbf{논리 흐름 — [문제1] (b)}
+\begin{flow}
+\item ``$4$번 던져서 게임이 끝났을 때''는 \textbf{조건}: $B=$\{정확히 $4$번째에 끝남\}, $A=$\{끝났을 때 $6$개\}.
+\item $B$: $3$번 던진 합 $n\in\{3,4,5\}$이고 $4$번째 눈이 $6-n$ 이상. $\Prob(\text{합}=n)=\C{n-1}{2}/6^3$.
+\item $\Prob(B)=\frac{1\cdot4+3\cdot5+6\cdot6}{6^4}=\frac{55}{6^4}$, $\Prob(A\cap B)=\frac{\Hh42}{6^4}=\frac{10}{6^4}$ $\Rightarrow$ $\dfrac{2}{11}$.
+\end{flow}
+\textbf{논리 흐름 — [문제3]}
+\begin{flow}
+\item 로그 정리: $(a+4b)c^2=3\cdot2^{100}$ $\cdots$①. $c^2\mid3\cdot2^{100}$이므로 $c=2^r$ $(0\le r\le 50)$.
+\item $M_r=3\cdot2^{100-2r}=a+4b$의 자연수해 $(a,b)$ 개수 $=\left\lfloor\frac{M_r-1}{4}\right\rfloor=3\cdot2^{98-2r}-1$ ($r\le49$), $r=50$이면 $0$.
+\item 전체: $\sum_{r=0}^{49}(3\cdot4^{49-r}-1)=(4^{50}-1)-50=2^{100}-51$.
+\item ``서로 다른'' 처리: $a=b$는 $5\mid$ 좌변이라 불가, $a=c$는 $r=2,\dots,33$의 $32$개, $b=c$는 $r=0,\dots,33$의 $34$개(겹침 없음).
+\item $2^{100}-51-32-34=2^{100}-117$.
+\end{flow}
+
+\textbf{사용 개념}\quad 중복조합(자연수해), 이항정리, 조건부확률, 배반사건의 덧셈, 로그의 성질, 소인수분해, 포함배제.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item {}[문제1](a) ``눈의 수가 $6$ 이하''라는 상한은 합이 $6$이므로 자동으로 만족된다는 점, ``$6$ 이상이 되는 순간 멈춘다''는 규칙과 누적합이 \textbf{증가}한다는 점을 밝힌다.
+\item 합 $\sum\C5{k-1}6^{-k}$를 \textbf{이항정리로 닫는} 것이 계산의 핵심.
+\item (b) 문장 ``$4$번 던져서 게임이 끝났을 때''를 조건부확률로 읽는 것이 출제 의도(대학 답안). $\Prob(A\cap B)=\frac{10}{1296}$에서 멈추면 감점.
+\item {}[문제3] 확통 관점의 포인트는 \textbf{전체에서 같은 것이 있는 경우를 빼는 포함배제}. 세 경우 $a=b$, $b=c$, $c=a$가 서로 겹치지 않음(세 개가 모두 같은 경우가 없음)을 확인해야 단순 뺄셈이 정당하다.
+\item $a=c$에서 $b=3\cdot2^{98-2r}-2^{r-2}$가 자연수가 될 조건($r\ge2$, $r\le33$)을 \textbf{두 쪽 모두} 확인할 것.
+\end{itemize}
+
+\medskip
+\textbf{적용}\quad [문제3]에서 $A=\{a=b\}$, $B=\{b=c\}$, $C=\{c=a\}$이면 두 개 이상의 교집합은 모두 $\{a=b=c\}\subset A=\varnothing$이므로 $|A\cup B\cup C|=0+34+32$.
+
+\relconcepts{정리~\ref{thm:Nsol}, 정리~5.1, 정의~7.1, 정리~1.5}
+
+\redheading{더 알아보기}
+\begin{deeper}{재생 과정 — 합이 정확히 $n$에 닿을 확률}
+주사위 누적합이 정확히 $n$에 닿을 확률을 $u_n$이라 하면 $u_0=1$, $u_n=\frac16(u_{n-1}+\cdots+u_{n-6})$ ($u_{<0}=0$)이다. $n\le6$에서 $u_n=\frac16\left(\frac76\right)^{n-1}$ (문제 (a)는 $u_6=\frac{7^5}{6^6}\approx0.3602$). 그리고 \textbf{재생 정리}에 의해
+\[\lim_{n\to\infty}u_n=\frac{1}{\E(\text{눈})}=\frac{1}{3.5}=\frac27\approx0.2857.\]
+직관: 평균 $3.5$칸씩 뛰므로 긴 구간에서 대략 $3.5$칸에 한 번 착지한다.
+\end{deeper}
+
+\begin{deeper}{$a+4b=M$의 자연수해 — 가우스 기호}
+$a+4b=M$의 자연수해의 개수는 $b=1,2,\dots$에 대해 $a=M-4b\ge1$인 것, 즉 $\left\lfloor\frac{M-1}{4}\right\rfloor$개이다. 일반적으로 $px+qy=M$ ($\gcd(p,q)=1$)의 자연수해의 개수는 $\frac{M}{pq}$와 $1$ 이하로 차이 나며(포포비치 공식), 실바스터의 ``동전 문제'' $pq-p-q$와도 연결된다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제1] (a) (45점)}
+매번 공은 $1$개 이상 늘어나므로 공의 개수는 증가하고, 처음으로 $6$ 이상이 될 때 게임이 끝난다. 따라서 끝났을 때 공이 $6$개인 사건은 어떤 $k$ ($1\le k\le6$)에 대하여 $k$번 던진 눈의 합이 정확히 $6$인 사건들의 합사건이고, 이들은 서로 배반이다. \pts{10점}
+
+$k$번 던진 눈의 합이 $6$인 경우의 수는 $a_1+\cdots+a_k=6$의 자연수해의 개수(각 $a_i\le6$은 자동)이고, $a_i=z_i+1$로 두면 $z_1+\cdots+z_k=6-k$의 음이 아닌 정수해의 개수 $\Hh k{6-k}=\C5{6-k}=\C5{k-1}$이다. \pts{15점}
+
+따라서 구하는 확률은 이항정리에 의해
+\[\sum_{k=1}^6\frac{\C5{k-1}}{6^k}=\frac16\sum_{j=0}^5\C5j\left(\frac16\right)^j=\frac16\left(1+\frac16\right)^5=\frac{7^5}{6^6}=\frac{16807}{46656}.\]
+$7^5$와 $6^6$은 서로소이므로 $\dfrac qp=\dfrac{16807}{46656}$. \pts{20점}
+\end{answer}
+
+\begin{answer}{[문제1] (b) (40점)}
+공이 $6$개로 끝나는 사건을 $A$, 주사위를 정확히 $4$번 던지고 끝나는 사건을 $B$라 하면 구하는 확률은 $\Prob(A\mid B)$이다. \pts{8점}
+
+$B$는 $3$번 던진 합 $n$이 $5$ 이하이고 $4$번째에 $6$ 이상이 되는 사건이다. $3$번의 합은 $3$ 이상이므로 $n=3,4,5$이고, 합이 $n$일 확률은 $\dfrac{\Hh3{n-3}}{6^3}=\dfrac{\C{n-1}2}{6^3}$, 그때 $4$번째 눈이 $6-n$ 이상일 확률은 $\dfrac{n+1}6$이다. 따라서
+\[\Prob(B)=\frac{\C22\cdot4+\C32\cdot5+\C42\cdot6}{6^4}=\frac{55}{6^4}.\] \pts{16점}
+
+$A\cap B$는 $4$번 던진 합이 정확히 $6$인 사건이므로 $\Prob(A\cap B)=\dfrac{\Hh42}{6^4}=\dfrac{10}{6^4}$. \pts{8점}
+
+따라서 $\Prob(A\mid B)=\dfrac{10}{55}=\dfrac2{11}$. \pts{8점}
+\end{answer}
+
+\begin{answer}{[문제3] (105점)}
+진수 조건에서 $a,b,c>0$이고 주어진 식은 $\log_2\dfrac{(a+4b)c^2}{3}=100$, 즉
+\[(a+4b)c^2=3\cdot2^{100}\qquad\cdots\text{①}\] \pts{10점}
+
+$c^2$이 $3\cdot2^{100}$의 약수이고 $3$은 제곱 인수가 될 수 없으므로 $c=2^r$ ($0\le r\le50$). 이때 $a+4b=3\cdot2^{100-2r}$이고 자연수 $b$에 대해 $a=3\cdot2^{100-2r}-4b\ge1$이어야 한다. $r\le49$이면 $b=1,2,\dots,3\cdot2^{98-2r}-1$로 $3\cdot2^{98-2r}-1$개, $r=50$이면 $a+4b=3$이라 해가 없다. 따라서 ①의 자연수해는
+\[\sum_{r=0}^{49}\left(3\cdot4^{49-r}-1\right)=3\cdot\frac{4^{50}-1}{3}-50=2^{100}-51\text{개}.\] \pts{35점}
+
+이 중 $a,b,c$가 서로 다르지 않은 것을 뺀다.\\
+(ⅰ) $a=b$: ①의 좌변이 $5a\cdot c^2$로 $5$의 배수이지만 우변은 아니므로 없다. 따라서 $a=b=c$인 경우도 없고, 아래 (ⅱ), (ⅲ)은 서로 겹치지 않는다.\\
+(ⅱ) $a=c=2^r$: $b=3\cdot2^{98-2r}-2^{r-2}$이 자연수 $\iff$ $r\ge2$이고 $3\cdot2^{100-3r}>1$, 즉 $2\le r\le33$. $32$개.\\
+(ⅲ) $b=c=2^r$: $a=3\cdot2^{100-2r}-2^{r+2}$이 자연수 $\iff$ $3\cdot2^{98-3r}>1$, 즉 $0\le r\le33$. $34$개. \pts{50점}
+
+따라서 구하는 순서쌍의 개수는 $2^{100}-51-32-34=2^{100}-117$. \pts{10점}
+\end{answer}
+
+\clearpage
+\probhead{4-6}{묶어서 세기와 칸막이 배치}{2024}{건국대(자연계B) 수시 [문제 2]}\label{sec:2024-p02}
+
+\redheading{기출문제}
+\univhead{건국대학교(자연계B) 수시}
+{중복조합}
+{수학, 수학Ⅰ, 수학Ⅱ, 미적분, 확률과 통계, 기하 (4문항, 4문제)}
+{100분}
+
+\begin{jesi}
+\textbf{[제시문 2]} 제시문을 읽고 문제에 답하시오. (20점)
+
+(가) $n$개 중에서 서로 같은 것이 각각 $p$개, $q$개, $\cdots$, $r$개씩 있을 때, $n$개를 일렬로 나열하는 순열의 수는
+\[\frac{n!}{p!\times q!\times\cdots\times r!}\quad(\text{단, }p+q+\cdots+r=n)\]
+
+(나) [조건 1] 또는 [조건 2]를 만족하도록 문자 A $3$개, B $5$개, C $3$개로 이루어진 $11$개의 문자 A, A, A, B, B, B, B, B, C, C, C를 왼쪽부터 일렬로 나열하자.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]
+\item[] [조건 1] 문자 C 바로 다음에는 항상 문자 B가 이웃하여 나온다.\\
+예를 들어, ACBBCBCBABA는 [조건 1]을 만족하고, ACBBCBCABBA는 [조건 1]을 만족하지 않는다.
+\item[] [조건 2] 문자 A 바로 다음에는 문자 B가 이웃하여 나오지 않는다.\\
+예를 들어, BACBACBBCBA는 [조건 2]를 만족하고, BACBACABBCB는 [조건 2]를 만족하지 않는다.
+\end{itemize}
+\end{jesi}
+
+\textbf{[문제 2]} 다음 물음에 답하시오. [20점]
+
+(1) (나)에서 [조건 1]을 만족하도록 나열하는 방법의 수를 구하고 풀이 과정을 쓰시오.
+\solspace[6.5cm]
+
+(2) (나)에서 [조건 2]를 만족하도록 나열하는 방법의 수를 구하고 풀이 과정을 쓰시오.
+\solspace[7.5cm]
+
+\src{2024 수리논술나침반 XVI, 05. 건국대학교(자연계B) 수시. [문제 1], [문제 3], [문제 4](넓이·미분·거리)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름} — (1)
+\begin{flow}
+\item C 바로 뒤에 반드시 B $\Rightarrow$ 각 C는 B 하나와 짝지어 CB 덩어리가 된다. C가 맨 끝에 오는 배열은 자동으로 제외된다.
+\item 반대로 A $3$개, CB $3$개, B $2$개의 임의의 나열은 조건을 만족하는 배열 하나를 준다(일대일 대응).
+\item $\dfrac{8!}{3!\,3!\,2!}=560$.
+\end{flow}
+\textbf{논리 흐름} — (2)
+\begin{flow}
+\item B를 빼고 A, C $6$개를 먼저 나열: $\dfrac{6!}{3!\,3!}=20$.
+\item B가 들어갈 틈은 $7$개(양 끝 포함). 그중 각 A의 바로 뒤 틈 $3$개는 금지 $\Rightarrow$ 허용 틈은 항상 $4$개.
+\item 허용 틈 $4$개에 B $5$개를 중복 허용하여 배분: $x_1+x_2+x_3+x_4=5$의 음이 아닌 정수해 $\Hh45=\C85=56$.
+\item $20\times56=1120$.
+\end{flow}
+
+\textbf{사용 개념}\quad 같은 것이 있는 순열, 묶어서 세기(일대일 대응), 중복조합(칸막이), 곱의 법칙.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (1)에서 ``CB 묶음 나열 $\leftrightarrow$ 조건 1을 만족하는 배열''이 \textbf{일대일 대응}임을 한 줄로 말해야 한다. 특히 맨 끝 문자가 C인 경우가 빠짐없이 제외됨을 언급하면 좋다.
+\item (2)에서 ``금지 틈이 항상 $3$개''인 근거: A $3$개 각각의 바로 뒤 틈은 서로 다르다(A가 맨 끝이어도 그 뒤 틈 하나). 대학 답안은 특정 배열 하나(ACACCA)를 예로 들었는데, \textbf{모든 배열에서 성립}함을 쓰는 것이 더 완전하다.
+\item 구술 질문 예: ``A 바로 다음에 B가 오지 않는다''를 여사건(AB 묶음 포함배제)으로 풀면? $k$개의 AB를 묶는 포함배제로도 $1120$이 나온다.
+\end{itemize}
+
+\relconcepts{정리~2.1, 정의~\ref{def:H}, 정리~\ref{thm:aux-2024-02-gap-p02}}
+
+\redheading{보조 개념}
+\begin{thm}{같은 물건을 틈에 나누어 넣기}{aux-2024-02-gap-p02}
+같은 물건 $r$개를 서로 다른 $n$개의 틈에 (빈 틈 허용) 넣는 방법의 수는 $x_1+\cdots+x_n=r$ ($x_i\ge0$)의 해의 개수 $\Hh nr$이다.\\
+\src{정석 p.54 / 논증 p.38}
+\end{thm}
+\begin{proof}
+$r$개의 $\circ$와 $n-1$개의 칸막이 $|$를 일렬로 나열하면 칸막이 사이의 $\circ$의 개수가 $(x_1,\dots,x_n)$을 정한다. 이 나열의 수는 $\C{n+r-1}{r}$.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{포함배제로 검산하기 — (2)}
+A 바로 뒤에 B가 오는 곳을 ``AB 쌍''이라 하자. AB 쌍 $k$개를 표시한 배열의 수 $N_k$는 AB $k$개, A $3-k$개, B $5-k$개, C $3$개를 나열하는 수이다.
+\[N_k=\frac{(11-k)!}{k!\,(3-k)!\,(5-k)!\,3!}:\quad N_0=9240,\ N_1=12600,\ N_2=5040,\ N_3=560.\]
+AB 쌍이 정확히 $j$개인 배열은 $N_k$에서 $\C jk$번 세어지므로, 포함배제 원리에 의해 AB 쌍이 하나도 없는 배열의 수는
+\[N_0-N_1+N_2-N_3=9240-12600+5040-560=1120.\]
+\end{deeper}
+
+\begin{deeper}{일대일 대응과 ``묶음''의 일반화}
+``문자 X 뒤에 항상 Y''는 XY를 하나의 문자로 바꾸는 전단사이다. 일반적으로 X가 $a$개, Y가 $b\ge a$개이면 XY $a$개, Y $b-a$개와 나머지 문자의 나열로 바뀐다. 이런 ``묶음 전단사''는 카탈랑 수, 괄호 배열 등 조합론 곳곳에서 쓰인다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 2] (20점, 소문항 배점은 가정)}
+\textbf{(1)} [조건 1]에 의해 각 C의 바로 다음에는 B가 오므로 C와 그 뒤의 B를 묶어 하나의 문자 (CB)로 본다. 그러면 [조건 1]을 만족하는 나열은 A $3$개, (CB) $3$개, B $2$개의 $8$개 문자를 나열하는 것과 일대일로 대응한다. (C가 맨 끝에 오는 나열은 조건을 만족하지 않으므로 자동으로 제외된다.) \pts{5점}
+
+따라서 구하는 방법의 수는 $\dfrac{8!}{3!\times3!\times2!}=560$. \pts{3점}
+
+\medskip
+\textbf{(2)} 먼저 A $3$개와 C $3$개를 일렬로 나열하는 방법의 수는 $\dfrac{6!}{3!\times3!}=20$. \pts{3점}
+
+이 $6$개 문자의 사이와 양 끝에는 $7$개의 틈이 있고, B는 이 틈에 들어간다. [조건 2]에 의해 각 A의 바로 다음 틈에는 B가 들어갈 수 없다. A의 바로 다음 틈은 A마다 서로 다르므로 금지되는 틈은 정확히 $3$개이고, B가 들어갈 수 있는 틈은 어느 나열에서나 $4$개이다. \pts{4점}
+
+이 $4$개의 틈에 들어가는 B의 개수를 $x_1,x_2,x_3,x_4$라 하면 $x_1+x_2+x_3+x_4=5$ ($x_i\ge0$)이므로 그 방법의 수는
+\[\Hh45=\C85=56.\] \pts{3점}
+
+따라서 구하는 방법의 수는 $20\times56=1120$. \pts{2점}
+\end{answer}
+
+\clearpage
+\probhead{4-7}{동전 던지기의 연속 조건과 중복조합}{2024}{경희대(자연계) 수시 [논제 Ⅱ]}\label{sec:2024-p04}
+
+\redheading{기출문제}
+\univhead{경희대학교(자연계) 수시}
+{조합, 중복조합}
+{수학 (3문항, 6문제)}
+{120분}
+
+다음 제시문을 읽고 논제에 답하시오. (100점)
+\begin{jesi}
+(다) 서로 다른 $n$개에서 $r$ ($0<r\le n$)개를 택하는 조합의 수는
+\[\C nr=\frac{{}_n\mathrm P_r}{r!}=\frac{n!}{r!\,(n-r)!}\]
+(라) 서로 다른 $n$개에서 $r$개를 택하는 중복조합의 수는
+\[\Hh nr=\C{n+r-1}{r}\]
+\end{jesi}
+
+\textbf{[논제 Ⅱ]} 동전 한 개를 반복하여 $19$번 던졌을 때, 앞면이 $16$번, 뒷면이 $3$번 나왔다고 한다. 다음 물음에 답하시오.
+
+(1) 뒷면이 연속해서 나오지 않는 경우의 수를 구하고, 그 근거를 논술하시오. (12점)
+\solspace[6cm]
+
+(2) 앞면은 항상 두 번 이상 연속해서 나오고 뒷면은 연속해서 나오지 않는 경우의 수를 구하고, 그 근거를 논술하시오. (21점)
+\solspace[8.5cm]
+
+\src{2024 수리논술나침반 XVI, 10. 경희대학교(자연계) 수시. 제시문 (가), (나), (마), (바)와 논제 Ⅰ, Ⅲ(쌍곡선·등비급수·공간도형)은 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름} — (1)
+\begin{flow}
+\item 앞면(H) $16$개를 먼저 일렬로 놓으면 틈(양 끝 포함)이 $17$개 생긴다.
+\item 뒷면(T)이 이웃하지 않으려면 서로 다른 틈에 하나씩 $\Rightarrow$ $\C{17}{3}=680$.
+\end{flow}
+\textbf{논리 흐름} — (2)
+\begin{flow}
+\item T $3$개를 기준으로 H를 네 덩어리로 나눈다: $x_1\,\mathrm T\,x_2\,\mathrm T\,x_3\,\mathrm T\,x_4$, $x_1+x_2+x_3+x_4=16$.
+\item T가 연속하지 않음 $\Leftrightarrow$ $x_2,x_3\ge1$. 앞면이 나오는 덩어리는 항상 $2$개 이상 $\Rightarrow$ $x_2,x_3\ge2$, 그리고 $x_1,x_4\in\{0\}\cup\{2,3,\dots\}$.
+\item $x_1,x_4$가 $0$인지에 따라 네 경우로 나누고, 각각 $y_i=x_i-2$로 바꾸어 중복조합.
+\item $66+66+13+165=310$.
+\end{flow}
+
+\textbf{사용 개념}\quad 조합(틈에 넣기), 중복조합(방정식의 정수해), 경우 나누기(합의 법칙).
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (2)의 핵심은 조건을 $x_i$에 관한 조건으로 \textbf{정확히} 번역하는 것이다. ``$x_1=1$''이 허용되지 않는 이유(맨 앞의 H 한 개가 혼자 끊긴다)를 꼭 쓴다.
+\item 네 경우가 서로 배반이고 모든 경우를 덮는다는 것을 표로 보이면 좋다: $x_1\in\{0,\ge2\}$, $x_4\in\{0,\ge2\}$의 $2\times2$.
+\item 각 경우의 변환 $y_i=x_i-2$ 후의 합(예: $16-6=10$)을 틀리지 않게. $\Hh3{10}=\C{12}{2}=66$, $\Hh2{12}=13$, $\Hh48=\C{11}3=165$.
+\item 구술 질문 예: ``앞면이 항상 $3$번 이상 연속''이면? 같은 방법으로 $y_i=x_i-3$.
+\end{itemize}
+
+\relconcepts{정의~3.1, 정리~\ref{thm:nonadj}, 정리~\ref{thm:Nsol}}
+
+\redheading{더 알아보기}
+\begin{deeper}{런(run)과 합성(composition)}
+연속해서 같은 결과가 나오는 덩어리를 \textbf{런}이라 한다. 자연수 $N$을 순서 있게 $k$개의 양의 정수의 합으로 나타내는 것을 \textbf{합성}이라 하며 그 수는 $\C{N-1}{k-1}$이다. 이 문제의 (2)는 ``H의 런 길이가 모두 $2$ 이상''이라는 제한된 합성을 세는 것이다. 각 부분이 $2$ 이상인 $N$의 $k$-합성의 수는 $\C{N-k-1}{k-1}$이다.
+\end{deeper}
+
+\begin{deeper}{생성함수로 한 번에 세기}
+H 덩어리 하나의 생성함수는 ``$2$개 이상'': $x^2+x^3+\cdots=\dfrac{x^2}{1-x}$, 양 끝 덩어리는 ``$0$개 또는 $2$개 이상'': $1+\dfrac{x^2}{1-x}$. 따라서 구하는 수는
+\[[x^{16}]\left(1+\frac{x^2}{1-x}\right)^2\left(\frac{x^2}{1-x}\right)^2\]
+이고, 전개하면 네 항이 바로 네 경우($66,66,13,165$)에 대응한다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[논제 Ⅱ] (33점)}
+앞면을 H, 뒷면을 T라 하자.
+
+\textbf{(1)} H $16$개를 먼저 일렬로 놓으면 첫 번째 H의 앞, 이웃한 두 H의 사이, 마지막 H의 뒤에 모두 $17$개의 틈이 생긴다.
+\[\circ\,\mathrm H\,\circ\,\mathrm H\,\circ\cdots\circ\,\mathrm H\,\circ\]
+T가 연속해서 나오지 않으려면 T $3$개가 서로 다른 틈에 하나씩 들어가야 한다. \pts{6점}
+
+따라서 구하는 경우의 수는 $\C{17}{3}=680$. \pts{6점}
+
+\medskip
+\textbf{(2)} 첫 번째 T 앞의 H의 개수를 $x_1$, 첫 번째와 두 번째 T 사이의 H의 개수를 $x_2$, 두 번째와 세 번째 T 사이를 $x_3$, 세 번째 T 뒤를 $x_4$라 하면
+\[x_1+x_2+x_3+x_4=16\quad(x_i\ge0).\]
+T가 연속하지 않으려면 $x_2,x_3\ge1$이고, H가 나올 때는 항상 두 번 이상 연속하므로 $x_2,x_3\ge2$이며, $x_1,x_4$는 $0$이거나 $2$ 이상이다. \pts{6점}
+
+다음 네 경우는 서로 배반이고 모든 경우를 포함한다.
+
+(ⅰ) $x_1=0$, $x_2,x_3,x_4\ge2$: $x_i=y_i+2$로 놓으면 $y_2+y_3+y_4=10$ ($y_i\ge0$)이므로 $\Hh3{10}=\C{12}{10}=66$.
+
+(ⅱ) $x_4=0$, $x_1,x_2,x_3\ge2$: (ⅰ)과 같은 방법으로 $66$.
+
+(ⅲ) $x_1=x_4=0$, $x_2,x_3\ge2$: $y_2+y_3=12$이므로 $\Hh2{12}=\C{13}{12}=13$.
+
+(ⅳ) $x_1,x_2,x_3,x_4\ge2$: $y_1+y_2+y_3+y_4=8$이므로 $\Hh48=\C{11}{8}=165$. \pts{12점}
+
+따라서 구하는 경우의 수는 $66+66+13+165=310$. \pts{3점}
+\end{answer}
+
+\clearpage
+\probhead{4-8}{증가함수의 개수와 조건부확률}{2024}{서강대(자연 1차) 수시 [문항 1]}\label{sec:2024-p08}
+
+\redheading{기출문제}
+\univhead{서강대학교(자연계열 1차) 수시}
+{조건부확률}
+{수학 (2문항, 8문제)}
+{100분}
+
+\begin{jesi}
+[문항 1]\quad[제시문]\par
+[가] 함수 $f(x)$가 어떤 구간에 속하는 모든 실수 $x$에서 연속일 때, $f(x)$는 그 구간에서 연속이라고 한다.\par
+[나] 함수 $f(x)$가 어떤 구간에 속하는 모든 실수 $x$에서 미분가능하면 $f(x)$는 그 구간에서 미분가능하다고 한다.\par
+[다] 함수 $f(x)$가 어떤 구간에 속하는 임의의 두 실수 $x_1$, $x_2$에 대하여 $x_1<x_2$일 때, $f(x_1)<f(x_2)$이면 그 구간에서 증가한다고 한다.\par
+[라] 사건 $A$가 일어났을 때의 사건 $B$의 조건부확률은 $\Prob(B\,|\,A)=\dfrac{\Prob(A\cap B)}{\Prob(A)}$이다. (단, $\Prob(A)>0$)
+\end{jesi}
+
+자연수 $n$에 대하여 $a$, $b$, $c$, $d$는 각각 $-n$보다 크거나 같고 $n$보다 작거나 같은 정수이다. $-1\le x\le1$에서 $f(x)$를 다음과 같이 정의하자.
+\[f(x)=\begin{cases}x&(-1\le x<0)\\ d&(x=0)\\ \dfrac a2x^2+bx+c&(0<x\le1)\end{cases}\]
+
+\textbf{[1-1]} $f(x)$가 닫힌구간 $[-1,1]$에서 증가하는 함수가 되도록 하는 순서쌍 $(a,b)$와 $(c,d)$의 개수를 각각 구하시오.
+\solspace[6cm]
+
+\textbf{[1-2]} $f(x)$가 닫힌구간 $[-1,1]$에서 증가하는 연속함수이고 열린구간 $(-1,1)$에서 미분가능한 함수라 하자. $\int_{-1}^{1}f(x)\,dx\le1$을 만족하는 순서쌍 $(a,b)$와 $(c,d)$의 개수를 각각 구하시오.
+\solspace[5cm]
+
+자연수 $n$에 대하여 $-n$부터 $n$까지 서로 다른 정수가 적힌 $2n+1$장의 카드가 주머니에 들어 있다. 주머니에서 임의로 한 장을 뽑아 수를 확인하고 주머니에 다시 넣는다. 이 시행을 $4$번 반복하여 나온 수를 차례로 위에 정의된 함수 $f(x)$의 $a$, $b$, $c$, $d$라 하자. 문항 [1-3]과 [1-4]에 답하시오.
+
+\textbf{[1-3]} 위 시행으로부터 얻어진 함수 $f(x)$가 닫힌구간 $[-1,1]$에서 연속일 때, $f(x)$가 증가하는 함수일 확률을 구하시오.
+\solspace[4cm]
+
+\textbf{[1-4]} 위 시행으로부터 얻어진 함수 $f(x)$가 닫힌구간 $[-1,1]$에서 증가할 때, $f(x)$가 열린구간 $(-1,1)$에서 미분가능한 함수일 확률을 구하시오.
+\solspace[4cm]
+
+\src{2024 수리논술나침반 XVI, 17. 서강대학교(자연계열 1차) 수시. [문항 2](속도·극한·그래프·직사각형의 넓이)는 생략. 소문항 배점 비공개. 대학 답안 [1-2]의 ``$a\ge6$''은 ``$a\le6$''의 오타}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름} — [1-1]
+\begin{flow}
+\item 세 조각으로 나누어 증가 조건을 따진다. $[-1,0)$에서는 $f(x)=x$로 증가.
+\item 이음매 $x=0$: 왼쪽 값들($x<0$)보다 $d$가 커야 하고($d\ge0$), 오른쪽 값들보다 작아야 한다($d\le\lim_{x\to0+}f(x)=c$). $\Rightarrow$ $0\le d\le c\le n$: $\Hh{n+1}{2}=\dfrac{(n+1)(n+2)}2$개.
+\item $(0,1]$에서 $g(x)=\frac a2x^2+bx+c$가 증가 $\Leftrightarrow$ $g'(x)=ax+b\ge0$ (등호는 고립점에서만). $a=0$: $b>0$ ($n$개). $a>0$: $b\ge0$ ($n(n+1)$개). $a<0$: $g'(1)=a+b\ge0$, 즉 $-a\le b\le n$ ($\frac{n(n+1)}2$개).
+\item $(a,b)$의 개수 $=\dfrac{n(3n+5)}{2}$.
+\end{flow}
+\textbf{논리 흐름} — [1-2]
+\begin{flow}
+\item 연속 $\Rightarrow c=d=0$. 미분가능 $\Rightarrow$ 좌미분계수 $1$ = 우미분계수 $b$ $\Rightarrow b=1$.
+\item 증가: [1-1]에서 $b=1$이면 $a\ge-1$.
+\item 적분: $-\frac12+\left(\frac a6+\frac12\right)=\frac a6\le1\Rightarrow a\le6$.
+\item $(c,d)$: $1$개. $(a,b)$: $-1\le a\le\min(n,6)$이므로 $n\le5$이면 $n+2$개, $n\ge6$이면 $8$개.
+\end{flow}
+\textbf{논리 흐름} — [1-3], [1-4]
+\begin{flow}
+\item 표본공간 $(2n+1)^4$, 모두 같은 확률. 조건부확률 $=$ 개수의 비.
+\item [1-3]: 연속 $\Leftrightarrow c=d=0$: $(2n+1)^2$개. 그중 증가: $\frac{n(3n+5)}2$개. 확률 $\dfrac{n(3n+5)}{2(2n+1)^2}$.
+\item [1-4]: 증가: $\frac{n(3n+5)}{2}\cdot\frac{(n+1)(n+2)}{2}$개. 그중 미분가능: $c=d=0$, $b=1$, $-1\le a\le n$으로 $n+2$개. 확률 $\dfrac{4}{n(n+1)(3n+5)}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 증가함수의 정의, 연속·미분가능성, 중복조합, 수학적 확률, 조건부확률(축소된 표본공간).
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 이 문제의 ``증가''는 제시문 [다]의 \textbf{순증가}이다. $g'(x)\ge0$이고 $g'=0$인 점이 고립되어 있으면 순증가라는 사실(예: $a<0$, $a+b=0$이면 $g'(1)=0$이지만 증가)을 짚어야 한다. 반대로 $a=b=0$이면 상수함수이므로 제외.
+\item 이음매 조건 ``$0\le d\le c$''에서 $d=0$이나 $d=c$가 허용되는 이유: $x<0$이면 $f(x)=x<0\le d$, $x>0$이면 $g(x)>c\ge d$ ($g$가 순증가)이기 때문이다. 경계를 정확히 다루는 것이 감점 포인트.
+\item 대학 답안 [1-2]에는 ``$a\ge6$''이라고 적혀 있으나 $\frac a6\le1$에서 나오는 것은 $a\le6$이다. 결론($n\ge6$이면 $-1\le a\le6$)은 맞으므로 오타이다.
+\item [1-3], [1-4]는 ``조건부확률 $=$ 축소된 표본공간에서의 비율''이 성립하는 이유(모든 근원사건이 같은 확률)를 한 줄 쓴다.
+\end{itemize}
+
+\relconcepts{정의~7.1, 정의~6.1, 정리~\ref{thm:incfun}}
+
+\redheading{더 알아보기}
+\begin{deeper}{점근적 확률 — $n\to\infty$이면?}
+[1-3]의 확률 $\dfrac{n(3n+5)}{2(2n+1)^2}\to\dfrac38$. 이는 연속 확률 모델에서 $(a,b)$를 정사각형 $[-1,1]^2$에서 균등하게 뽑았을 때 ``$b\ge0$이고 $a+b\ge0$''인 영역의 넓이 비율 $\frac{1.5}{4}=\frac38$과 같다. 이처럼 격자점 개수의 비는 $n\to\infty$에서 넓이의 비로 수렴한다(리만 합의 원리).
+\end{deeper}
+
+\begin{deeper}{순증가와 도함수}
+미분가능한 $g$가 구간 $I$에서 순증가할 필요충분조건은 ``$g'\ge0$이고, $g'=0$인 점들의 집합이 어떤 구간도 포함하지 않는 것''이다. 이차함수의 도함수는 일차식이므로 $g'=0$인 점은 많아야 하나라서 ``$g'\ge0$이고 $g'\not\equiv0$''과 같다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[1-1]$\sim$[1-4] (배점 비공개, 가정 배점 각 10점)}
+\textbf{[1-1]} $[-1,0)$에서 $f(x)=x$는 증가한다. $x<0$이면 $f(x)=x<f(0)=d$이어야 하므로 $d\ge0$, $0<x$이면 $d<f(x)$이어야 하므로 $d\le\lim_{x\to0+}f(x)=c$이다. 역으로 $0\le d\le c$이고 $(0,1]$에서 $g(x)=\frac a2x^2+bx+c$가 증가하면 $x<0<y$일 때 $f(x)<0\le d\le c<g(y)$이므로 $f$는 $[-1,1]$에서 증가한다. \pts{3점}
+
+$g'(x)=ax+b$이므로 $g$가 $[0,1]$에서 증가할 조건은 다음과 같다.
+\begin{itemize}[leftmargin=14pt,itemsep=0pt,topsep=2pt]
+\item $a=0$: $b>0$이므로 $n$개.
+\item $a>0$: $g'$이 증가하므로 $g'(0)=b\ge0$. $(a,b)$는 $n(n+1)$개.
+\item $a<0$: $g'$이 감소하므로 $g'(1)=a+b\ge0$, 즉 $-a\le b\le n$. $a=-k$ ($1\le k\le n$)일 때 $n-k+1$개이므로 합은 $\frac{n(n+1)}2$개.
+\end{itemize}
+(각 경우 $g'=0$인 점은 많아야 하나이므로 $g$는 순증가한다.) 따라서 $(a,b)$의 개수는 $n+n(n+1)+\frac{n(n+1)}2=\dfrac{n(3n+5)}{2}$이고, $0\le d\le c\le n$인 $(c,d)$의 개수는 $\Hh{n+1}2=\dfrac{(n+1)(n+2)}{2}$이다. \pts{7점}
+
+\medskip
+\textbf{[1-2]} $x=0$에서 연속이려면 $\lim_{x\to0-}f(x)=0$, $f(0)=d$, $\lim_{x\to0+}f(x)=c$가 같아야 하므로 $c=d=0$. $x=0$에서 미분가능하려면 좌미분계수 $1$과 우미분계수 $\lim_{h\to0+}\frac{\frac a2h^2+bh}{h}=b$가 같아야 하므로 $b=1$. 이때 [1-1]에서 증가 조건은 $a\ge-1$. \pts{4점}
+
+$\displaystyle\int_{-1}^1f(x)\,dx=\int_{-1}^0x\,dx+\int_0^1\left(\frac a2x^2+x\right)dx=-\frac12+\frac a6+\frac12=\frac a6\le1$에서 $a\le6$. \pts{3점}
+
+따라서 $(c,d)$의 개수는 $1$이고, $(a,b)$의 개수는 $-1\le a\le\min(n,6)$인 정수 $a$의 개수이므로 $1\le n\le5$이면 $n+2$, $n\ge6$이면 $8$이다. \pts{3점}
+
+\medskip
+\textbf{[1-3]} 근원사건 $(a,b,c,d)$는 $(2n+1)^4$개이고 모두 같은 확률이다. $f$가 연속인 사건은 $c=d=0$이므로 $(2n+1)^2$개, 그중 증가하는 것은 [1-1]에 의해 $\frac{n(3n+5)}2$개 ($c=d=0$은 $0\le d\le c$를 만족). 따라서 구하는 확률은
+\[\frac{n(3n+5)/2}{(2n+1)^2}=\frac{n(3n+5)}{2(2n+1)^2}.\] \pts{10점}
+
+\textbf{[1-4]} $f$가 증가하는 사건은 [1-1]에 의해 $\frac{n(3n+5)}2\cdot\frac{(n+1)(n+2)}2$개. 그중 $(-1,1)$에서 미분가능한 것은 $c=d=0$, $b=1$, $-1\le a\le n$이므로 $n+2$개. 따라서
+\[\frac{n+2}{\frac{n(3n+5)(n+1)(n+2)}{4}}=\frac{4}{n(n+1)(3n+5)}.\] \pts{10점}
+\end{answer}
+
+\clearpage
+\probhead{4-9}{조건을 만족하는 증가함수의 개수}{2024}{서울과기대(자연계) 모의 [1.1]}\label{sec:2024-p10}
+
+\redheading{기출문제}
+\univhead{서울과학기술대학교(자연계) 모의}
+{함수의 개수}
+{수학(3문항, 10문제)}
+{100분}
+
+\textbf{[문제 1]} 다음 물음에 답하시오. (34점)
+
+\textbf{[1.1]} 두 집합 $X=\{1,2,3,4,5,6\}$, $Y=\{2,3,4,5,6,7,8\}$에 대하여 다음 조건을 만족하는 함수 $f:X\to Y$의 개수를 구하시오.
+\begin{jesi}
+(가) $x$가 홀수일 때 $f(x)$는 소수이다.\par
+(나) $x$가 짝수일 때 $f(x)$는 짝수이다.\par
+(다) $x_1<x_2$이면 $f(x_1)<f(x_2)$이다.
+\end{jesi}
+\solspace[9cm]
+
+\src{2024 수리논술나침반 XVI, 19. 서울과학기술대학교(자연계) 모의. 원문의 $Y=\{2,3,4,5,6.7,8\}$은 $6,7$의 오타로 보고 고침. [1.2], [1.3], [문제 2], [문제 3](급수·부피·미분)은 생략. 소문항 배점 비공개}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 조건 (다)에 의해 $f$는 순증가 $\Rightarrow$ $f(1)<f(2)<\cdots<f(6)$으로 $Y$의 $7$개 중 $6$개를 쓴다. 즉 $Y$에서 \textbf{딱 하나}만 빠진다.
+\item (가): $f(1),f(3),f(5)\in\{2,3,5,7\}$, (나): $f(2),f(4),f(6)\in\{2,4,6,8\}$. 홀짝 위치가 번갈아 나오므로 값도 ``소수, 짝수, 소수, 짝수, 소수, 짝수''의 순서.
+\item $Y$의 원소를 크기순으로 보면 $2,3,4,5,6,7,8$. 빠지는 원소 하나를 정했을 때 남은 수열이 위 패턴을 따르는지 확인한다.
+\item $2$를 빼면 $3,4,5,6,7,8$ (가능), $3$을 빼면 $2,4,5,6,7,8$ (가능, $2$는 소수), 다른 수를 빼면 패턴이 깨진다. $\Rightarrow$ $2$개.
+\end{flow}
+
+\textbf{사용 개념}\quad 증가함수와 조합의 대응(증가함수 $\leftrightarrow$ 부분집합), 소수·짝수의 분류, 경우 나누기.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 대학 답안은 $f(1)$의 값($2,3,5,7$)으로 경우를 나누었다. 이때 $f(1)=2$인 경우 $f(2)=4$, $f(3)=5$로 \textbf{정해지는 이유}를 적어야 한다: $f(3)$은 $4$보다 큰 소수이므로 $5$ 또는 $7$인데, $7$이면 $f(5)$가 될 소수가 없다.
+\item ``$2$는 짝수이면서 소수''라는 점이 함정이다. $f(1)=2$가 가능한 것은 (가)만 요구하기 때문이고, 짝수 자리에 $2$가 올 수 없는 것은 증가 조건 때문이다.
+\item 위의 ``하나만 빠진다'' 관찰을 쓰면 경우가 $7$가지로 한정되어 빠짐없이 확인하기 쉽다.
+\end{itemize}
+
+\medskip
+\textbf{적용}\quad 조건 없이 (다)만 있다면 $\C76=7$개이다. 조건 (가), (나)는 이 $7$개 중 $2$개만 남긴다.
+
+\relconcepts{정리~\ref{thm:incfun}}
+
+\redheading{더 알아보기}
+\begin{deeper}{교대 패턴을 가진 부분집합 세기}
+``크기순으로 나열했을 때 종류 A, B가 번갈아 나오는'' 부분집합의 개수 세기는 일반적으로 \textbf{전이 행렬}이나 점화식으로 처리한다. 예를 들어 $Y=\{1,\dots,m\}$, 홀수 자리 값은 홀수, 짝수 자리 값은 짝수인 길이 $r$의 증가수열의 개수는 $a_i$와 $i$의 홀짝이 같도록 하는 증가수열이므로 $b_i=\frac{a_i-i}{2}$로 놓으면 $0\le b_1\le b_2\le\cdots\le b_r\le\lfloor\frac{m-r}{2}\rfloor$가 되어 중복조합 $\Hh{\lfloor (m-r)/2\rfloor+1}{r}$로 셀 수 있다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[1.1] (배점 비공개, 가정 배점 10점)}
+조건 (다)에 의해 $f(1)<f(2)<\cdots<f(6)$이므로 $f$의 함숫값은 서로 다르고, $Y$의 원소 $7$개 중 $6$개가 함숫값으로 쓰인다. \pts{2점}
+
+조건 (가), (나)에 의해 $f(1),f(3),f(5)$는 $\{2,3,5,7\}$의 원소이고 $f(2),f(4),f(6)$은 $\{2,4,6,8\}$의 원소이다.
+
+$f(1)$의 값으로 경우를 나눈다.
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]
+\item $f(1)=2$ 또는 $f(1)=3$: $f(2)$는 $f(1)$보다 큰 짝수이므로 $f(2)\ge4$이고, $f(3)$은 $f(2)$보다 큰 소수이므로 $5$ 또는 $7$이다. $f(3)=7$이면 $f(5)>f(4)>7$인 소수가 $Y$에 없으므로 $f(3)=5$이고, 따라서 $f(2)=4$. 같은 이유로 $f(4)=6$, $f(5)=7$, $f(6)=8$로 결정된다. 각각 $1$개씩 $2$개.
+\item $f(1)=5$: $f(3)>f(2)\ge6$인 소수는 $7$뿐이고, 그러면 $f(5)>7$인 소수가 $Y$에 없으므로 불가능.
+\item $f(1)=7$: $f(3)>7$인 소수가 $Y$에 없으므로 불가능. \pts{6점}
+\end{itemize}
+
+따라서 조건을 만족하는 함수는
+\[(f(1),\dots,f(6))=(2,4,5,6,7,8),\ (3,4,5,6,7,8)\]
+의 $2$개이다. \pts{2점}
+\end{answer}
+
+\clearpage
+\probhead{4-10}{두 종류의 공 나누기와 변수 치환}{2024}{서울시립대(자연계열) 모의 [문제 2]}\label{sec:2024-p12}
+
+\redheading{기출문제}
+\univhead{서울시립대학교(자연계열) 모의}
+{중복조합}
+{수학(4문제, 6문항)}
+{120분}
+
+\textbf{[문제 2]} (총 95점)\par
+빨간 공 6개와 파란 공 4개를 서로 다른 세 상자에 나누어 넣으려고 한다. (단, 빨간 공들은 서로 구별할 수 없고 파란 공들도 서로 구별할 수 없다.)
+
+(a) 나누어 넣는 경우의 수를 구하여라. (40점)
+\solspace[6.5cm]
+
+(b) 모든 상자에서 빨간 공의 개수가 파란 공의 개수보다 같거나 많도록 나누어 넣는 경우의 수를 구하여라. (55점)
+\solspace[8cm]
+
+\src{2024 수리논술나침반 XVI, 22. 서울시립대학교(자연계열) 모의. [문제 1], [문제 3], [문제 4](정적분·쌍곡선)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름} — (a)
+\begin{flow}
+\item 상자 $i$의 빨간 공 $x_i$개, 파란 공 $y_i$개. 배분 하나 $\leftrightarrow$ $(x_1,x_2,x_3,y_1,y_2,y_3)$.
+\item $x_1+x_2+x_3=6$, $y_1+y_2+y_3=4$ (음이 아닌 정수)는 서로 독립인 조건.
+\item $\Hh36\times\Hh34=\C86\times\C64=28\times15=420$.
+\end{flow}
+\textbf{논리 흐름} — (b)
+\begin{flow}
+\item 조건 $x_i\ge y_i$를 $z_i=x_i-y_i\ge0$으로 치환.
+\item $(x,y)\leftrightarrow(y,z)$는 일대일 대응이고, 조건은 $y_1+y_2+y_3=4$, $z_1+z_2+z_3=6-4=2$, $y_i,z_i\ge0$.
+\item $\Hh34\times\Hh32=15\times6=90$.
+\end{flow}
+
+\textbf{사용 개념}\quad 중복조합(방정식의 음이 아닌 정수해), 곱의 법칙, 변수 치환과 일대일 대응.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (a)에서 ``빨간 공 배분과 파란 공 배분은 서로 영향을 주지 않는다 $\Rightarrow$ 곱의 법칙''을 명시한다. 대학 채점 기준은 $\Hh36$ (15점), $\Hh34$ (15점), 곱 (10점).
+\item (b)의 핵심은 치환 $z_i=x_i-y_i$이다. 이 치환이 \textbf{일대일 대응}임(역변환 $x_i=y_i+z_i$)과, $\sum z_i=\sum x_i-\sum y_i=2$를 써야 한다. 대학 기준에서 이 부분이 35점이다.
+\item 흔한 오답: 상자마다 (빨, 파) 쌍을 고르는 것으로 보고 $\Hh{?}{}$를 잘못 세는 것, 또는 $x_i\ge y_i$를 무시하고 $420$에서 일부만 빼는 것.
+\item 구술 질문 예: ``빨간 공이 \textbf{더 많도록}(등호 제외)''이면? $z_i\ge1$이므로 $\sum z_i=2$인 자연수해는 $3$개보다 많아야 해서 불가능 $\Rightarrow 0$가지.
+\end{itemize}
+
+\relconcepts{정의~\ref{def:H}, 정리~\ref{thm:Hsol}, 정리~1.1}
+
+\redheading{더 알아보기}
+\begin{deeper}{부등식 조건을 등식으로 — 여유 변수}
+``$x_i\ge y_i$''처럼 두 변수 사이의 부등식은 차이 $z_i=x_i-y_i$를 새 변수로 두면 부호 조건이 된다. 선형계획법에서 부등식 $a\le b$를 $b-a=s$, $s\ge0$으로 바꾸는 \textbf{여유 변수(slack variable)}와 같은 생각이다. 이 치환은 선형 변환 $(x,y)\mapsto(y,x-y)$로, 행렬식이 $\pm1$인 정수 행렬이므로 정수점을 정수점으로 일대일 대응시킨다.
+\end{deeper}
+
+\begin{deeper}{일반화}
+빨간 공 $R$개, 파란 공 $B$개 ($R\ge B$)를 $n$개의 상자에 넣을 때 모든 상자에서 빨강 $\ge$ 파랑인 방법의 수는
+\[\Hh nB\cdot\Hh n{R-B}=\C{n+B-1}{B}\C{n+R-B-1}{R-B}.\]
+$R<B$이면 $0$이다(모든 상자에서 빨강 $\ge$ 파랑이면 합해도 $R\ge B$).
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 2] (95점)}
+세 상자를 상자 $1$, $2$, $3$이라 하고, 상자 $i$에 넣는 빨간 공과 파란 공의 개수를 각각 $x_i$, $y_i$라 하자 ($i=1,2,3$). 같은 색의 공은 구별하지 않으므로 하나의 배분은 음이 아닌 정수의 순서쌍 $(x_1,x_2,x_3,y_1,y_2,y_3)$와 일대일 대응한다.
+
+\textbf{(a)} 빨간 공을 넣는 방법의 수는 $x_1+x_2+x_3=6$의 음이 아닌 정수해의 개수이므로
+\[\Hh36=\C86=28.\] \pts{15점}
+
+파란 공을 넣는 방법의 수는 $y_1+y_2+y_3=4$의 음이 아닌 정수해의 개수이므로
+\[\Hh34=\C64=15.\] \pts{15점}
+
+두 배분은 서로 영향을 주지 않으므로 곱의 법칙에 의해 구하는 경우의 수는 $28\times15=420$. \pts{10점}
+
+\medskip
+\textbf{(b)} $z_i=x_i-y_i$ ($i=1,2,3$)라 하자. 모든 상자에서 빨간 공의 개수가 파란 공의 개수보다 같거나 많다는 조건은 $z_i\ge0$과 같다. 또 $(x_1,x_2,x_3,y_1,y_2,y_3)\mapsto(y_1,y_2,y_3,z_1,z_2,z_3)$는 역변환 $x_i=y_i+z_i$를 가지는 일대일 대응이고,
+\[z_1+z_2+z_3=(x_1+x_2+x_3)-(y_1+y_2+y_3)=6-4=2\]
+이다. 따라서 구하는 경우의 수는 연립방정식
+\[y_1+y_2+y_3=4,\qquad z_1+z_2+z_3=2\qquad(y_i,z_i\ge0\text{인 정수})\]
+의 해의 개수와 같다. \pts{35점}
+
+첫째 방정식의 해는 $\Hh34=\C64=15$개, 둘째 방정식의 해는 $\Hh32=\C42=6$개이고 서로 독립이므로 구하는 경우의 수는 $15\times6=90$. \pts{20점}
+\end{answer}
+
+\clearpage
+\probhead{4-11}{중복조합과 대칭성을 이용한 세기}{2024}{서울시립대(자연계열) 수시 [문제 2]}\label{sec:2024-p13}
+
+\redheading{기출문제}
+\univhead{서울시립대학교(자연계열) 수시}
+{중복조합}
+{수학(4문제)}
+{120분}
+
+\textbf{[문제 2]} 서울이, 시립이, 대학이는 과일가게에서 사과와 배를 사려고 한다. 세 사람 중 과일을 사지 않은 사람이 있을 수도 있을 때, 다음 경우의 수를 구하여라. (단, 사과와 배는 각각 $11$개 이상이고, 같은 종류의 과일은 서로 구별하지 않는다.) (총 95점)
+
+(a) 서울이, 시립이, 대학이가 모두 합해서 $11$개의 과일을 사는 경우의 수를 구하여라. (40점)
+\solspace[5.5cm]
+
+(b) 서울이, 시립이, 대학이가 산 과일의 수를 차례로 $x$, $y$, $z$라 하자. 이때 (a)의 경우 중 $x\le y\le z$를 만족시키는 경우의 수를 구하여라. (55점)
+\solspace[9cm]
+
+\src{2024 수리논술나침반 XVI, 23. 서울시립대학교(자연계열) 수시. [문제 1], [문제 3], [문제 4](벡터·부등식·극한)는 생략. 단계별 배점은 대학 비공개}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름} — (a)
+\begin{flow}
+\item 세 사람 각각의 사과·배 개수 $6$개 변수: $x_1+y_1+z_1+x_2+y_2+z_2=11$.
+\item 사과·배가 각각 $11$개 이상이므로 재고 제한 없음 $\Rightarrow$ $\Hh6{11}=\C{16}{5}=4368$.
+\end{flow}
+\textbf{논리 흐름} — (b)
+\begin{flow}
+\item 한 사람이 과일 $m$개를 사는 방법은 (사과 수, 배 수)로 $\Hh2m=m+1$가지 $\Rightarrow$ $(x,y,z)$가 정해졌을 때 경우의 수는 $w(x,y,z)=(x+1)(y+1)(z+1)$.
+\item $w$는 $x,y,z$에 대해 대칭이다. $x+y+z=11$을 세 수가 같은지에 따라 분류.
+\item 세 수가 모두 같은 경우 없음($11$은 $3$의 배수 아님). 두 수만 같은 경우: $x=y<z$에서 $220$, $x<y=z$에서 $172$, 합 $392$.
+\item 두 수만 같은 $(x,y,z)$의 순서를 바꾼 것은 $3$가지씩이므로 (a)의 $4368$ 중 두 수가 같은 것은 $392\times3=1176$, 모두 다른 것은 $3192$. 모두 다른 것 중 $x<y<z$는 $\frac{3192}{6}=532$.
+\item $220+172+532=924$.
+\end{flow}
+
+\textbf{사용 개념}\quad 중복조합, 곱의 법칙, 대칭성과 순서 정하기(나눗셈 원리), 경우 나누기.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (b)에서 가장 중요한 문장: ``$(x,y,z)$가 정해지면 경우의 수는 $(x+1)(y+1)(z+1)$이고 이 값은 $x,y,z$의 순서와 무관하다.'' 이 대칭성이 $\div6$의 근거이다.
+\item $\div 6$은 \textbf{세 수가 모두 다른 경우에만} 쓸 수 있다. 같은 수가 있으면 순서를 바꾼 것이 $3$가지(또는 $1$가지)뿐이기 때문이다. 이 구분을 못 하면 $4368/6$ 같은 오답이 나온다.
+\item 두 수가 같은 경우를 나열할 때 빠짐없음을 보이자: $x=y<z$이면 $2x+z=11$, $z>x$에서 $x=0,1,2,3$. $x<y=z$이면 $x+2y=11$, $x<y$에서 $y=4,5$.
+\item 검산: $x\le y\le z$인 $(x,y,z)$를 모두 나열해 $w$를 직접 더해도 $924$가 나온다(아래 더 알아보기).
+\end{itemize}
+
+\relconcepts{정의~\ref{def:H}, 정리~\ref{thm:division}}
+
+\redheading{더 알아보기}
+\begin{deeper}{직접 나열로 검산하기}
+$x\le y\le z$, $x+y+z=11$인 $(x,y,z)$는 $11$을 $3$개 이하의 자연수로 분할하는 것과 같고 모두 $16$개이다. 각각의 $(x+1)(y+1)(z+1)$을 더하면
+\[\underbrace{12+22+30+36+40+42}_{x=0}+\underbrace{40+54+64+70+72}_{x=1}+\underbrace{72+84+90}_{x=2}+\underbrace{96+100}_{x=3}=924.\]
+대칭성 풀이와 직접 나열은 서로를 검증하는 두 방법이다. 시험장에서는 경우가 적으면 직접 나열이, 많으면 대칭성 풀이가 유리하다.
+\end{deeper}
+
+\begin{deeper}{번사이드 보조정리}
+대칭군 $G$가 집합 $X$에 작용할 때 궤도의 개수는 $\dfrac1{|G|}\sum_{g\in G}|\mathrm{Fix}(g)|$이다. ``서로 다른 경우만 $6$으로 나누고, 같은 것이 있는 경우는 따로 센다''는 이 문제의 방법은 번사이드 보조정리를 손으로 수행한 것과 같다. 목걸이 세기, 정육면체 색칠 등의 대칭 세기 문제가 모두 이 원리로 풀린다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 2] (95점, 단계별 배점은 가정)}
+\textbf{(a)} 서울이, 시립이, 대학이가 산 사과의 수를 $x_1,y_1,z_1$, 배의 수를 $x_2,y_2,z_2$라 하자. 사과와 배는 각각 $11$개 이상 있으므로 구하는 경우의 수는 방정식
+\[x_1+y_1+z_1+x_2+y_2+z_2=11\]
+의 음이 아닌 정수해의 개수와 같다. \pts{20점}
+
+따라서 $\Hh6{11}=\C{16}{11}=4368$. \pts{20점}
+
+\medskip
+\textbf{(b)} 한 사람이 과일 $m$개를 사는 방법의 수는 사과와 배의 개수를 정하는 방법 $\Hh2m=m+1$이다. 따라서 (a)의 경우 중 세 사람이 산 과일의 수가 차례로 $x,y,z$인 경우의 수는
+\[w(x,y,z)=(x+1)(y+1)(z+1)\]
+이고, 이 값은 $x,y,z$의 순서를 바꾸어도 변하지 않는다. \pts{15점}
+
+$x+y+z=11$이고 $x\le y\le z$인 경우를 나눈다.
+
+(ⅰ) $x=y=z$: $11$이 $3$의 배수가 아니므로 없다.
+
+(ⅱ) $x=y<z$: $(0,0,11),(1,1,9),(2,2,7),(3,3,5)$이고 $w$는 차례로 $12,40,72,96$, 합 $220$.
+
+(ⅲ) $x<y=z$: $(1,5,5),(3,4,4)$이고 $w$는 차례로 $72,100$, 합 $172$. \pts{15점}
+
+(ⅳ) $x<y<z$: 두 수만 같은 $(x,y,z)$는 (ⅱ), (ⅲ)의 것을 순서만 바꾼 것으로 각각 $3$가지씩 있으므로, (a)의 $4368$가지 중 $x,y,z$에 같은 수가 있는 경우는 $392\times3=1176$가지이고, 모두 다른 경우는 $4368-1176=3192$가지이다. 서로 다른 세 수의 순서를 바꾼 $6$개의 순서쌍은 $w$가 같고 그중 하나만 $x<y<z$를 만족하므로 이 경우는 $\dfrac{3192}{6}=532$가지. \pts{20점}
+
+따라서 구하는 경우의 수는 $220+172+532=924$. \pts{5점}
+\end{answer}
+
+\clearpage
+\probhead{4-12}{연속하는 묶음의 개수 세기}{2025}{가톨릭대(자연계) 모의 [문항 3]}\label{sec:2025-p01}
+
+\redheading{기출문제}
+\univhead{가톨릭대학교(자연계) 모의}
+{경우의 수}
+{수학 (3문항)}
+{90분}
+
+\begin{jesi}
+\textbf{[문항 3]} 다음 제시문을 읽고 문제(논제 1, 논제 2)에 답하시오. (40점)
+
+(ㄱ) 자연수 $n$에 대하여 반지름이 $1$이고 중심의 좌표가 $(n,\,0)$인 원을 $P_n$이라고 하자.
+
+(ㄴ) 제시문 (ㄱ)의 원 $P_n$에 대하여 $P_1,\,P_2,\,\cdots,\,P_{10}$ 중 $6$개의 서로 다른 원을 선택한 후 선택한 모든 원의 내부를 색칠할 때, 색칠된 부분의 넓이를 $M$이라고 하자.
+
+(ㄷ) 제시문 (ㄴ)의 $M$이 가질 수 있는 모든 값 중에서 네 번째로 큰 수를 $a$라고 하자.
+\end{jesi}
+
+\textbf{논제 1.} (15점) 제시문의 $a$의 값을 구하고 그 근거를 논술하시오.
+\solspace[7.5cm]
+
+\textbf{논제 2.} (25점) 제시문에서 원 $P_1,\,P_2,\,\cdots,\,P_{10}$ 중 $6$개의 서로 다른 원을 선택할 때, $M$의 값이 $a$가 되도록 하는 모든 경우의 수를 구하고 그 근거를 논술하시오.
+\solspace[7.5cm]
+
+\src{2025 수리논술나침반 XVII, 01. 가톨릭대학교(자연계) 모의. [문항 1](미분가능성), [문항 2](정적분의 활용)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름} — 논제 1
+\begin{flow}
+\item 중심 사이 거리가 $1$인 두 원($P_n$, $P_{n+1}$)만 겹치고, 거리가 $2$ 이상이면 많아야 한 점에서 접한다. 따라서 세 원이 공통으로 겹치는 부분도 없다.
+\item 겹치는 넓이 하나를 $b$라 하면 $M=6\pi-(\text{이웃한 쌍의 수})\cdot b$.
+\item 선택한 번호를 ``연속한 덩어리(묶음)''로 나누면, 묶음이 $r$개일 때 이웃한 쌍은 $6-r$개 $\Rightarrow M=6\pi-(6-r)b$.
+\item 선택하지 않은 원은 $4$개이므로 묶음 사이 틈은 많아야 $4$개, 즉 $1\le r\le5$. $M$의 값은 큰 순으로 $r=5,4,3,2,\dots$ $\Rightarrow$ 네 번째는 $r=2$, $a=6\pi-4b$.
+\item $b=2\left(\frac{\pi}{3}-\frac{\sqrt3}{4}\right)$ (부채꼴 $-$ 삼각형)를 대입: $a=\frac{10}{3}\pi+2\sqrt3$.
+\end{flow}
+\textbf{논리 흐름} — 논제 2
+\begin{flow}
+\item $M=a \iff$ 선택한 $6$개의 번호가 정확히 $2$개의 묶음을 이룬다.
+\item 두 묶음의 크기 $(p,q)$는 $p+q=6$, $p,q\ge1$인 $5$가지.
+\item 선택하지 않은 $4$개를 왼쪽 끝 $x_0$개, 가운데 $x_1$개, 오른쪽 끝 $x_2$개로 나누면 $x_0+x_1+x_2=4$, $x_1\ge1$ $\Rightarrow$ 해의 개수 $\Hh{3}{3}=\C{5}{2}=10$.
+\item 곱의 법칙: $5\times10=50$.
+\end{flow}
+
+\textbf{사용 개념}\quad 두 원의 공통부분 넓이(부채꼴), 합의 법칙·곱의 법칙, 중복조합(방정식의 음이 아닌 정수해), 수열을 ``묶음과 틈''으로 보는 모델링.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``$P_n$과 $P_{n+2}$는 한 점에서 접하므로 겹치는 넓이가 $0$''을 반드시 써야 $M$이 이웃한 쌍의 수만으로 결정된다는 논리가 완성된다. 세 원의 공통부분이 없다는 것도 같은 이유.
+\item $r$의 범위($1\le r\le5$)를 근거와 함께 밝혀야 ``네 번째로 큰 값''이 $r=2$임이 정당화된다. $r=5$가 실제로 가능함(예: $1,3,5,7,9,10$)을 예로 보이면 좋다.
+\item 대학 예시답안은 ``각 묶음의 맨 왼쪽 번호 $(n,m-1)$이 $1\sim5$ 중 순서쌍''이라는 대응으로 $\C52$를 얻는다. 표현이 다소 압축되어 있으니 답안에서는 틈 변수 $x_0,x_1,x_2$로 쓰는 편이 명료하다.
+\item 검산: $\C{10}{6}=210=5+50+100+50+5$ ($r=1,2,3,4,5$). 컴퓨터 전수 계산과 일치한다.
+\end{itemize}
+
+\relconcepts{정리~1.1, 정의~\ref{def:H}, 정리~\ref{thm:Nsol}}
+
+\redheading{더 알아보기}
+\begin{deeper}{묶음의 개수에 따른 일반 공식}
+$1,2,\dots,N$에서 $k$개를 골라 정확히 $r$개의 묶음을 만드는 방법의 수는
+\[\C{k-1}{r-1}\cdot\C{N-k+1}{r}.\]
+앞의 인수는 $k$개를 $r$개의 양의 크기로 나누는 수(칸막이를 $k-1$개의 틈 중 $r-1$곳에), 뒤의 인수는 선택하지 않은 $N-k$개가 만드는 $N-k+1$개의 틈 중 묶음이 들어갈 $r$곳을 고르는 수이다. $N=10$, $k=6$에 넣으면 $r=1,\dots,5$에 대해 $5,50,100,50,5$가 되어 합이 $\C{10}{6}=210$이다. 이 대칭($r\leftrightarrow 6-r$)도 흥미로운데, $\C{5}{r-1}\C{5}{r}$의 꼴이기 때문이다.
+\end{deeper}
+
+\begin{deeper}{교집합이 없다는 것을 확인하는 습관}
+넓이를 ``각 원의 넓이 합 $-$ 겹친 부분''으로 쓰는 것은 포함배제 원리
+\[|A_1\cup\cdots\cup A_6|=\sum|A_i|-\sum|A_i\cap A_j|+\sum|A_i\cap A_j\cap A_k|-\cdots\]
+에서 세 개 이상의 교집합이 모두 넓이 $0$일 때만 성립한다. 원의 중심 간격이 더 좁았다면(예: $\frac12$) 세 원이 겹쳐 셋째 항이 살아나므로 같은 방법이 통하지 않는다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문항 3] 논제 1 (15점, 단계별 배점은 가정)}
+두 원 $P_n$, $P_m$ ($n<m$)의 중심 사이 거리는 $m-n$이다. $m-n\ge2$이면 두 원은 많아야 한 점에서 접하므로 겹치는 부분의 넓이는 $0$이고, $m-n=1$이면 두 원은 겹친다. 같은 이유로 세 원이 공통으로 겹치는 부분의 넓이도 $0$이다. \pts{3점}
+
+이웃한 두 원이 겹친 부분의 넓이를 $b$라 하자. 두 원 $P_1$, $P_2$의 교점은 $\left(\frac32,\pm\frac{\sqrt3}{2}\right)$이고, 중심 $(1,0)$에서 두 교점을 보는 각은 $\frac{2\pi}{3}$이므로
+\[b=2\left(\frac12\cdot1^2\cdot\frac{2\pi}{3}-\frac12\cdot1^2\cdot\sin\frac{2\pi}{3}\right)=\frac{2\pi}{3}-\frac{\sqrt3}{2}.\] \pts{4점}
+
+선택한 $6$개의 번호를 연속한 수끼리 묶은 묶음의 개수를 $r$이라 하면 이웃한 쌍은 $6-r$개이므로 $M=6\pi-(6-r)b$이다. 선택하지 않은 원은 $4$개이므로 묶음 사이의 틈은 많아야 $4$개, 즉 $1\le r\le5$이고 $r=1,\dots,5$가 모두 가능하다(예: $r=5$일 때 $1,3,5,7,9,10$). \pts{4점}
+
+따라서 $M$이 가질 수 있는 값은 큰 것부터 $6\pi-b,\ 6\pi-2b,\ 6\pi-3b,\ 6\pi-4b,\ 6\pi-5b$이고
+\[a=6\pi-4b=6\pi-\frac{8\pi}{3}+2\sqrt3=\frac{10}{3}\pi+2\sqrt3.\] \pts{4점}
+\end{answer}
+
+\begin{answer}{[문항 3] 논제 2 (25점, 단계별 배점은 가정)}
+논제 1에서 $M=a$이기 위한 필요충분조건은 선택한 $6$개의 번호가 정확히 $2$개의 묶음을 이루는 것이다. \pts{5점}
+
+두 묶음의 크기를 왼쪽부터 $p,q$라 하면 $p+q=6$, $p,q\ge1$이므로 $(p,q)$는 $(1,5),(2,4),(3,3),(4,2),(5,1)$의 $5$가지이다. \pts{6점}
+
+크기를 정했을 때, 선택하지 않은 $4$개의 원을 첫째 묶음의 왼쪽에 $x_0$개, 두 묶음 사이에 $x_1$개, 둘째 묶음의 오른쪽에 $x_2$개 놓는다고 하면
+\[x_0+x_1+x_2=4,\quad x_0\ge0,\ x_1\ge1,\ x_2\ge0\]
+이고, 이 해와 원의 선택은 일대일 대응이다. $x_1=y_1+1$로 놓으면 $x_0+y_1+x_2=3$의 음이 아닌 정수해의 개수이므로 $\Hh33=\C52=10$. \pts{10점}
+
+곱의 법칙에 의해 구하는 경우의 수는 $5\times10=50$이다. \pts{4점}
+\end{answer}
+
+\clearpage
+\probhead{4-13}{정수쌍의 개수와 비둘기집 원리}{2025}{경희대(의·약학계) 모의 [논제 Ⅰ-1, 2]}\label{sec:2025-p04}
+
+\redheading{기출문제}
+\univhead{경희대학교(의·약학계) 모의}
+{경우의 수}
+{수학(2문항, 4문제)}
+{90분}
+
+\begin{jesi}
+\textbf{[문항 1]} 다음 제시문을 읽고 논제에 답하시오. (60점)
+
+[가] 방정식 $f(x,y)=0$이 나타내는 도형을 $x$축 방향으로 $a$만큼, $y$축 방향으로 $b$만큼 평행이동한 도형의 방정식은 $f(x-a,\,y-b)=0$이다.
+
+[나] 방정식 $f(x,y)=0$이 나타내는 도형을 직선 $y=x$에 대하여 대칭이동한 도형의 방정식은 $f(y,x)=0$이다.
+
+[다] 타원 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 위의 점 $\mathrm P(x_1,y_1)$에서의 접선의 방정식은 $\dfrac{x_1x}{a^2}+\dfrac{y_1y}{b^2}=1$이다.
+
+[라] 두 사건 $A,\,B$가 동시에 일어나지 않을 때, 사건 $A,\,B$가 일어나는 경우의 수를 각각 $m,\,n$이라고 하면 사건 $A$ 또는 사건 $B$가 일어나는 경우의 수는 $m+n$이다.
+\end{jesi}
+
+\textbf{[논제 Ⅰ-1]}
+
+(1) 타원 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$과 직선 $y=mx$가 만나는 두 점에서 타원에 접하는 접선을 각각 $l_1,\,l_2$라고 하자. 이때 두 직선 $l_1$과 $l_2$ 사이의 거리를 구하고, 그 근거를 논술하시오. (10점)
+\solspace[4.5cm]
+
+(2) $u$와 $v$를 음이 아닌 정수라고 하자. 좌표평면 위에 방정식 $\dfrac{(x-10)^2}{9}+\dfrac{(y-20)^2}{16}=1$로 주어진 타원 $C_1$을 직선 $y=x$에 대하여 대칭이동 한 후, $x$축 방향으로 $u$만큼, $y$축 방향으로 $v$만큼 평행이동하여 얻은 타원을 $C_2$라고 하자. 이제 $C_2$를 다시 직선 $y=x$에 대하여 대칭이동 한 후, $x$축의 방향으로 $u$만큼, $y$축 방향으로 $v$만큼 평행이동하여 얻은 타원을 $C_3$라고 하자. 이때 $C_3$과 $C_1$이 서로 만나게 되는 음이 아닌 정수의 쌍 $(u,v)$의 개수를 구하고, 그 근거를 논술하시오. (18점)
+\solspace[6.5cm]
+
+\textbf{[논제 Ⅰ-2]} 다음과 같은 조건을 생각하자.
+\begin{center}
+(조건) 임의로 주어진 $n$개의 자연수 중에 합이 $m\ (m<n)$으로 나누어떨어지는 $m$개의 자연수를 항상 찾을 수 있다.
+\end{center}
+
+(1) $m=3$일 때, 위의 조건을 만족하는 최소의 자연수 $n$을 구하고, 그 근거를 논술하시오. (14점)
+\solspace[5cm]
+
+(2) $m=9$일 때, 위의 조건을 만족하는 최소의 자연수 $n$을 구하고, 그 근거를 논술하시오. (18점)
+\solspace[6cm]
+
+\src{2025 수리논술나침반 XVII, 10. 경희대학교(의·약학계) 모의. 문항 전체 수록, Ⅰ-1 (1)은 기하(타원) 내용이라 분석을 간단히 함}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름} — Ⅰ-1 (2)
+\begin{flow}
+\item 대칭이동·평행이동을 차례로 적용하면 $C_2$의 중심 $(20+u,\,10+v)$, $C_3$의 중심 $(10+u+v,\,20+u+v)$이고 모양은 $C_1$과 같다. 즉 $C_3$은 $C_1$을 벡터 $(t,t)$, $t=u+v$만큼 평행이동한 것.
+\item 타원을 직선 $y=x$ 방향으로 밀 때 처음으로 떨어지는 순간은 (1)의 두 평행 접선이 겹칠 때, 즉 $t=2k$ ($(k,k)$는 타원과 $y=x$의 교점, 중심 기준).
+\item $\frac{k^2}{9}+\frac{k^2}{16}=1\Rightarrow k=\frac{12}{5}$ $\Rightarrow$ 만날 조건 $u+v\le\frac{24}{5}$, 즉 $u+v\le4$.
+\item $u+v=s$인 음이 아닌 정수쌍은 $s+1$개 (합의 법칙): $1+2+3+4+5=15$.
+\end{flow}
+\textbf{논리 흐름} — Ⅰ-2
+\begin{flow}
+\item (1) 반례 $1,1,2,2$ $\Rightarrow n\ge5$. 나머지($\bmod 3$)로 분류: 한 종류가 $3$번 이상이면 그 셋, 세 종류가 모두 있으면 하나씩 $\Rightarrow n=5$이면 항상 가능 (비둘기집 원리). 답 $5$.
+\item (2) 반례 $1$ $8$개, $2$ $8$개 ($16$개): $9$개의 합 $18-x$, $1\le x\le8$ $\Rightarrow n\ge17$.
+\item $17$개에서 (1)을 반복 적용: 합이 $3$의 배수인 세 수 묶음을 $5$개 뽑는다($17\to14\to11\to8\to5$개 남을 때까지 가능).
+\item 각 묶음의 합을 $3k_1,\dots,3k_5$라 하고 $k_1,\dots,k_5$에 다시 (1)을 적용 $\Rightarrow$ 세 묶음의 합 $3(k_i+k_j+k_l)$이 $9$의 배수. 답 $17$.
+\end{flow}
+
+\textbf{사용 개념}\quad 합의 법칙, 방정식 $u+v\le4$의 음이 아닌 정수해(중복조합), 비둘기집 원리, 나머지에 의한 분류, 반례를 통한 하한.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``최소의 $n$''은 반드시 \textbf{두 방향}을 써야 한다: (ㄱ) $n-1$개로는 안 되는 반례, (ㄴ) $n$개면 항상 된다는 증명. 한쪽만 쓰면 절반 점수.
+\item Ⅰ-2 (2)에서 (1)을 다섯 번 쓸 수 있는 근거(남은 수가 $5$개 이상)를 명시하자. $17-3\cdot4=5$이므로 다섯 번째 묶음까지 가능하다.
+\item Ⅰ-1 (2)의 개수는 $\Hh{3}{4}=\C62=15$ ($u+v+w=4$, $w$는 여유 변수)로도 셀 수 있다. 구술에서 두 가지 세는 법을 말할 수 있으면 좋다.
+\item 대학 예시답안 Ⅰ-2 (2)의 ``임의로 선책''은 ``선택''의 오타. 내용 오류는 없다.
+\end{itemize}
+
+\relconcepts{정리~1.1, 정리~\ref{thm:aux-2025-04-ineq-p04}, 정리~1.6}
+
+\redheading{보조 개념}
+\begin{thm}{부등식의 음이 아닌 정수해}{aux-2025-04-ineq-p04}
+$x_1+\cdots+x_k\le r$의 음이 아닌 정수해의 개수는 여유 변수 $x_{k+1}=r-(x_1+\cdots+x_k)\ge0$을 도입하여 $\Hh{k+1}{r}=\C{k+r}{r}$이다.\\
+\src{정석 p.54 / 논증 p.38}
+\end{thm}
+
+\redheading{더 알아보기}
+\begin{deeper}{에르되시–긴즈부르크–지브 정리 (1961)}
+``임의의 $2m-1$개의 정수 중에는 합이 $m$의 배수인 $m$개가 항상 있다. $2m-2$개로는 부족하다($0$ $m-1$개, $1$ $m-1$개).'' 이 문항은 $m=3$, $m=9$의 경우이다. 증명의 뼈대는 이 문항과 같다.
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item $m=ab$에서 $a$, $b$에 대해 정리가 성립하면 $ab$에서도 성립한다(Ⅰ-2 (2)의 ``묶음의 묶음'' 논법).
+\item 따라서 소수 $p$에 대해서만 보이면 되고, 이는 슈발레–워닝 정리(유한체 위 다항식의 근의 개수) 등으로 증명한다.
+\end{itemize}
+문항의 (2)는 $9=3\times3$이므로 $m=3$의 결과만으로 해결된다.
+\end{deeper}
+
+\begin{deeper}{평행이동한 볼록 도형이 만날 조건}
+볼록 도형 $K$와 $K+\vec d$가 만날 필요충분조건은 $\vec d\in K-K=\{\vec x-\vec y\mid \vec x,\vec y\in K\}$이다. 중심 대칭인 타원이면 $K-K$는 $K$를 중심에 대해 $2$배 확대한 타원이므로, Ⅰ-1 (2)의 조건은
+\[\frac{(t/2)^2}{9}+\frac{(t/2)^2}{16}\le1\iff t\le\frac{24}{5}\]
+이 된다. 대학 예시답안의 ``평행한 두 접선'' 논리와 같은 결론이다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[논제 Ⅰ-1] (1) (10점, 단계별 배점은 가정)}
+교점 중 하나를 $(x_1,y_1)$이라 하면 타원과 직선이 모두 원점 대칭이므로 다른 교점은 $(-x_1,-y_1)$이고, 두 점에서의 접선은 평행하다. $l_1:\frac{x_1x}{a^2}+\frac{y_1y}{b^2}=1$과 점 $(-x_1,-y_1)$ 사이의 거리가 구하는 거리이다. $y_1=mx_1$, $x_1^2=\frac{a^2b^2}{b^2+a^2m^2}$이므로 \pts{4점}
+
+\[d=\frac{\left|-\frac{x_1^2}{a^2}-\frac{y_1^2}{b^2}-1\right|}{\sqrt{\frac{x_1^2}{a^4}+\frac{y_1^2}{b^4}}}=\frac{2}{\sqrt{\left(\frac1{a^4}+\frac{m^2}{b^4}\right)x_1^2}}=2ab\sqrt{\frac{a^2m^2+b^2}{a^4m^2+b^4}}.\]
+\pts{6점}
+
+\end{answer}
+
+\begin{answer}{[논제 Ⅰ-1] (2) (18점, 단계별 배점은 가정)}
+[나], [가]에 의해 $C_2:\frac{(x-20-u)^2}{16}+\frac{(y-10-v)^2}{9}=1$, 다시 적용하면
+\[C_3:\ \frac{\{x-10-(u+v)\}^2}{9}+\frac{\{y-20-(u+v)\}^2}{16}=1\]
+이다. 즉 $C_3$은 $C_1$을 $x$축, $y$축 방향으로 각각 $t=u+v$만큼 평행이동한 타원이다. \pts{6점}
+
+$C_1$을 중심이 원점이 되도록 옮긴 타원 $\frac{x^2}{9}+\frac{y^2}{16}=1$과 직선 $y=x$의 교점을 $(k,k)$, $(-k,-k)$ ($k>0$)라 하면 $k^2\left(\frac19+\frac1{16}\right)=1$에서 $k=\frac{12}{5}$이다. (1)에 의해 두 교점에서의 접선은 평행하고, $(-k,-k)$에서의 접선을 $(2k,2k)$만큼 평행이동하면 $(k,k)$에서의 접선과 일치한다. 따라서 $t=2k=\frac{24}{5}$일 때 $C_3$과 $C_1$은 한 점에서 접하고, $0\le t\le\frac{24}{5}$이면 만나며, $t>\frac{24}{5}$이면 만나지 않는다. \pts{7점}
+
+$u,v$가 음이 아닌 정수이므로 조건은 $u+v\le4$이다. $u+v=s$ $(s=0,1,2,3,4)$를 만족하는 쌍은 각각 $s+1$개이고 이 경우들은 서로 배반이므로, 합의 법칙에 의해
+\[1+2+3+4+5=15.\]
+\pts{5점}
+
+\end{answer}
+
+\begin{answer}{[논제 Ⅰ-2] (32점, 단계별 배점은 가정)}
+\textbf{(1)} $1,1,2,2$의 $4$개에서는 어떤 $3$개의 합도 $4$ 또는 $5$이므로 $3$으로 나누어떨어지지 않는다. 따라서 $n\ge5$. \pts{4점}
+
+$n=5$일 때, $5$개의 수를 $3$으로 나눈 나머지 $0,1,2$로 분류한다. 세 종류의 나머지가 모두 나타나면 나머지가 $0,1,2$인 수를 하나씩 골라 합이 $3$의 배수가 된다. 두 종류 이하만 나타나면 $5>2\times2$이므로 비둘기집 원리에 의해 어떤 나머지가 $3$번 이상 나타나고, 그 세 수의 합은 $3$의 배수이다. 따라서 최소의 $n$은 $5$이다. \pts{10점}
+
+\textbf{(2)} $1$을 $8$개, $2$를 $8$개 택하면 어떤 $9$개를 골라도 $1$이 $x$개 ($1\le x\le8$)이고 합은 $x+2(9-x)=18-x\in\{10,\dots,17\}$이므로 $9$의 배수가 아니다. 따라서 $n\ge17$. \pts{6점}
+
+$17$개의 자연수가 주어졌다고 하자. 남은 수가 $5$개 이상인 동안 (1)을 적용하여 합이 $3$의 배수인 세 수를 뽑아낼 수 있으므로, $17\to14\to11\to8\to5\to2$와 같이 서로 겹치지 않는 세 수의 묶음 $5$개를 얻는다. 각 묶음의 합을 $3k_1,3k_2,\dots,3k_5$라 하자. \pts{6점}
+
+다시 (1)을 $k_1,\dots,k_5$에 적용하면 합이 $3$의 배수인 세 수, 예컨대 $k_1+k_2+k_3=3l$이 있다. 이 세 묶음의 $9$개의 수의 합은 $3(k_1+k_2+k_3)=9l$로 $9$의 배수이다. 따라서 최소의 $n$은 $17$이다. \pts{6점}
+\end{answer}
+
+\clearpage
+\probhead{4-14}{개수 제한이 있는 중복조합}{2025}{고려대(자연계열-오후) 수시 [문항 4]}\label{sec:2025-p08}
+
+\redheading{기출문제}
+\univhead{고려대학교(자연계열-오후) 수시}
+{중복조합}
+{수학 (4문항, 10문제)}
+{80분}
+
+\begin{jesi}
+\textbf{[문항 4]} 다음 글을 읽고 물음에 답하시오. (20점)
+
+파란색 공이 $n$개, 노란색 공이 $2n-1$개, 진홍색 공이 $2n+2$개 있을 때, $2n$개의 공을 택하는 경우의 수를 $a_n$이라고 하자. (단, $n$은 자연수이고, 같은 색의 공은 서로 구별하지 않는다.)
+\end{jesi}
+
+\textbf{[문제 4-1]} (5점) $a_2$를 구하고, 그 이유를 설명하시오.
+\solspace[5cm]
+
+\textbf{[문제 4-2]} (10점) $a_n$을 구하고, 그 이유를 설명하시오.
+\solspace[7cm]
+
+\textbf{[문제 4-3]} (5점) $\displaystyle\sum_{n=1}^{\infty}\frac{1}{a_n+8n+15}$을 구하고, 그 이유를 설명하시오.
+\solspace[5cm]
+
+\src{2025 수리논술나침반 XVII, 15. 고려대학교(자연계열-오후) 수시. [문항 1]$\sim$[문항 3](매개변수 곡선·적분·벡터)은 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름} — 4-1, 4-2
+\begin{flow}
+\item 파랑 $b$, 노랑 $y$, 진홍 $r$개를 고르면 $b+y+r=2n$, $0\le b\le n$, $0\le y\le2n-1$, $0\le r\le2n+2$.
+\item 진홍의 상한 $2n+2$는 저절로 만족(합이 $2n$). 따라서 제한 없는 해 $\Hh3{2n}$에서 ``$b\ge n+1$''과 ``$y=2n$''을 뺀다.
+\item $b\ge n+1$: $b'=b-(n+1)$로 놓으면 $\Hh3{n-1}$가지. $y=2n$: $1$가지. 두 경우는 동시에 일어날 수 없다(합이 $3n+1>2n$).
+\item $a_n=\Hh3{2n}-\Hh3{n-1}-1=\C{2n+2}2-\C{n+1}2-1=\frac{3n^2+5n}{2}$. $a_2=15-3-1=11$.
+\end{flow}
+\textbf{논리 흐름} — 4-3
+\begin{flow}
+\item $a_n+8n+15=\frac32(n+2)(n+5)$ $\Rightarrow$ 부분분수 $\frac{2}{9}\left(\frac1{n+2}-\frac1{n+5}\right)$.
+\item 부분합이 망원(telescoping)되어 $\frac29\left(\frac13+\frac14+\frac15\right)=\frac{47}{270}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 중복조합, 방정식의 정수해와 상한 조건, 여사건(포함배제), 부분분수와 급수의 합.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``같은 색은 구별하지 않는다'' $\Rightarrow$ 택하는 방법은 $(b,y,r)$로 결정된다는 문장을 첫 줄에 쓴다.
+\item 상한 조건이 \textbf{저절로 만족되는 것}(진홍)과 \textbf{빼야 하는 것}(파랑, 노랑)을 구분해 쓰고, 뺄 두 경우가 배반임을 근거와 함께 밝힌다. 배반이 아니면 포함배제로 겹친 부분을 다시 더해야 한다.
+\item 직접 세는 방법도 검산으로 좋다: $b=k$ ($0\le k\le n$)일 때 $y+r=2n-k$, $y\le 2n-1$이므로 $2n-k+1$가지(단 $k=0$이면 $2n$가지). 합은 $\sum_{k=0}^n(2n-k+1)-1=\frac{3n^2+5n}2$.
+\item 4-3에서 $\sum_{n=1}^\infty$의 망원합은 \textbf{부분합의 극한}으로 써야 엄밀하다: $S_N=\frac29\left(\frac13+\frac14+\frac15-\frac1{N+3}-\frac1{N+4}-\frac1{N+5}\right)$.
+\item 검산: $n=1,\dots,6$에서 전수 계산 $4,11,21,34,50,69$가 공식과 일치한다.
+\end{itemize}
+
+\relconcepts{정의~\ref{def:H}, 정리~\ref{thm:upper}, 정리~\ref{thm:aux-2025-08-tel-p08}}
+
+\redheading{보조 개념}
+\begin{thm}{부분분수와 망원급수}{aux-2025-08-tel-p08}
+$\dfrac{1}{(n+a)(n+b)}=\dfrac{1}{b-a}\left(\dfrac1{n+a}-\dfrac1{n+b}\right)$ ($a\ne b$). $b-a=m$인 자연수이면
+\[\sum_{n=1}^\infty\frac{1}{(n+a)(n+a+m)}=\frac1m\left(\frac1{a+1}+\cdots+\frac1{a+m}\right).\]
+\src{정석(미적분) — 급수}
+\end{thm}
+
+\redheading{더 알아보기}
+\begin{deeper}{생성함수로 세기}
+파랑을 $0\sim n$개 고르는 것을 다항식 $1+t+\cdots+t^n$으로 나타내면, 세 색을 고르는 방법의 수는
+\[(1+\cdots+t^n)(1+\cdots+t^{2n-1})(1+\cdots+t^{2n+2})\]
+에서 $t^{2n}$의 계수이다. $1+\cdots+t^m=\frac{1-t^{m+1}}{1-t}$와 $\frac1{(1-t)^3}=\sum\Hh3k t^k$를 쓰면
+\[a_n=[t^{2n}]\frac{(1-t^{n+1})(1-t^{2n})(1-t^{2n+3})}{(1-t)^3}=\Hh3{2n}-\Hh3{n-1}-\Hh30,\]
+즉 포함배제가 다항식 전개로 자동으로 나온다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 4-1] (5점, 단계별 배점은 가정)}
+같은 색의 공은 구별하지 않으므로 택하는 방법은 파랑, 노랑, 진홍의 개수 $(b,y,r)$로 정해진다. $n=2$이면 파랑 $2$개, 노랑 $3$개, 진홍 $6$개에서 $4$개를 택하므로 $b+y+r=4$, $b\le2$, $y\le3$이다($r\le6$은 저절로 성립). \pts{2점}
+
+개수 제한이 없을 때의 수는 $\Hh34=\C64=15$이다. 이 중 $b\ge3$인 경우는 $(3,1,0),(3,0,1),(4,0,0)$의 $3$가지, $y=4$인 경우는 $(0,4,0)$의 $1$가지이고 둘은 동시에 일어나지 않으므로 $a_2=15-3-1=11$. \pts{3점}
+\end{answer}
+
+\begin{answer}{[문제 4-2] (10점, 단계별 배점은 가정)}
+택한 파랑, 노랑, 진홍의 개수를 $b,y,r$라 하면 $a_n$은
+\[b+y+r=2n,\quad 0\le b\le n,\quad 0\le y\le2n-1,\quad 0\le r\le2n+2\]
+의 정수해의 개수이다. $r\le2n<2n+2$이므로 진홍의 조건은 저절로 성립한다. \pts{3점}
+
+제한 없는 음이 아닌 정수해는 $\Hh3{2n}$개이다. 이 중 $b\ge n+1$인 해는 $b'=b-(n+1)$로 놓으면 $b'+y+r=n-1$의 해이므로 $\Hh3{n-1}$개, $y\ge2n$인 해는 $y=2n$, $b=r=0$의 $1$개이다. $b\ge n+1$과 $y=2n$이 동시에 성립하면 $b+y\ge3n+1>2n$이므로 두 경우는 배반이다. \pts{4점}
+
+따라서
+\[a_n=\Hh3{2n}-\Hh3{n-1}-1=\C{2n+2}{2}-\C{n+1}{2}-1=(n+1)(2n+1)-\frac{n(n+1)}2-1=\frac{3n^2+5n}{2}.\] \pts{3점}
+\end{answer}
+
+\begin{answer}{[문제 4-3] (5점, 단계별 배점은 가정)}
+$a_n+8n+15=\frac12(3n^2+21n+30)=\frac32(n+2)(n+5)$이므로
+\[\frac1{a_n+8n+15}=\frac{2}{3(n+2)(n+5)}=\frac29\left(\frac1{n+2}-\frac1{n+5}\right).\] \pts{2점}
+
+부분합은
+\[S_N=\frac29\sum_{n=1}^N\left(\frac1{n+2}-\frac1{n+5}\right)=\frac29\left(\frac13+\frac14+\frac15-\frac1{N+3}-\frac1{N+4}-\frac1{N+5}\right)\]
+이고, $N\to\infty$일 때
+\[\sum_{n=1}^\infty\frac1{a_n+8n+15}=\frac29\cdot\frac{47}{60}=\frac{47}{270}.\] \pts{3점}
+\end{answer}
+
+\clearpage
+\probhead{4-15}{조건을 만족하는 함수의 개수}{2026}{건국대(통합) 수시 [문제 2]}\label{sec:2026-p02}
+
+\redheading{기출문제}
+\univhead{건국대학교(통합) 수시}
+{경우의 수, 곱의 법칙, 조합}
+{수학 (3문항, 3문제)}
+{50분}
+
+\begin{jesi}
+\textbf{[문항 2]}
+
+(가) 서로 다른 $n$개에서 $r$개를 택하는 조합의 수는
+\[\C nr=\frac{{}_n\mathrm P_r}{r!}=\frac{n!}{r!\,(n-r)!}\quad(\text{단, }0\le r\le n)\]
+
+(나) 집합 $X=\{1,\ 2,\ 3\}$이고 집합 $Y=\{y\mid y\text{는 }n\text{ 이하의 자연수}\}$이다. (단, $n$은 $7$ 이상의 자연수)
+
+$\bullet$ $X$에서 $Y$로의 함수 $f$ 중 다음 조건을 만족시키는 함수는 $p$개이다.
+\begin{center}$X$의 임의의 원소 $a$에 대하여 $f(a)>2a$\end{center}
+$\bullet$ $X$에서 $Y$로의 함수 $g$ 중 다음 조건을 만족시키는 함수는 $q$개이다.
+\begin{center}$X$의 임의의 두 원소 $a,\ b$에 대하여 $a<b$이면 $g(a)<g(b)$\end{center}
+\end{jesi}
+
+\textbf{[문제 2]} (17점)
+
+(1) (나)에서 $n=7$일 때 $p-q$의 값을 구하고 풀이과정을 쓰시오.
+\solspace[6cm]
+
+(2) (나)에서 $p-q>0$이 성립하도록 하는 자연수 $n$의 최솟값을 구하고 풀이과정을 쓰시오.
+\solspace[7cm]
+
+\src{2026 수리논술나침반 XVIII, 04. 건국대학교(통합) 수시. [문항 1](넓이), [문항 3](삼차함수)은 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item $p$: $f(1),f(2),f(3)$을 \emph{독립적으로} 고른다. $f(a)\in\{2a+1,\dots,n\}$이므로 각각 $n-2,\ n-4,\ n-6$가지. 곱의 법칙으로 $p=(n-2)(n-4)(n-6)$.
+\item $q$: $g(1)<g(2)<g(3)$인 함수는 $Y$에서 서로 다른 $3$개를 고르는 방법과 일대일 대응(고른 뒤 작은 순으로 배정). $q=\C n3$.
+\item $n=7$: $p=5\cdot3\cdot1=15$, $q=35$이므로 $p-q=-20$.
+\item 일반 $n$: $p-q=\frac{(n-2)(5n^2-59n+144)}{6}$. $n\ge7$에서 부호는 $5n^2-59n+144$가 결정.
+\item $5n^2-59n+144$는 꼭짓점 $n=5.9$ 오른쪽에서 증가, $n=8$에서 $-8$, $n=9$에서 $18$. 최솟값 $n=9$.
+\end{flow}
+
+\textbf{사용 개념}\quad 곱의 법칙, 조합, 증가함수와 조합의 대응, 이차함수의 증가.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item $q=\C n3$의 근거(``고르면 순서가 저절로 정해진다'')를 한 문장으로 꼭 쓴다. 이것이 채점의 핵심 포인트다.
+\item $p$의 식은 $n\ge7$일 때만 성립한다($n-6\ge1$). 조건 $n\ge7$을 어디서 쓰는지 밝혀 두면 좋다.
+\item (2)는 ``$n=8$에서 음, $n=9$에서 양''만으로는 부족하다. $n\ge9$에서 계속 양수임(증가성)을 보여야 ``최솟값''이 확정된다.
+\item 검산: $n=7,8,9,10$에서 함수를 전수 조사하여 $p-q=-20,-8,21,72$를 확인했다. 대학 예시답안과 일치.
+\end{itemize}
+
+\relconcepts{정리~1.1, 정리~\ref{thm:incfun}}
+
+\redheading{더 알아보기}
+\begin{deeper}{점근적 비교}
+$p=(n-2)(n-4)(n-6)\sim n^3$, $q=\C n3\sim\frac{n^3}{6}$이므로 $n$이 크면 $p\approx6q$이다. 즉 $p-q>0$은 ``언젠가는 반드시'' 성립하고, 문제는 그 시작점을 정확히 찾는 것이다. $\frac pq=\frac{6(n-4)(n-6)}{n(n-1)}$로 보면 $\frac pq>1\iff5n^2-59n+144>0$이고, 이차부등식의 근 $n=\frac{59\pm\sqrt{601}}{10}\approx3.45,\ 8.35$에서 $n\ge9$가 바로 보인다.
+\end{deeper}
+
+\begin{deeper}{조건을 바꾸어 보기}
+조건을 ``$f(a)\ge2a$''로 바꾸면 $p=(n-1)(n-3)(n-5)$, ``단조증가''로 바꾸면 $q=\C{n+2}3$이 된다. 그때 $p-q>0$인 최소 $n$은 얼마일까? 같은 방법으로 직접 확인해 보자.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 2] (17점, 단계별 배점은 가정)}
+\textbf{(1)} $f(1)>2$이므로 $f(1)\in\{3,4,5,6,7\}$의 $5$가지, $f(2)>4$이므로 $f(2)\in\{5,6,7\}$의 $3$가지, $f(3)>6$이므로 $f(3)=7$의 $1$가지이다. 각 값은 서로 독립적으로 정할 수 있으므로 곱의 법칙에 의해 $p=5\times3\times1=15$. \pts{3점}
+
+$a<b$이면 $g(a)<g(b)$인 함수 $g$는 $Y$에서 서로 다른 세 수를 택한 뒤 작은 수부터 $g(1),g(2),g(3)$으로 정하면 하나씩 정해지고, 거꾸로 이런 $g$의 치역은 서로 다른 세 수이다. 따라서 $q=\C73=35$이고 $p-q=15-35=-20$. \pts{4점}
+
+\textbf{(2)} 같은 방법으로 $n\ge7$일 때 $f(a)$의 가능한 값은 $2a+1,\dots,n$의 $n-2a$가지이므로
+\[p=(n-2)(n-4)(n-6),\qquad q=\C n3=\frac{n(n-1)(n-2)}{6}.\] \pts{4점}
+
+\[p-q=\frac{(n-2)\{6(n-4)(n-6)-n(n-1)\}}{6}=\frac{(n-2)(5n^2-59n+144)}{6}.\]
+$n\ge7$이면 $n-2>0$이므로 $p-q$의 부호는 $h(n)=5n^2-59n+144$의 부호와 같다. \pts{3점}
+
+$h(n)=5\left(n-\frac{59}{10}\right)^2+144-\frac{59^2}{20}$은 $n\ge7>\frac{59}{10}$에서 증가한다. $h(7)=-24<0$, $h(8)=-8<0$, $h(9)=18>0$이므로 $n\ge9$이면 $h(n)>0$이고 $n=7,8$이면 $h(n)<0$이다. 따라서 $p-q>0$인 $n$의 최솟값은 $9$이다. \pts{3점}
+\end{answer}
+
+\clearpage
+\probhead{4-16}{비밀번호의 개수: 중복순열과 중복조합}{2026}{고려대(자연계열\_오전) 수시 [문제 4]}\label{sec:2026-p08}
+
+\redheading{기출문제}
+\univhead{고려대학교(자연계열\_오전) 수시}
+{중복조합, 중복순열, 경우의 수}
+{수학 (4문항)}
+{80분}
+
+\begin{jesi}
+\textbf{[문제 4]} 다음을 읽고 물음에 답하시오. (20점)
+
+특수문자 $32$개, $0$부터 $9$까지의 숫자 $10$개, 대문자 $26$개와 소문자 $26$개의 알파벳을 사용하여 다섯 자리 비밀번호를 만들고자 한다. 단, 비밀번호에서 문자나 숫자의 중복을 허용하며, 알파벳 대문자와 소문자는 서로 다른 글자로 취급한다.
+\end{jesi}
+
+\textbf{[문제 4-1]} 특수문자 한 개, 알파벳 대문자 한 개, 그리고 숫자와 알파벳 소문자 중에서 세 개를 사용해서 다섯 자리 비밀번호를 만들 수 있는 모든 경우의 수는 두 개의 자연수 $n$, $k$에 대하여 $n\times k^3$ 꼴로 표현이 된다. 이때, $n-k$의 값을 구하고, 그 이유를 설명하시오. (단, $k$는 $30$보다 크고 $40$보다 작은 자연수이다.) (10점)
+\solspace[7cm]
+
+\textbf{[문제 4-2]} 숫자만을 사용해서 다섯 자리 비밀번호를 만들 때, 각 자리의 숫자의 합이 $38$이 되도록 만드는 모든 경우의 수를 구하고, 그 이유를 설명하시오. (10점)
+\solspace[7cm]
+
+\src{2026 수리논술나침반 XVIII, 12. 고려대학교(자연계열\_오전) 수시. [문제 1]$\sim$[문제 3](수열·미적분·공간도형)은 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{[4-1] 논리 흐름}
+\begin{flow}
+\item 자리 배정: 특수문자 자리 $5$가지, 대문자 자리 남은 $4$곳 중 $4$가지.
+\item 문자 선택: 특수문자 $32$, 대문자 $26$, 나머지 세 자리는 숫자+소문자 $36$종에서 중복 허용 $\Rightarrow36^3$ (중복순열).
+\item 총 $5\cdot4\cdot32\cdot26\cdot36^3=16640\times36^3$.
+\item $k$의 유일성: 총수 $=2^{14}\cdot3^6\cdot5\cdot13$. $31\le k\le39$ 중 $k^3$이 나누는 것은 $36$뿐 ($32^3=2^{15}$은 초과, 나머지는 $7,11,17,19,37,\dots$ 같은 소인수를 가짐). $n-k=16604$.
+\end{flow}
+\textbf{[4-2] 논리 흐름}
+\begin{flow}
+\item $\alpha+\beta+\gamma+\delta+\varepsilon=38$, $0\le$ 각 자리 $\le9$.
+\item 보수 치환 $\alpha_1=9-\alpha$ 등: $\alpha_1+\cdots+\varepsilon_1=45-38=7$, $0\le\alpha_1\le9$.
+\item 합이 $7$이므로 상한 $9$는 저절로 만족. 음이 아닌 정수해의 개수 $\Hh57=\C{11}{7}=330$.
+\end{flow}
+
+\textbf{사용 개념}\quad 곱의 법칙, 중복순열 ${}_n\Pi_r=n^r$, 중복조합 $\Hh nr$, 소인수분해, 보수 치환.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item {}[4-1]에서 ``자리를 고르는 단계''와 ``문자를 고르는 단계''를 분리해서 쓰면 곱의 법칙이 명확해진다. 나머지 세 자리에 특수문자·대문자는 쓰지 않는다는 해석(문제 문장)을 한 줄 언급한다.
+\item $n\times k^3$ 표현이 \emph{유일}하다는 확인은 대학 예시답안에 없다. 소인수분해로 $k=36$만 가능함을 보이면 논리가 완결된다.
+\item {}[4-2]의 치환이 핵심이다. 합 $38$을 직접 세면 상한 $9$ 때문에 포함배제가 필요하지만, $9-x$로 바꾸면 합이 $7$로 작아져 상한 조건이 사라진다. ``왜 상한을 신경 쓰지 않아도 되는가''를 꼭 쓴다.
+\item 검산: $10^5$개의 숫자열을 전수 조사하여 $330$을 확인했다. 대학 예시답안과 일치.
+\end{itemize}
+
+\relconcepts{정의~1.4, 정의~\ref{def:H}, 정리~\ref{thm:upper}}
+
+\redheading{더 알아보기}
+\begin{deeper}{보수 치환은 생성함수의 대칭이다}
+한 자리 숫자의 생성함수는 $1+t+\cdots+t^9$이고, 다섯 자리의 합이 $s$인 경우의 수는 $(1+t+\cdots+t^9)^5$에서 $t^s$의 계수 $a_s$이다. 이 다항식은 \emph{대칭}($a_s=a_{45-s}$)이므로 $a_{38}=a_7$이다. 이것이 $9-x$ 치환의 대수적 의미다. 포함배제로 $a_{38}$을 직접 계산해도
+\[\C{42}{4}-5\C{32}{4}+10\C{22}{4}-10\C{12}{4}=111930-179800+73150-4950=330\]
+으로 같다. 가장 많은 경우는 가운데 $s=22,23$이다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 4] (20점, 단계별 배점은 가정)}
+\textbf{[4-1]} 다섯 자리 중 특수문자가 들어갈 자리를 고르는 방법은 $5$가지, 남은 네 자리 중 대문자가 들어갈 자리를 고르는 방법은 $4$가지이다. 특수문자는 $32$가지, 대문자는 $26$가지이다. 나머지 세 자리에는 숫자와 소문자 $10+26=36$가지 중에서 중복을 허락하여 하나씩 넣으므로 ${}_{36}\Pi_3=36^3$가지이다. 곱의 법칙에 의하여
+\[5\times4\times32\times26\times36^3=16640\times36^3.\] \pts{6점}
+
+이 수를 소인수분해하면 $2^{14}\cdot3^6\cdot5\cdot13$이다. $30<k<40$인 $k$ 중 $k^3$이 이 수를 나누는 것은 $k=36=2^2\cdot3^2$뿐이다 ($k=32$이면 $2^{15}$이 필요하고, $31,33,34,35,37,38,39$는 $31,11,17,7,37,19,13^3$ 중 하나가 필요하다). 따라서 $n=16640$, $k=36$이고 $n-k=16604$이다. \pts{4점}
+
+\textbf{[4-2]} 각 자리의 숫자를 $\alpha,\beta,\gamma,\delta,\varepsilon$이라 하면 이들은 $0$ 이상 $9$ 이하의 정수이고 $\alpha+\beta+\gamma+\delta+\varepsilon=38$이다. \pts{2점}
+
+$\alpha_1=9-\alpha$, $\beta_1=9-\beta$, $\gamma_1=9-\gamma$, $\delta_1=9-\delta$, $\varepsilon_1=9-\varepsilon$으로 놓으면 이 대응은 $\{0,\dots,9\}^5$에서 자기 자신으로의 일대일 대응이고, 조건은
+\[\alpha_1+\beta_1+\gamma_1+\delta_1+\varepsilon_1=45-38=7\]
+로 바뀐다. 합이 $7$이므로 각 값은 자동으로 $9$ 이하이다. \pts{4점}
+
+따라서 구하는 수는 위 방정식의 음이 아닌 정수해의 개수, 즉 서로 다른 $5$개에서 $7$개를 택하는 중복조합의 수이다.
+\[\Hh57=\C{11}{7}=\C{11}4=330.\] \pts{4점}
+\end{answer}
+
+\end{document}

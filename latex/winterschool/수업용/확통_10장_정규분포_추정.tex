@@ -1,0 +1,919 @@
+% !TeX program = xelatex
+% 광주과학고 2학년 겨울 방과후 | 확률과 통계 수리논술 학습지 제10장
+% 출처: 2022-2026 수리논술나침반 XIV-XVIII. 서식: 2.1.tex
+% 이 파일 하나로 컴파일됩니다(xelatex 2회, pdflatex도 가능).
+\documentclass{article}
+\usepackage{kotex}
+\ifdefined\XeTeXversion % xelatex: 나눔명조가 있으면 사용, 없으면 kotex 기본 글꼴
+  \IfFontExistsTF{NanumMyeongjo}{\setmainhangulfont{NanumMyeongjo}[BoldFont=NanumMyeongjo Bold,
+    ItalicFont=NanumMyeongjo,ItalicFeatures={FakeSlant=0.15}]}{}
+\fi
+\usepackage[a4paper,left=3cm, right=3cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,matrix,calc}
+\usepackage[hidelinks]{hyperref}
+
+\title{10. 연속확률분포·정규분포와 통계적 추정}
+\date{}
+\author{}
+\setstretch{1.3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{5em}
+
+\titleformat{name=\section, numberless}
+  {\normalfont\large\bfseries\color{blue}}
+  {}
+  {0pt}
+  {}
+\geometry{a4paper, margin=1in}
+
+\newcommand{\redheading}[1]{\Needspace{11\baselineskip}{\vspace{2mm}\noindent\Large\bfseries\color{red!55!black} #1\par}\vspace{2mm}}
+
+% ---------- 상자: 정의(파랑), 정리(주황), 제시문(검은 테두리) ----------
+\newtcbtheorem[number within=section]{defn}{정의}{enhanced,
+  colback=blue!5, colframe=blue!60!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{def}
+\newtcbtheorem[use counter from=defn]{thm}{정리}{enhanced,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{thm}
+\newtcolorbox{jesi}{enhanced, breakable, colback=white, colframe=black,
+  boxrule=0.5pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt}
+\renewcommand{\proofname}{\normalfont\bfseries 증명}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---------- 문항 서식 ----------
+% \probhead{번호}{제목}{연도}{대학·전형}
+\newcommand{\probhead}[4]{\section*{문제 #1 \textbar\ #2}{\itshape\color{blue!45!black}#3 수리논술나침반 \textbar\ #4\par}}
+% \univhead{대학}{핵심개념}{출제분야}{시험시간}
+\newcommand{\univhead}[4]{%
+  \begin{center}{\large\bfseries #1}\end{center}\vspace{-6pt}
+  {\small\renewcommand{\arraystretch}{1.2}\noindent
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{28mm}|X|}\hline
+  핵심개념 및 용어 & #2\\\hline
+  출제 분야 & #3\\\hline
+  시험 시간 & #4\\\hline
+  \end{tabularx}}\par\medskip}
+\newcommand{\solspace}[1][5.5cm]{\par\vspace{\dimexpr#1\relax minus \dimexpr#1*6/10\relax}\par} % 풀이 공간
+\newcommand{\pts}[1]{\leavevmode\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\small\color{red!55!black}[#1]}} % 배점(오른쪽 끝)
+\newcommand{\src}[1]{{\small\color{gray}[#1]}} % 출처
+\newcommand{\usedby}[1]{\par{\small\color{gray}[사용 문항: #1]}}
+\newcommand{\relconcepts}[1]{\par\textbf{관련 개념.}\quad #1\par}
+\newenvironment{flow}{\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},itemsep=1pt,topsep=2pt]}{\end{enumerate}}
+% 더 알아보기: 정리 상자와 같은 모양
+\newtcolorbox{deeper}[1]{enhanced, breakable,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  before upper={\widowpenalty=10000\clubpenalty=10000},
+  title={#1}, boxrule=0.5mm, arc=3mm}
+\newenvironment{answer}[1]{\subsection*{#1}}{\par}
+
+% ---------- 기호 ----------
+\newcommand{\Prob}{\mathrm{P}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\C}[2]{{}_{#1}\mathrm{C}_{#2}}
+\newcommand{\Hh}[2]{{}_{#1}\mathrm{H}_{#2}}
+
+\begin{document}
+\maketitle
+\setcounter{section}{10}
+
+\begin{tcolorbox}[enhanced, colback=blue!5, colframe=blue!60!black,
+  title={\textbf{제10장: 연속확률분포·정규분포와 통계적 추정}}, boxrule=0.5mm, arc=3mm]
+\textbf{수록 문항}\par\vspace{1mm}
+{\footnotesize\setstretch{1.05}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}Xr@{}}\toprule
+번호 & 연도 & 대학·전형 [문항] & 핵심 개념 & 쪽\\\midrule
+10-1 & 2022 & 경희대(의학계) 모의 [논제 I-3] & 이항분포, 하키스틱 항등식, 정규근사 & \pageref{sec:2022-p07}\\
+10-2 & 2022 & 한양대(오전) 수시 [문제 2-1] & 표본평균의 분포, 정규분포, 중심극한정리 & \pageref{sec:2022-p23}\\
+10-3 & 2023 & 경희대(자연계 오전) 수시 [논제 3] & 이항분포, 조건부확률, 정규근사 & \pageref{sec:2023-p04}\\
+10-4 & 2023 & 한양대(자연계 오전) 수시 [문항 2-2, 3] & 표본평균, 신뢰구간, 이항분포의 홀짝 & \pageref{sec:2023-p19}\\
+10-5 & 2024 & 한양대(오전) 수시 [문항 2] & 초기하분포, 최단경로, 신뢰구간 & \pageref{sec:2024-p20}\\
+10-6 & 2026 & 경희대(자연계열) 모의 [논제 Ⅰ] & 확률밀도함수, 중앙값 & \pageref{sec:2026-p04}\\
+10-7 & 2026 & 경희대(의·약학계) 수시 [논제 Ⅱ] & 확률밀도함수, $\E(X^2)$ & \pageref{sec:2026-p07}\\
+\bottomrule\end{tabularx}}
+\end{tcolorbox}
+
+\vspace{2mm}
+\redheading{개념 정리}
+
+\subsection*{핵심 개념}
+
+\begin{defn}{정규분포와 표준화}{normal}
+연속확률변수 $X$의 확률밀도함수가 $f(x)=\dfrac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-m)^2}{2\sigma^2}}$일 때 $X$는 \textbf{정규분포} $\mathrm N(m,\sigma^2)$를 따른다. $\E(X)=m$, $\V(X)=\sigma^2$.
+$X\sim\mathrm N(m,\sigma^2)$이면 $Z=\dfrac{X-m}{\sigma}\sim\mathrm N(0,1)$ (\textbf{표준화}).\\
+\src{정석 p.176 / 논증 p.135}
+\end{defn}
+
+\begin{thm}{이항분포의 정규근사}{normapprox}
+$X\sim\mathrm B(n,p)$에서 $n$이 충분히 크면 $X$는 근사적으로 정규분포 $\mathrm N(np,\,np(1-p))$를 따른다. 따라서
+\[\Prob(X\le a)\approx\Prob\!\left(Z\le\frac{a-np}{\sqrt{np(1-p)}}\right),\quad Z\sim\mathrm N(0,1).\]
+(정밀하게는 연속성 보정으로 $a$ 대신 $a+\frac12$를 쓴다.)\\
+\src{정석 p.184 / 논증 p.135}
+\end{thm}
+
+\textbf{증명에 대하여}\quad 이 정리는 \textbf{드무아브르--라플라스 정리}(중심극한정리의 특수한 경우)이며 고교 과정에서는 증명 없이 사용한다. 아이디어: $X=\sum_{i=1}^nY_i$ ($Y_i$는 $i$번째 시행의 성공 여부, $0$ 또는 $1$)로 쓰면 독립인 같은 분포의 합이고, 스털링 공식 $n!\approx\sqrt{2\pi n}(n/e)^n$으로 $\C nr p^rq^{n-r}$을 정리하면 $\frac{1}{\sqrt{2\pi npq}}e^{-(r-np)^2/(2npq)}$가 된다.
+
+\begin{thm}{표본평균의 분포}{sample}
+모집단이 $\mathrm N(m,\sigma^2)$을 따를 때 크기 $n$인 임의표본의 표본평균 $\overline X$는 $\mathrm N\!\left(m,\dfrac{\sigma^2}{n}\right)$을 따른다. (모집단이 정규분포가 아니어도 $n$이 크면 근사적으로 성립 — 중심극한정리.)\\
+\src{정석 p.191, 192}
+\end{thm}
+
+\textbf{평균과 분산의 증명}\quad $\E(\overline X)=\frac1n\sum\E(X_i)=m$. $X_i$가 독립이므로 $\V(\overline X)=\frac1{n^2}\sum\V(X_i)=\frac{\sigma^2}n$. (정규분포의 합이 정규분포라는 사실은 고교 과정에서 증명 없이 사용.)
+
+\begin{thm}{모평균의 신뢰구간}{ci}
+모표준편차 $\sigma$를 알 때, 표본평균의 값 $\overline x$에 대한 모평균 $m$의 신뢰도 $95.44\%$ ($95\%$, $99\%$) 신뢰구간은
+\[\overline x-k\frac{\sigma}{\sqrt n}\le m\le\overline x+k\frac{\sigma}{\sqrt n},\quad k=2\ (1.96,\ 2.58).\]
+\src{정석 p.192}
+\end{thm}
+\begin{proof}
+$\Prob\!\left(-k\le\frac{\overline X-m}{\sigma/\sqrt n}\le k\right)=2\Prob(0\le Z\le k)$이고 괄호 안을 $m$에 대해 정리하면 위 구간이 된다. $k=2$이면 $2\times0.4772=0.9544$.
+\end{proof}
+
+\subsection*{다른 장에서 다룬 관련 개념}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 정리 5.2 파스칼의 법칙과 하키스틱 항등식 \dotfill 제5장
+\item 정의 7.1 조건부확률 \dotfill 제7장
+\item 정의 8.2 이항분포 \dotfill 제8장
+\item 정리 8.5 이항분포의 짝수 확률 \dotfill 제8장
+\item 정리 9.2 평균·분산의 선형변환 \dotfill 제9장
+\end{itemize}
+
+\clearpage
+\probhead{10-1}{이항분포와 정규근사}{2022}{경희대(의학계) 모의 [논제 I-3]}\label{sec:2022-p07}
+
+\redheading{기출문제}
+\univhead{경희대학교(의학계) 모의}
+{이항분포, 이항정리, 정규분포}
+{수학(3문항, 4문제), 과학 4문항 내외}
+{120분}
+
+다음 제시문을 읽고 논제에 답하시오. (60점)
+\begin{jesi}
+[라] 서로 다른 $n$개에서 $r$ $(0\le r\le n)$개를 택하는 조합의 수는
+\[\C nr=\frac{n!}{r!\,(n-r)!}\]
+\end{jesi}
+[논제 I-3]\;
+대한과 민국 모두 현재 $1$원을 가지고 있다. 대한은 $1$원을 위험자산에 투자하고 민국은 $1$원을 은행에 예금한다. 대한과 민국의 $n$일 후의 재산을 각각 $A_n$과 $B_n$이라 하자. (단, $A_0=B_0=1$, $n=1,2,\cdots$) 대한의 $n+1$일 후 재산은 $p$의 확률로 $uA_n$, $q$의 확률로 $dA_n$이 되고 민국의 $n+1$일 후의 재산은 항상 $rB_n$이 된다. (단, $p+q=1$, $p>0$, $q>0$이고 $u>r>1>d>0$) $n$일 후의 대한의 재산은 각 $n$마다 서로 독립적으로 결정된다고 할 때, 다음 질문에 답하시오.
+
+(1) $\mathrm P_k$을 $k$일 동안 대한의 재산이 정확히 $m$번 상승할 확률이라고 정의하자. 다음 식의 값이 $a_1,a_2,a_3,a_4$에 대하여 다음과 같이 표현될 때 $a_1+a_2+a_3$의 값을 구하시오. (단, $m$은 $2022$보다 작은 자연수) (15점)
+\[\sum_{k=m}^{2022}\mathrm P_k\times q^{-k}=p^{a_1}\times q^{a_2}\times{}_{a_3}\mathrm C_{a_4}\]
+\solspace[9cm]
+
+\newpage
+(2) $r^4=ud^3$일 때, $64$일 후의 대한이의 재산이 민국의 재산보다 크거나 같을 확률이 $0.1587$이라고 한다. $p$와 $q$의 값을 구하시오. (단, $0.1<p<0.9$이며 $Z$가 표준정규분포를 따르는 확률변수일 때, $\Prob(0\le Z\le1)=0.3413$, $\Prob(0\le Z\le2)=0.4772$, $\Prob(0\le Z\le3)=0.4987$로 계산한다.) (10점)
+\solspace[9cm]
+
+\src{2022 수리논술나침반 XIV, 11. 경희대학교(의학계) 모의. 제시문 [가]～[다], 논제 I-1, I-2(미적분·도형)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+
+(1)
+\begin{flow}
+\item 상승 횟수 $X_k\sim\mathrm B(k,p)$ $\Rightarrow$ $\mathrm P_k=\C km p^mq^{k-m}$.
+\item $q^{-k}$를 곱하면 $k$에 의존하는 부분이 $\C km$만 남는다: $\left(\frac pq\right)^m\sum_{k=m}^{2022}\C km$.
+\item 하키스틱 항등식 $\sum_{k=m}^{N}\C km=\C{N+1}{m+1}$ $\Rightarrow$ $a_1=m,\ a_2=-m,\ a_3=2023$.
+\end{flow}
+(2)
+\begin{flow}
+\item $A_{64}=u^Xd^{64-X}$, $B_{64}=r^{64}=(ud^3)^{16}=u^{16}d^{48}$ $\Rightarrow$ $A_{64}\ge B_{64}\iff X\ge16$ ($\because u/d>1$).
+\item $X\sim\mathrm B(64,p)\approx\mathrm N(64p,64pq)$, 표준화 후 $0.1587=0.5-0.3413$에서 $\frac{16-64p}{8\sqrt{pq}}=1$.
+\item 제곱해서 얻은 이차방정식의 두 근 중 \textbf{부호 조건}으로 하나를 버린다.
+\end{flow}
+
+\textbf{사용 개념}\quad 이항분포, 파스칼의 법칙, 하키스틱 항등식, 정규분포, 표준화, 이항분포의 정규근사.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (1)의 표현은 유일하지 않다: $\C{2023}{m+1}=\C{2023}{2022-m}$. 그래도 $a_3=2023$은 변하지 않는다는 점을 한 줄 언급.
+\item (2)에서 \textbf{밑 $u/d$가 1보다 크다}는 근거를 써야 부등식 방향이 정당화된다.
+\item 정규근사 조건($np\ge5,\ nq\ge5$)은 \textbf{$p$를 구한 뒤} 확인하는 것이 논리적으로 맞다.
+\item \textbf{대학 예시답안의 빈틈}: $(16-64p)^2=64pq$를 풀면 $p=\frac15$ 또는 $p=\frac4{13}$이고 둘 다 $0.1<p<0.9$를 만족한다. $\frac{16-64p}{8\sqrt{pq}}=1>0$에서 $p<\frac14$를 써서 $\frac4{13}$을 버려야 한다.
+\end{itemize}
+
+\relconcepts{정리~5.2, 정의~\ref{def:normal}, 정리~\ref{thm:normapprox}}
+
+\redheading{더 알아보기}
+\begin{deeper}{드무아브르–라플라스 정리 (중심극한정리의 특수한 경우)}
+$X_n\sim\mathrm B(n,p)$, $0<p<1$이면 임의의 $a<b$에 대하여
+\[\lim_{n\to\infty}\Prob\!\left(a\le\frac{X_n-np}{\sqrt{npq}}\le b\right)=\int_a^b\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\,dx.\]
+일반화: 독립이고 같은 분포(평균 $m$, 분산 $\sigma^2$)를 따르는 $Y_1,Y_2,\dots$에 대해 $\frac{Y_1+\cdots+Y_n-nm}{\sigma\sqrt n}$의 분포는 $\mathrm N(0,1)$로 수렴한다 — \textbf{중심극한정리}.
+\end{deeper}
+
+\begin{deeper}{근사는 얼마나 정확한가? — 연속성 보정}
+$p=\frac15$일 때
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lc}
+\toprule
+방법 & $\Prob(X\ge16)$\\\midrule
+이항분포 정확값 $\sum_{k=16}^{64}\C{64}k(0.2)^k(0.8)^{64-k}$ & $0.1968$\\
+정규근사 (문제의 방식) $\Prob(Z\ge1)$ & $0.1587$\\
+연속성 보정 $\Prob\!\left(Z\ge\frac{15.5-12.8}{3.2}\right)$ & $0.1994$\\\bottomrule
+\end{tabular}
+\end{center}
+이산분포의 $X\ge16$은 연속분포에서 $Y\ge15.5$로 보는 것이 더 정확하다(\textbf{연속성 보정}). 정석 p.184 보기 1의 $\mathrm B(100,0.2)$, $\Prob(X\le16)\approx0.1587$도 보정 없는 근사. 면접 질문 ``이 답이 정확한가?''의 좋은 소재.
+\end{deeper}
+
+\begin{deeper}{이항 자산가격 모형 (Cox–Ross–Rubinstein)}
+$A_{n+1}=uA_n$ 또는 $dA_n$은 금융수학의 \textbf{이항 트리 모형}이다. $\ln A_n=X\ln u+(n-X)\ln d$는 독립 증분의 합이므로 $n\to\infty$에서 정규분포에 가까워지고 $A_n$은 \textbf{로그정규분포}를 따르게 된다. $\tilde p=\frac{r-d}{u-d}$로 두면 $\tilde pu+(1-\tilde p)d=r$ (위험중립확률)이고, 이것이 블랙–숄즈 공식으로 이어진다. $u>r>d$는 차익거래가 없을 조건이다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{(1) (15점)}
+$k$일 동안 상승한 횟수를 $X_k$라 하면 매일의 상승 여부는 확률 $p$로 서로 독립이므로 $X_k\sim\mathrm B(k,p)$이고, $k\ge m$일 때 $\mathrm P_k=\Prob(X_k=m)=\C km\,p^mq^{k-m}$. \pts{5점}
+
+\[\sum_{k=m}^{2022}\mathrm P_kq^{-k}=p^mq^{-m}\sum_{k=m}^{2022}\C km.\]
+파스칼의 법칙 $\C km=\C{k+1}{m+1}-\C k{m+1}$에 의해 ($\C m{m+1}=0$)
+\[\sum_{k=m}^{2022}\C km=\sum_{k=m}^{2022}\bigl(\C{k+1}{m+1}-\C k{m+1}\bigr)=\C{2023}{m+1}.\]
+\pts{8점}
+
+그러므로 $\sum_{k=m}^{2022}\mathrm P_kq^{-k}=p^m\,q^{-m}\,\C{2023}{m+1}$이고 $a_1=m,\ a_2=-m,\ a_3=2023$. ($\C{2023}{2022-m}$로 써도 $a_3=2023$.)
+
+\hfill\textbf{답}\; $a_1+a_2+a_3=2023$ \pts{2점}
+\end{answer}
+
+\begin{answer}{(2) (10점)}
+$64$일 동안의 상승 횟수를 $X$라 하면 $X\sim\mathrm B(64,p)$, $A_{64}=u^Xd^{64-X}$, $B_{64}=r^{64}=(ud^3)^{16}=u^{16}d^{48}$. 따라서
+\[A_{64}\ge B_{64}\iff\left(\frac ud\right)^{X-16}\ge1\iff X\ge16\quad\left(\because\ \frac ud>1\right).\]
+\pts{4점}
+
+$X$는 근사적으로 $\mathrm N(64p,\,64pq)$를 따르므로
+\[\Prob(X\ge16)=\Prob\!\left(Z\ge\frac{16-64p}{8\sqrt{pq}}\right)=0.1587=0.5-0.3413=\Prob(Z\ge1).\]
+$\Prob(Z\ge z)$는 $z$에 대해 감소하므로 $\frac{16-64p}{8\sqrt{pq}}=1$. \pts{3점}
+
+$16-64p>0$이므로 $p<\frac14$. 양변을 제곱하면 $(16-64p)^2=64p(1-p)\iff(5p-1)(13p-4)=0$.
+$p<\frac14$이므로 $p=\frac15$, $q=\frac45$. 이때 $np=12.8\ge5$, $nq=51.2\ge5$로 정규근사 조건도 만족한다.
+
+\hfill\textbf{답}\; $p=\dfrac15,\ q=\dfrac45$ \pts{3점}
+\end{answer}
+
+
+\clearpage
+\probhead{10-2}{표본평균의 분포}{2022}{한양대(오전) 수시 [문제 2-1]}\label{sec:2022-p23}
+
+\redheading{기출문제}
+\univhead{한양대학교(오전) 수시}
+{표본평균의 분포, 정규분포}
+{수학Ⅰ, 미적분, 기하, 확률과 통계}
+{90분}
+
+[문제 2] 다음 물음에 답하시오. (50점)
+
+1. 주머니에 숫자 $1$, $2$, $3$이 각각 적힌 카드 $3$장이 들어 있다. 이 주머니에서 임의로 한 장의 카드를 꺼내어 숫자를 확인한 후 다시 주머니에 넣는 시행을 $54$회 반복할 때, 꺼낸 카드에 적힌 수의 평균을 $\overline X$라 하자.\par
+이때 표본평균 $\overline X$는 근사적으로 정규분포를 따른다.\par
+$-2\overline X$의 평균과 분산을 구하고, $\Prob\!\left(-2\overline X\ge-\dfrac{11}3\right)$의 값을 구하시오.\par
+(단, $Z$가 표준정규분포를 따르는 확률변수일 때, $\Prob(0\le Z\le0.5)=0.1915$, $\Prob(0\le Z\le1)=0.3413$, $\Prob(0\le Z\le1.5)=0.4332$, $\Prob(0\le Z\le2)=0.4772$로 계산한다.)
+\solspace[11cm]
+
+\src{2022 수리논술나침반 XIV, 43. 한양대학교(오전) 수시. [문제 1](공간도형), [문제 2]의 2, 3(미적분)은 생략. 소문항 배점 비공개}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 모집단(카드 한 장의 수) $X$의 분포: $1,2,3$ 각각 $\frac13$ $\Rightarrow$ $\E(X)=2$, $\V(X)=\frac23$.
+\item 복원추출 $n=54$: $\E(\overline X)=2$, $\V(\overline X)=\frac{2/3}{54}=\frac1{81}$, 근사적으로 $\overline X\sim\mathrm N\!\left(2,\frac1{81}\right)$.
+\item 선형변환: $\E(-2\overline X)=-4$, $\V(-2\overline X)=4\cdot\frac1{81}=\frac4{81}$ (표준편차 $\frac29$).
+\item 표준화: $\Prob\!\left(-2\overline X\ge-\frac{11}3\right)=\Prob\!\left(Z\ge\frac{-\frac{11}3+4}{\frac29}\right)=\Prob(Z\ge1.5)=0.5-0.4332=0.0668$.
+\end{flow}
+
+\textbf{사용 개념}\quad 모평균·모분산, 표본평균의 평균과 분산, 중심극한정리, 확률변수의 선형변환, 표준화.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item $\V(\overline X)=\dfrac{\sigma^2}n$은 \textbf{복원추출}(독립)일 때 성립한다. ``다시 넣는'' 조건을 근거로 명시한다.
+\item $\V(aY+b)=a^2\V(Y)$: 음수 배여도 분산은 $a^2$배. 표준편차는 $|a|$배.
+\item 부등호 방향: $-2\overline X\ge-\frac{11}3\iff\overline X\le\frac{11}6$. 이 방향으로 풀어도 $\Prob\!\left(Z\le\frac{11/6-2}{1/9}\right)=\Prob(Z\le-1.5)$로 같은 값이 나온다. 검산용.
+\item 구술 질문 예: ``모집단이 정규분포가 아닌데 왜 정규분포를 쓰는가?'' $\to$ 중심극한정리, $n$이 충분히 크면 근사.
+\end{itemize}
+
+\relconcepts{정의~\ref{def:aux-2022-23-samp-p23}, 정리~\ref{thm:sample}, 정의~\ref{def:normal}}
+
+\redheading{보조 개념}
+\begin{defn}{모평균·모분산과 표본평균}{aux-2022-23-samp-p23}
+모집단에서 크기 $n$인 표본 $X_1,\dots,X_n$을 임의추출할 때 $\overline X=\dfrac{X_1+\cdots+X_n}n$을 \textbf{표본평균}이라 한다. 모평균 $m$, 모분산 $\sigma^2$인 모집단에서 복원추출하면
+\[\E(\overline X)=m,\qquad \V(\overline X)=\frac{\sigma^2}n,\qquad \sigma(\overline X)=\frac{\sigma}{\sqrt n}.\]
+\src{정석 p.191, 192}
+\end{defn}
+\begin{proof}
+$X_i$들은 서로 독립이고 모두 모집단과 같은 분포를 따른다. 기댓값의 선형성으로 $\E(\overline X)=\frac1n\sum\E(X_i)=m$. 독립이면 분산이 더해지므로 $\V(\overline X)=\frac1{n^2}\sum\V(X_i)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n$.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{중심극한정리와 오차의 크기}
+중심극한정리: 평균 $m$, 분산 $\sigma^2<\infty$인 독립 동일분포 $X_i$에 대해
+\[\lim_{n\to\infty}\Prob\!\left(\frac{\overline X-m}{\sigma/\sqrt n}\le z\right)=\Prob(Z\le z).\]
+근사의 오차는 베리–에센 정리에 의해 $\frac{C\,\E|X-m|^3}{\sigma^3\sqrt n}$ 이하이다. 이 문제처럼 모집단이 대칭이면 근사가 특히 빠르게 좋아진다.
+\end{deeper}
+
+\begin{deeper}{정확한 분포와 비교}
+$54\overline X=S$는 $54$개의 $\{1,2,3\}$ 균등분포의 합이고, 그 분포는 $\left(\frac{t+t^2+t^3}3\right)^{54}$의 계수로 정확히 구할 수 있다. $\Prob(\overline X\le\frac{11}6)=\Prob(S\le99)$를 정확히 계산하면 약 $0.0783$으로, 정규근사 $0.0668$보다 조금 크다. $S$가 정수값이므로 경계를 $99.5$로 잡는 \textbf{연속성 보정}을 하면 $\Prob(Z\le-1.42)\approx0.0783$으로 정확한 값과 거의 같아진다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 2] 1. (배점 비공개, 15점 가정)}
+꺼낸 카드에 적힌 수를 확률변수 $X$라 하면 $X$는 $1,2,3$을 각각 확률 $\frac13$로 가지므로
+\[\E(X)=\frac{1+2+3}3=2,\qquad \V(X)=\frac{(1-2)^2+(2-2)^2+(3-2)^2}3=\frac23.\]
+\pts{4점}
+
+카드를 다시 넣으므로 각 시행은 독립이고, 크기 $54$인 표본의 표본평균 $\overline X$에 대하여
+\[\E(\overline X)=2,\qquad \V(\overline X)=\frac{\V(X)}{54}=\frac1{81}.\]
+$n=54$가 충분히 크므로 $\overline X$는 근사적으로 정규분포 $\mathrm N\!\left(2,\frac1{81}\right)$을 따른다. \pts{4점}
+
+따라서
+\[\E(-2\overline X)=-2\E(\overline X)=-4,\qquad \V(-2\overline X)=(-2)^2\V(\overline X)=\frac4{81}\]
+이고, $-2\overline X$는 근사적으로 $\mathrm N\!\left(-4,\frac4{81}\right)$을 따른다. \pts{3점}
+
+$Z=\dfrac{-2\overline X+4}{2/9}$는 표준정규분포를 따르므로
+\[\Prob\!\left(-2\overline X\ge-\frac{11}3\right)=\Prob\!\left(Z\ge\frac{-\frac{11}3+4}{\frac29}\right)=\Prob(Z\ge1.5)=0.5-0.4332=0.0668.\]
+\pts{4점}
+\end{answer}
+
+\clearpage
+\probhead{10-3}{방 통과 게임과 이항분포}{2023}{경희대(자연계 오전) 수시 [논제 3]}\label{sec:2023-p04}
+
+\redheading{기출문제}
+\univhead{경희대학교(자연계 오전) 수시}
+{조건부 확률, 독립시행의 확률}
+{수학 4$\sim$6문항 내외}
+{120분}
+
+\textbf{[문항]} 다음 제시문을 읽고 논제에 답하시오. (100점)
+\begin{jesi}
+[바] 어떤 시행에서 사건 $A$가 일어날 확률이 $p$ $(0<p<1)$일 때, 이 시행을 $n$회 반복하는 독립시행에서 사건 $A$가 $r$회 일어날 확률은
+\[\C nr\,p^r(1-p)^{n-r}\quad(\text{단, }r=0,1,2,\dots,n)\]
+
+[사] 사건 $A$가 일어났을 때의 사건 $B$의 조건부확률은
+\[\Prob(B\mid A)=\frac{\Prob(A\cap B)}{\Prob(A)}\quad(\text{단, }\Prob(A)>0)\]
+\end{jesi}
+\textbf{논제 3.} 아래 그림과 같이 운동장 안에 $(n+1)$개의 연결된 방이 있다. 모든 $i=1,2,\dots,n$에 대하여 방 $i$에는 두 개의 출구가 있어서, 그 중 하나만 방 $(i+1)$과 연결되어 있고 다른 하나는 운동장으로 나오는 출구이다. 방 $(n+1)$에는 운동장으로 나오는 출구만 있다.
+
+\begin{center}
+\begin{tikzpicture}[x=1.75cm,y=1cm,font=\small]
+\foreach \i/\t in {0/방 1,1/방 2,2/방 3,4/방 $n$,5/방 $(n+1)$}{
+  \draw (\i,0) rectangle +(0.85,0.8); \node at (\i+0.425,0.4) {\t};}
+\node at (3.425,0.4) {$\cdots$};
+\foreach \i in {0,1,2,4}{\draw[->] (\i+0.85,0.4)--(\i+1,0.4); \draw[->] (\i+0.425,0)--(\i+0.425,-0.45);}
+\draw[->] (5.425,0)--(5.425,-0.45);
+\node[anchor=east] at (-0.1,-0.6) {운동장};
+\draw[->,thick] (-0.5,0.4)--(0,0.4);
+\end{tikzpicture}
+\end{center}
+
+각각 $1,2,\dots,n$번 조끼를 입은 학생들이 운동장에 모여 있고 아래와 같은 규칙으로 방을 통과하는 게임에 참여한다.
+\begin{enumerate}[label=(\alph*),itemsep=0pt,topsep=2pt]
+\item[(가)] $1$번 조끼를 입은 학생부터 조끼 번호의 오름차순으로 한 명씩 방 $1$로 들어간다.
+\item[(나)] 모든 $i=1,2,\dots,n$에 대하여 방 $i$에 처음으로 도착한 학생은 두 개의 출구 중 하나를 선택한다. 이때 다음 방으로 연결된 출구를 선택하면 이 학생은 다음 방으로 가고, 그렇지 않으면 운동장으로 나온다. 방 $(n+1)$에 도착한 모든 학생은 상품을 받고 출구를 통해 운동장으로 나온다. (단, 지나온 길을 되돌아가지는 않는다.)
+\item[(다)] 먼저 출발한 학생이 운동장으로 나오면, 그 다음 학생은 방 $1$로 들어간다. 먼저 출발한 학생이 방 $i$의 출구($i=1,2,\dots,n$)에서 운동장으로 나오면, 그 다음에 출발하는 학생은 방 $1$부터 연결된 출구들을 통해 방 $(i+1)$로 간다. 먼저 출발한 학생이 방 $(n+1)$에서 나오면, 그 다음 학생은 항상 방 $(n+1)$까지 간다.
+\item[(라)] $n$번 조끼를 입은 학생이 방 $1$로 들어가서, 운동장으로 다시 나오면 게임은 끝난다.
+\end{enumerate}
+모든 $i=1,2,\dots,n$에 대하여 방 $i$의 두 개의 출구 중에서 운동장으로 나오는 출구를 선택할 확률은 $\frac12$이며, 각각의 선택은 독립이라고 할 때, 다음 물음에 답하시오.
+
+(1) $n=7$이라고 하자. $6$번 조끼를 입은 학생이 상품을 받을 때, $3$번 조끼를 입은 학생이 상품을 받지 못하였을 확률을 구하고, 그 근거를 논술하시오. (17점)
+\solspace[6.5cm]
+
+(2) $n=400$일 때 상품을 받은 학생이 $190$명 이상일 사건을 $A$라 하고, $n=72$일 때 상품을 받은 학생이 $k$명 이상일 사건을 $B$라고 하자. 이때, $\Prob(A)\le\Prob(B)$를 만족하는 자연수 $k$의 최댓값을 구하고, 그 근거를 논술하시오. (20점)
+\solspace[7cm]
+
+\src{2023 수리논술나침반 XV, 11. 경희대학교(자연계 오전) 수시. 제시문 [가]$\sim$[마]와 논제 1, 2(미적분)는 생략. 그림은 원본을 바탕으로 다시 그림}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름 — (1)}
+\begin{flow}
+\item 각 방 $1,\dots,n$에서의 선택은 \textbf{처음 도착한 학생이 단 한 번} 한다. 운동장 출구 선택 하나마다 학생 한 명이 탈락한다.
+\item 운동장 출구를 고른 방의 수를 $X$라 하면 $1,\dots,X$번 학생이 탈락하고 $X+1,\dots,n$번 학생이 상품을 받는다. 따라서 $X\sim\mathrm B\left(n,\frac12\right)$이고 ``$j$번 학생이 상품'' $\iff X\le j-1$.
+\item $C$: $6$번 상품 $\iff X\le5$, $D$: $3$번 탈락 $\iff X\ge3$. $C\cap D\iff 3\le X\le5$.
+\item $\Prob(C)=\dfrac{120}{128}$, $\Prob(C\cap D)=\dfrac{35+35+21}{128}=\dfrac{91}{128}$ $\Rightarrow$ $\Prob(D\mid C)=\dfrac{91}{120}$.
+\end{flow}
+\textbf{논리 흐름 — (2)}
+\begin{flow}
+\item 상품을 받은 학생 수는 $n-X$. $A$: $X_A\le210$, $X_A\sim\mathrm B(400,\frac12)$, $B$: $X_B\le72-k$, $X_B\sim\mathrm B(72,\frac12)$.
+\item 정규근사: $X_A\approx\mathrm N(200,10^2)$, $X_B\approx\mathrm N(36,(\sqrt{18})^2)$.
+\item $\Prob(A)\approx\Prob(Z\le1)$, $\Prob(B)\approx\Prob\left(Z\le\frac{36-k}{\sqrt{18}}\right)$. 표준정규분포의 누적확률은 증가하므로 $\frac{36-k}{\sqrt{18}}\ge1$.
+\item $k\le36-3\sqrt2\approx31.76$ $\Rightarrow$ $k=31$ (대학 답안).
+\end{flow}
+
+\textbf{사용 개념}\quad 독립시행, 이항분포, 조건부확률, 이항분포의 정규근사, 표준화.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 이 문항의 진짜 관문은 \textbf{모델링}: ``상품을 받지 못한 학생 수 $=$ 운동장 출구가 선택된 방의 수''임을 논증하는 문장. 각 방의 선택이 정확히 한 번씩 일어나고(게임이 끝날 때 모든 방이 결정됨), 탈락자는 앞 번호부터 차례로 나온다는 점을 적는다.
+\item (1) 사건 $C$, $D$를 $X$의 범위로 번역한 뒤 조건부확률의 정의에 대입.
+\item (2) 제시문에 정규근사가 없으므로 ``$n$이 충분히 크므로 이항분포를 정규분포로 근사한다''를 \textbf{명시}해야 한다.
+\item \textbf{주의(근사의 한계)}: 실제 이항분포로 정확히 계산하면 $\Prob(A)\approx0.8531$, $k=32$일 때 $\Prob(B)\approx0.8556$, $k=33$일 때 $\approx0.7952$이므로 \textbf{정확한 최댓값은 $32$}이다. 연속성 보정을 하면($\Prob(Z\le1.05)$와 $\Prob\big(Z\le\frac{36.5-k}{\sqrt{18}}\big)$ 비교) $k\le32.04$로 역시 $32$. 대학 답안의 $31$은 ``보정 없는 정규근사''라는 출제 의도 안에서의 답이다. 구술에서 이 차이를 설명할 수 있으면 큰 가산점이다.
+\end{itemize}
+
+\relconcepts{정의~7.1, 정의~8.2, 정리~\ref{thm:normapprox}}
+
+\redheading{더 알아보기}
+\begin{deeper}{근사 오차와 베리--에신 정리}
+정규근사의 오차는 대략 $\dfrac{C}{\sqrt{np(1-p)}}$ 크기이다(베리--에신 정리, $C<0.48$). $n=72$, $p=\frac12$이면 $\sqrt{18}\approx4.24$로 오차 한계가 $0.1$ 정도까지 갈 수 있어, 두 확률의 차가 $0.003$밖에 나지 않는 경계($k=32$)에서는 근사로 판정하기 어렵다. 이산분포의 계단 하나 폭($\frac1{\sqrt{18}}\approx0.24$)을 반으로 나누는 연속성 보정이 오차를 크게 줄인다.
+\end{deeper}
+
+\begin{deeper}{같은 구조의 다른 모델 — 탈락자 수는 왜 이항분포인가}
+이 게임은 ``방의 선택을 미리 모두 해 두고 학생을 보내도 결과가 같다''는 \textbf{결합(coupling)} 아이디어로 보면 간단하다. 각 방의 동전 던지기를 먼저 해 두면, 학생들은 그 결과를 차례로 ``소비''할 뿐이다. 확률론에서 복잡한 과정을 미리 뽑아 둔 독립 확률변수들의 함수로 표현하는 것은 매우 강력한 기법이다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{논제 3 (1) (17점)}
+각 방 $i$ ($1\le i\le n$)의 출구 선택은 그 방에 처음 도착한 학생이 한 번만 하고, 이후 학생은 연결된 출구로 지나간다. 운동장 출구가 선택될 때마다 그 학생이 탈락하고 다음 학생은 다음 방부터 새로 선택한다. 따라서 운동장 출구가 선택된 방의 수를 $X$라 하면 $1$번부터 $X$번 학생까지 탈락하고 나머지 학생은 모두 상품을 받는다. 각 선택은 확률 $\frac12$로 독립이므로 $X\sim\mathrm B(n,\frac12)$이다. \pts{7점}
+
+$n=7$일 때 $6$번 학생이 상품을 받는 사건을 $C$, $3$번 학생이 상품을 받지 못하는 사건을 $D$라 하면 $C=\{X\le5\}$, $D=\{X\ge3\}$이므로
+\[\Prob(C)=\sum_{r=0}^{5}\C7r\left(\tfrac12\right)^7=\tfrac{120}{128},\qquad \Prob(C\cap D)=\sum_{r=3}^{5}\C7r\left(\tfrac12\right)^7=\tfrac{91}{128}.\] \pts{7점}
+
+조건부확률의 정의에 의해 $\Prob(D\mid C)=\dfrac{91/128}{120/128}=\dfrac{91}{120}$. \pts{3점}
+\end{answer}
+
+\begin{answer}{논제 3 (2) (20점)}
+(1)에서처럼 상품을 받지 못한 학생 수를 $X_A$ ($n=400$), $X_B$ ($n=72$)라 하면 $X_A\sim\mathrm B(400,\frac12)$, $X_B\sim\mathrm B(72,\frac12)$이고
+\[A=\{X_A\le210\},\qquad B=\{X_B\le72-k\}.\] \pts{5점}
+
+$X_A$의 평균 $200$, 표준편차 $\sqrt{400\cdot\frac12\cdot\frac12}=10$, $X_B$의 평균 $36$, 표준편차 $\sqrt{18}$이고 $n$이 충분히 크므로 각각 정규분포 $\mathrm N(200,10^2)$, $\mathrm N(36,18)$로 근사한다. $Z$를 표준정규분포를 따르는 확률변수라 하면
+\[\Prob(A)\approx\Prob\!\left(Z\le\tfrac{210-200}{10}\right)=\Prob(Z\le1),\qquad \Prob(B)\approx\Prob\!\left(Z\le\tfrac{36-k}{\sqrt{18}}\right).\] \pts{9점}
+
+$\Prob(Z\le z)$는 $z$에 대한 증가함수이므로 $\Prob(A)\le\Prob(B)\iff1\le\dfrac{36-k}{\sqrt{18}}\iff k\le36-3\sqrt2\approx31.76$. 따라서 자연수 $k$의 최댓값은 $31$이다. \pts{6점}
+
+\smallskip
+{\small\color{red!55!black}(참고) 이항분포로 정확히 계산하면 $\Prob(A)\approx0.8531$, $k=32$일 때 $\Prob(B)\approx0.8556$이어서 최댓값은 $32$이다. 위 답은 연속성 보정 없는 정규근사를 쓴 대학 예시답안을 따른 것이다.}
+\end{answer}
+
+\clearpage
+\probhead{10-4}{표본평균의 분포와 윷짝의 홀짝}{2023}{한양대(자연계 오전) 수시 [문항 2-2, 3]}\label{sec:2023-p19}
+
+\redheading{기출문제}
+\univhead{한양대학교(자연계 오전) 수시}
+{정규분포, 평균, 표준편차, 모평균, 이항정리}
+{수학(2문항, 6문제)}
+{90분}
+
+\textbf{[문항 2]} 다음 물음에 답하시오. (50점)
+
+2. (15점) 평균이 $m$, 표준편차가 $\sigma$인 정규분포를 따르는 모집단에서 크기가 $n$인 표본을 임의추출할 때, 표본평균을 $\overline X$라 하자. 이 모집단의 확률변수를 $X$라 할 때, 두 확률변수 $X$, $\overline X$가 다음 세 조건을 만족시킨다. 이때, $m+\sigma+n$의 값을 구하시오.\\
+(단, $Z$가 표준정규분포를 따르는 확률변수일 때, $\Prob(0\le Z\le1.5)=0.4332$, $\Prob(0\le Z\le2.0)=0.4772$, $\Prob(0\le Z\le2.5)=0.4938$로 계산한다.)
+\begin{jesi}
+(가) $\Prob(X\ge8)+\Prob(\overline X\ge8)=1$\\
+(나) $\Prob(X\ge12)+\Prob(\overline X\ge7.5)=1$\\
+(다) 표본평균의 값이 $\overline x$일 때, $m$에 대한 신뢰도 $95.44\%$의 신뢰구간이 $\overline x-1\le m\le\overline x+1$이다.
+\end{jesi}
+\solspace[7cm]
+
+3. (15점) 평평한 면과 둥근 면이 나올 확률이 각각 $p$, $1-p$인 윷짝 한 개를 $2023$번 던졌을 때, 평평한 면이 나온 횟수가 짝수일 확률을 $p$에 대한 식으로 나타내시오. (단, $0$은 짝수이다.)
+\solspace[7cm]
+
+\src{2023 수리논술나침반 XV, 40. 한양대학교(자연계 오전) 수시. [문항 1](도형·미적분)과 [문항 2]의 1(등비급수·치환적분)은 생략. 대학 답안은 소문항 2, 3을 각각 15점, 20점으로 표기(문제지는 15점, 15점). 대학 답안의 ``또는 $\frac12-\frac{(1-2p)^{2023}}{2}$''는 부호 오류}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름 — 2}
+\begin{flow}
+\item $X\sim\mathrm N(m,\sigma^2)$, $\overline X\sim\mathrm N\!\left(m,\frac{\sigma^2}n\right)$. 둘 다 $m$에 대해 대칭.
+\item (가): $\Prob(Z\ge a)+\Prob(Z\ge a\sqrt n)=1$ ($a=\frac{8-m}\sigma$) $\Rightarrow$ $\Prob(Z\ge a)=\Prob(Z\le a\sqrt n)=\Prob(Z\ge-a\sqrt n)$ $\Rightarrow$ $a=-a\sqrt n$ $\Rightarrow$ $a=0$, $m=8$.
+\item (나): 같은 논리로 $\frac{12-8}{\sigma}=-\frac{7.5-8}{\sigma/\sqrt n}$ $\Rightarrow$ $4=0.5\sqrt n$ $\Rightarrow$ $n=64$.
+\item (다): $95.44\%$ $\leftrightarrow$ $z=2$ ($2\times0.4772$). 신뢰구간 반폭 $2\cdot\frac{\sigma}{8}=1$ $\Rightarrow$ $\sigma=4$.
+\item $m+\sigma+n=76$.
+\end{flow}
+\textbf{논리 흐름 — 3}
+\begin{flow}
+\item 평평한 면의 횟수 $K\sim\mathrm B(2023,p)$, 구하는 것은 $\sum_{k\text{ 짝수}}\C{2023}kp^k(1-p)^{2023-k}$.
+\item 이항정리: $\{(1-p)+p\}^{2023}=1$, $\{(1-p)-p\}^{2023}=(1-2p)^{2023}$. 더하면 홀수 $k$의 항이 소거.
+\item $\Prob(K\text{ 짝수})=\dfrac{1+(1-2p)^{2023}}{2}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 정규분포의 대칭성, 표본평균의 분포, 표준화, 모평균의 신뢰구간, 이항분포, 이항정리(홀짝 항 분리).
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 2. ``$\Prob(\cdot)+\Prob(\cdot)=1$''은 정규분포 \textbf{대칭성}의 신호이다. 표준화한 두 값이 \textbf{서로 부호만 반대}여야 한다는 문장이 핵심. 대학 답안은 (가)에서 바로 $m=8$이라 했지만, 유일성(왜 $8$이어야만 하는지)까지 쓰면 더 좋다.
+\item 표본평균의 표준편차는 $\frac{\sigma}{\sqrt n}$. 신뢰도 $95.44\%$에 대응하는 $z=2$를 주어진 표에서 읽는 근거($0.4772\times2=0.9544$)를 적는다.
+\item 3. $(1-2p)^{2023}$과 $(2p-1)^{2023}$은 지수가 홀수라 \textbf{부호가 반대}이다. 따라서 답은 $\frac{1+(1-2p)^{2023}}2=\frac{1-(2p-1)^{2023}}2$이고, 대학 답안의 ``또는 $\frac12-\frac{(1-2p)^{2023}}2$''는 틀린 식이다($p=0$을 넣으면 확률 $1$이어야 하는데 $0$이 된다).
+\item 검산 습관: $p=0$ (항상 둥근 면 $\Rightarrow$ $0$번, 짝수, 확률 $1$), $p=1$ ($2023$번, 홀수, 확률 $0$), $p=\frac12$ (확률 $\frac12$).
+\end{itemize}
+
+\relconcepts{정의~\ref{def:normal}, 정리~\ref{thm:sample}, 정리~\ref{thm:ci}, 정리~8.5}
+
+\redheading{더 알아보기}
+\begin{deeper}{점화식으로 보기 — 마르코프 연쇄}
+$n$번 던진 후 짝수일 확률을 $e_n$이라 하면 $e_{n+1}=e_n(1-p)+(1-e_n)p$, 즉 $e_{n+1}-\frac12=(1-2p)\left(e_n-\frac12\right)$. $e_0=1$이므로 $e_n=\frac12+\frac12(1-2p)^n$. $0<p<1$이면 $|1-2p|<1$이라 $e_n\to\frac12$: 오래 던질수록 홀짝은 공평해진다. 이 ``$\frac12$로 지수적으로 수렴''하는 현상은 두 상태 마르코프 연쇄의 혼합(mixing)이다.
+\end{deeper}
+
+\begin{deeper}{윷놀이의 확률}
+윷짝 $4$개를 던져 평평한 면의 개수가 $0,1,2,3,4$이면 각각 모, 도, 개, 걸, 윷이다. 평평한 면이 나올 확률이 $p$이면 개($2$개)의 확률은 $6p^2(1-p)^2$이고 $p=\frac12$일 때 $\frac38$로 가장 흔하다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문항 2] 2 (15점)}
+$X\sim\mathrm N(m,\sigma^2)$이므로 $\overline X\sim\mathrm N\!\left(m,\frac{\sigma^2}{n}\right)$이고, $Z_1=\frac{X-m}{\sigma}$, $Z_2=\frac{\overline X-m}{\sigma/\sqrt n}$은 표준정규분포를 따른다. \pts{3점}
+
+(가) $a=\frac{8-m}\sigma$라 하면 $\Prob(Z\ge a)+\Prob(Z\ge a\sqrt n)=1$, 즉 $\Prob(Z\ge a)=\Prob(Z<a\sqrt n)=\Prob(Z>-a\sqrt n)$. $\Prob(Z\ge t)$는 $t$에 대해 감소하므로 $a=-a\sqrt n$, $a=0$이고 $m=8$. \pts{4점}
+
+(나) 같은 방법으로 $\frac{12-8}{\sigma}=-\frac{7.5-8}{\sigma/\sqrt n}=\frac{0.5\sqrt n}{\sigma}$이므로 $\sqrt n=8$, $n=64$. \pts{4점}
+
+(다) $\Prob(|Z|\le2)=2\times0.4772=0.9544$이므로 신뢰도 $95.44\%$의 신뢰구간은 $\overline x-2\cdot\frac{\sigma}{8}\le m\le\overline x+2\cdot\frac\sigma8$. 따라서 $\frac{\sigma}{4}=1$, $\sigma=4$. \pts{3점}
+
+그러므로 $m+\sigma+n=8+4+64=76$. \pts{1점}
+\end{answer}
+
+\begin{answer}{[문항 2] 3 (15점)}
+평평한 면이 나온 횟수를 $K$라 하면 각 시행은 독립이므로 $K\sim\mathrm B(2023,p)$이고, $q=1-p$에 대해 구하는 확률은 $\displaystyle\sum_{k\text{ 짝수}}\C{2023}kp^kq^{2023-k}$이다. \pts{4점}
+
+이항정리에 의해
+\begin{align*}
+(q+p)^{2023}&=\sum_{k=0}^{2023}\C{2023}kp^kq^{2023-k}=1,\\
+(q-p)^{2023}&=\sum_{k=0}^{2023}\C{2023}k(-1)^kp^kq^{2023-k}.
+\end{align*}
+\pts{5점}
+
+두 식을 더하면 $k$가 홀수인 항은 소거되고 짝수인 항은 두 배가 되므로
+\[1+(1-2p)^{2023}=2\sum_{k\text{ 짝수}}\C{2023}kp^kq^{2023-k}.\]
+따라서 구하는 확률은
+\[\frac{1+(1-2p)^{2023}}{2}\quad\left(=\frac12-\frac{(2p-1)^{2023}}{2}\right).\]
+\pts{6점}
+\end{answer}
+
+\clearpage
+\probhead{10-5}{초기하분포, 최단경로의 분포, 신뢰구간의 길이}{2024}{한양대(오전) 수시 [문항 2]}\label{sec:2024-p20}
+
+\redheading{기출문제}
+\univhead{한양대학교(오전) 수시}
+{이산확률변수, 기댓값, 정규분포, 표준정규분포, 표본평균, 표본표준편차, 신뢰도, 신뢰구간}
+{수학 (2문항, 6문제)}
+{90분}
+
+\textbf{[문항 2]} 다음 제시문을 읽고 물음에 답하시오. (50점)
+\begin{jesi}
+\begin{minipage}[t]{0.66\linewidth}
+<가> 파란 상자에는 숫자 $1,2,3,4$가 하나씩 적혀 있는 $4$개의 공이 들어 있고, 빨간 상자에는 숫자 $5$가 적혀 있는 공이 $4$개, 숫자 $6$이 적혀 있는 공이 $3$개 들어 있다. 파란 상자에서 임의로 $1$개의 공을 꺼낼 때 공에 적힌 수를 $k$, 빨간 상자에서 임의로 $4$개의 공을 동시에 꺼낼 때 숫자 $5$가 적힌 공의 개수를 $l$이라 하자.
+
+\medskip
+<나> 평균이 $10$, 표준편차가 $4$인 확률변수 $X$에 대하여, 확률변수 $Y=-0.5X+5$의 평균을 $m$, 표준편차를 $\sigma$라 하자. 정규분포 $\mathrm N(m,\sigma^2)$을 따르는 모집단에서 크기가 $n$인 표본을 임의추출하여 추정한 모평균 $m$에 대한 신뢰도 $98.76\%$의 신뢰구간은 $a\le m\le b$이고 신뢰도 $86.64\%$의 신뢰구간은 $c\le m\le d$이다. 단, $Z$가 표준정규분포를 따르는 확률변수일 때, $Z$에 대한 확률은 오른쪽 표준정규분포표를 이용하여 계산한다.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}
+\vspace{4pt}
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|}\hline
+$z$ & $\Prob(0\le Z\le z)$\\\hline
+$1.0$ & $0.3413$\\
+$1.5$ & $0.4332$\\
+$2.0$ & $0.4772$\\
+$2.5$ & $0.4938$\\\hline
+\end{tabular}
+\end{minipage}
+\end{jesi}
+
+1. 제시문 <가>에서 주어진 $k$, $l$에 대하여 $\dfrac kl$의 값을 확률변수 $W$라 할 때, $W$의 기댓값 $\E(W)$를 구하시오.
+\solspace[5.5cm]
+
+\begin{minipage}[t]{0.72\linewidth}
+2. 제시문 <가>에서 주어진 $k$, $l$에 대하여 가로의 길이가 $k$이고 세로의 길이가 $l$인 직사각형을 한 변의 길이가 $1$인 $k\times l$개의 정사각형으로 나눈 도형이 있다. 이 도형의 왼쪽 아래 꼭짓점을 A, 오른쪽 위 꼭짓점을 B라 하자. 예를 들어 오른쪽 그림은 $k=3$, $l=4$인 경우이다. 한 변의 길이가 $1$인 정사각형의 변을 따라 점 A에서 점 B까지 최단거리로 이동하는 경우의 수를 확률변수 $U$라 할 때, $\Prob(U\le10)$을 구하시오.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}
+\vspace{-4pt}\centering
+\begin{tikzpicture}[scale=0.5]
+\draw (0,0) grid (3,4);
+\fill (0,0) circle (2.5pt) node[below left] {\small A};
+\fill (3,4) circle (2.5pt) node[above right] {\small B};
+\end{tikzpicture}
+\end{minipage}
+\solspace[5.5cm]
+
+3. 제시문 <나>를 읽고 두 부등식 $1<b-a$와 $d-c<\dfrac65$을 만족시키는 자연수 $n$의 최댓값과 최솟값을 구하시오.
+\solspace[5cm]
+
+\src{2024 수리논술나침반 XVI, 37. 한양대학교(오전) 수시. [문항 1](등비급수·정적분·그래프)은 생략. 그림은 원본을 바탕으로 다시 그림. 소문항 배점 비공개}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름} — 1
+\begin{flow}
+\item $k$는 $1\sim4$에서 균등, $l$은 초기하분포: $\Prob(l=j)=\dfrac{\C4j\C3{4-j}}{\C74}$, $j=1,2,3,4$에서 $\frac4{35},\frac{18}{35},\frac{12}{35},\frac1{35}$. ($6$이 $3$개뿐이므로 $l\ge1$.)
+\item $k$와 $l$은 서로 다른 상자에서 정해지므로 독립 $\Rightarrow\E\!\left(\frac kl\right)=\E(k)\,\E\!\left(\frac1l\right)$.
+\item $\E(k)=\frac52$, $\E\!\left(\frac1l\right)=\frac{4}{35}+\frac{9}{35}+\frac{4}{35}+\frac{1}{140}=\frac{69}{140}$ $\Rightarrow\E(W)=\frac{69}{56}$.
+\end{flow}
+\textbf{논리 흐름} — 2
+\begin{flow}
+\item $U=\C{k+l}{k}$. $(k,l)$의 $16$가지 표를 만들고 $U\le10$인 칸을 고른다: $k=1$이면 모든 $l$, $k=2$이면 $l\le3$, $k=3$이면 $l\le2$, $k=4$이면 $l=1$.
+\item $\Prob(U\le10)=\frac14\left(1+\frac{34}{35}+\frac{22}{35}+\frac4{35}\right)=\frac{95}{140}=\frac{19}{28}$.
+\end{flow}
+\textbf{논리 흐름} — 3
+\begin{flow}
+\item $m=\E(Y)=-0.5\cdot10+5=0$, $\sigma=|{-0.5}|\cdot4=2$.
+\item $\Prob(|Z|\le2.5)=0.9876$, $\Prob(|Z|\le1.5)=0.8664$ $\Rightarrow$ 구간의 길이 $b-a=2\cdot2.5\cdot\frac{\sigma}{\sqrt n}=\frac{10}{\sqrt n}$, $d-c=\frac{6}{\sqrt n}$.
+\item $1<\frac{10}{\sqrt n}\Rightarrow n<100$, $\frac6{\sqrt n}<\frac65\Rightarrow n>25$ $\Rightarrow$ 최댓값 $99$, 최솟값 $26$.
+\end{flow}
+
+\textbf{사용 개념}\quad 초기하분포, 독립인 확률변수의 곱의 기댓값, 최단경로의 수, 확률변수의 일차변환, 표본평균의 분포, 모평균의 신뢰구간.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 1번에서 대학 답안은 $W$의 값 $11$가지로 분포표를 만들었다. 독립성으로 $\E(k)\E(1/l)$로 쪼개면 계산이 훨씬 짧다. 단 $\E\!\left(\frac1l\right)\ne\frac1{\E(l)}$임에 주의($\E(l)=\frac{16}{7}$, $\frac{7}{16}\ne\frac{69}{140}$).
+\item 2번은 표 하나로 끝나지만, $U\le10$인 칸을 고를 때 \textbf{$(2,3)$과 $(3,2)$의 $U=10$}이 포함되는 경계에 주의.
+\item 3번에서 신뢰구간의 길이는 표본평균 $\bar y$와 \textbf{무관}하고 $n$에만 의존한다는 점을 써야 부등식을 풀 수 있다. $\sigma(aX+b)=|a|\sigma(X)$의 절댓값도 놓치지 말자.
+\item 구술 질문 예: 신뢰도가 높을수록 구간이 넓어지는 이유? 같은 $n$에서 더 확실하게 $m$을 포함하려면 더 넓게 잡아야 한다. 정밀도와 신뢰도는 $n$을 늘려야만 동시에 좋아진다.
+\end{itemize}
+
+\relconcepts{정의~\ref{def:aux-2024-20-hyp-p20}, 정리~9.2, 정리~\ref{thm:sample}, 정리~\ref{thm:ci}}
+
+\redheading{보조 개념}
+\begin{defn}{확률질량함수와 초기하분포}{aux-2024-20-hyp-p20}
+$N$개 중 성공 $K$개가 있는 모집단에서 $n$개를 동시에 꺼낼 때 성공의 개수 $X$의 분포는
+\[\Prob(X=j)=\frac{\C Kj\,\C{N-K}{n-j}}{\C Nn}.\]
+\src{정석 p.142 / 논증 p.102}
+\end{defn}
+
+\redheading{더 알아보기}
+\begin{deeper}{독립이면 $\E(XY)=\E(X)\E(Y)$}
+$X$, $Y$가 독립이면 $\E(XY)=\sum_{x,y}xy\Prob(X=x)\Prob(Y=y)=\E(X)\E(Y)$. 1번의 $\E(k/l)=\E(k)\E(1/l)$은 $k$와 $1/l$이 독립이므로 성립한다. 독립이 아니면 일반적으로 $\E(XY)=\E(X)\E(Y)+\mathrm{Cov}(X,Y)$이고, 공분산이 $0$이 아닐 수 있다.
+\end{deeper}
+
+\begin{deeper}{표본 크기 정하기}
+``오차 한계를 $E$ 이하로, 신뢰도 $\alpha$로'' 추정하려면 $z_0\frac{\sigma}{\sqrt n}\le E$에서 $n\ge\left(\frac{z_0\sigma}{E}\right)^2$. 오차를 절반으로 줄이려면 표본을 $4$배로 늘려야 한다. 3번의 두 부등식은 이 관계를 거꾸로 사용한 것이다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문항 2] (배점 비공개, 가정 배점 1: 15점, 2: 15점, 3: 20점)}
+\textbf{1.} $k$는 $1,2,3,4$를 각각 확률 $\frac14$로 가지므로 $\E(k)=\frac52$. 빨간 상자의 $7$개 공에서 $4$개를 동시에 꺼낼 때 $6$이 적힌 공은 $3$개뿐이므로 $l\ge1$이고
+\[\Prob(l=j)=\frac{\C4j\,\C3{4-j}}{\C74}:\quad\frac4{35},\ \frac{18}{35},\ \frac{12}{35},\ \frac1{35}\quad(j=1,2,3,4).\] \pts{6점}
+
+$k$와 $l$은 서로 다른 상자에서 독립적으로 정해지므로
+\[\E(W)=\E(k)\,\E\!\left(\frac1l\right)=\frac52\left(\frac4{35}+\frac{18}{70}+\frac{12}{105}+\frac{1}{140}\right)=\frac52\times\frac{69}{140}=\frac{69}{56}.\] \pts{9점}
+
+\textbf{2.} A에서 B까지 최단거리로 이동하는 경우의 수는 오른쪽 $k$번, 위쪽 $l$번의 나열이므로 $U=\dfrac{(k+l)!}{k!\,l!}$이다. $(k,l)$에 따른 $U$의 값은 다음과 같다. \pts{5점}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|cccc}
+$k\backslash l$ & $1$ & $2$ & $3$ & $4$\\\hline
+$1$ & $2$ & $3$ & $4$ & $5$\\
+$2$ & $3$ & $6$ & $10$ & $15$\\
+$3$ & $4$ & $10$ & $20$ & $35$\\
+$4$ & $5$ & $15$ & $35$ & $70$
+\end{tabular}
+\end{center}
+$U\le10$인 경우는 $k=1$ (모든 $l$), $k=2$ ($l=1,2,3$), $k=3$ ($l=1,2$), $k=4$ ($l=1$)이므로
+\[\Prob(U\le10)=\frac14\left(1+\frac{4+18+12}{35}+\frac{4+18}{35}+\frac4{35}\right)=\frac14\times\frac{95}{35}=\frac{19}{28}.\] \pts{10점}
+
+\textbf{3.} $m=\E(Y)=-0.5\E(X)+5=0$, $\sigma=|{-0.5}|\sigma(X)=2$이다. 표본평균을 $\bar y$라 하면 $\Prob(|Z|\le2.5)=2\times0.4938=0.9876$, $\Prob(|Z|\le1.5)=2\times0.4332=0.8664$이므로
+\[a,\,b=\bar y\mp2.5\frac{\sigma}{\sqrt n},\qquad c,\,d=\bar y\mp1.5\frac{\sigma}{\sqrt n}.\] \pts{8점}
+
+따라서 $b-a=\dfrac{5\sigma}{\sqrt n}=\dfrac{10}{\sqrt n}$, $d-c=\dfrac{3\sigma}{\sqrt n}=\dfrac{6}{\sqrt n}$이다. \pts{4점}
+
+$1<\dfrac{10}{\sqrt n}$에서 $n<100$, $\dfrac6{\sqrt n}<\dfrac65$에서 $n>25$이므로 $26\le n\le99$. 자연수 $n$의 최댓값은 $99$, 최솟값은 $26$이다. \pts{8점}
+\end{answer}
+
+\clearpage
+\probhead{10-6}{삼각형·사다리꼴 모양 확률밀도함수와 중앙값}{2026}{경희대(자연계열) 모의 [논제 Ⅰ]}\label{sec:2026-p04}
+
+\redheading{기출문제}
+\univhead{경희대학교(자연계열) 모의}
+{연속확률변수, 확률밀도함수}
+{수학(3문항, 6문제)}
+{120분}
+
+\begin{jesi}
+※ 다음 제시문을 읽고 다음 질문에 답하시오. (100점)
+
+[가] 연속확률변수 $X$의 확률밀도함수 $f(x)$ $(\alpha\le x\le\beta)$에 대하여
+\begin{enumerate}[label=(\arabic*),itemsep=0pt,topsep=2pt]
+\item $f(x)\ge0$
+\item $f(x)$의 그래프와 $x$축 및 두 직선 $x=\alpha$, $x=\beta$로 둘러싸인 부분의 넓이는 $1$이다.
+\item 두 상수 $a$, $b$ $(\alpha\le a\le b\le\beta)$에 대하여 $\Prob(a\le X\le b)$는 $f(x)$의 그래프와 $x$축 및 두 직선 $x=a$, $x=b$로 둘러싸인 부분의 넓이이다.
+\end{enumerate}
+[나]$\sim$[마] (삼각함수의 덧셈정리, 정사영, 원의 접선, 등비급수 — 생략)
+\end{jesi}
+
+\textbf{[논제 Ⅰ]} 상수 $a$와 $m$에 대하여, 연속확률변수 $X$의 확률밀도함수 $f(x)$ $(0\le x\le1)$가
+\[f(x)=\begin{cases}mx&(0\le x\le a)\\[2pt]\dfrac{am}{1-2a}(x-a)+am&(a<x\le1-a)\\[6pt]-2m(x-1)&(1-a<x\le1)\end{cases}\]
+로 주어지고, $\Prob\left(0\le X\le\frac12\right)=\frac38$이라고 할 때, 다음 물음에 답하시오. $\left(\text{단, }a<\frac12\right)$
+
+(1) 상수 $a$와 $m$의 값을 구하고, 그 근거를 논술하시오. (14점)
+\solspace[7cm]
+
+(2) $\Prob(0\le X\le x)\times\Prob(x\le X\le1)$의 값이 최대가 되도록 하는 $x$의 값을 구하고, 그 근거를 논술하시오. (16점)
+\solspace[7cm]
+
+\src{2026 수리논술나침반 XVIII, 08. 경희대학교(자연계열) 모의. [논제 Ⅱ](원·정사영), [논제 Ⅲ](등비급수)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{(1) 논리 흐름}
+\begin{flow}
+\item 그래프는 $(0,0)\to(a,am)\to(1-a,2am)\to(1,0)$을 잇는 꺾은선. 세 조각의 넓이(삼각형·사다리꼴·삼각형)를 더해 전체 넓이 $=\frac32m(a-a^2)=1$.
+\item $a<\frac12$이므로 $x=\frac12$는 가운데 구간에 있다. $\Prob(0\le X\le\frac12)$ = 삼각형 + 사다리꼴 $=ma\left(\frac58-\frac34a\right)=\frac38$.
+\item 두 식에서 $m$을 소거하면 일차방정식 $\Rightarrow a=\frac13$, $m=3$.
+\end{flow}
+\textbf{(2) 논리 흐름}
+\begin{flow}
+\item $t=\Prob(0\le X\le x)$로 두면 $\Prob(x\le X\le1)=1-t$ (연속확률변수이므로 한 점의 확률은 $0$).
+\item $t(1-t)\le\frac14$, 등호는 $t=\frac12$. 즉 $x$는 $X$의 중앙값.
+\item $a=\frac13$, $m=3$이면 가운데 조각의 기울기도 $3$이라 $f(x)=3x$ ($0\le x\le\frac23$), $6-6x$ ($\frac23<x\le1$).
+\item $\Prob(0\le X\le\frac23)=\frac23>\frac12$이므로 중앙값은 $[0,\frac23]$ 안: $\frac32x^2=\frac12\Rightarrow x=\frac1{\sqrt3}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 확률밀도함수의 조건, 넓이로서의 확률, 누적분포함수, 중앙값, 이차함수(또는 산술·기하평균)의 최대.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (1)에서 $\frac12$가 어느 구간에 있는지 근거($a<\frac12<1-a$)를 먼저 쓴다. 이것을 빠뜨리면 $\Prob(0\le X\le\frac12)$ 식이 왜 그 모양인지 설명이 안 된다.
+\item (2)의 핵심은 ``곱 $t(1-t)$를 $t$에 대한 함수로 보는 것''이다. $x$에 대해 미분하려 하면 계산이 길어진다. $t$가 $x$의 증가함수(누적분포함수)라는 점도 언급하면 완벽하다.
+\item $\Prob(x\le X\le1)=1-\Prob(0\le X\le x)$에서 $\Prob(X=x)=0$을 썼다는 것을 구술에서 물을 수 있다.
+\item 검산: $a=\frac13$, $m=3$이면 전체 넓이 $\frac12\cdot\frac23\cdot2+\frac12\cdot\frac13\cdot2=1$, $\Prob(X\le\frac12)=\frac32\cdot\frac14=\frac38$. 대학 예시답안과 일치.
+\end{itemize}
+
+\relconcepts{정의~\ref{def:aux-2026-04-pdf-p04}, 정의~\ref{def:aux-2026-04-cdf-p04}, 정리~\ref{thm:aux-2026-04-prodmax-p04}}
+
+\redheading{보조 개념}
+\begin{defn}{연속확률변수와 확률밀도함수}{aux-2026-04-pdf-p04}
+구간 $[\alpha,\beta]$의 모든 실수 값을 가질 수 있는 확률변수 $X$에 대하여 함수 $f(x)$가 $f(x)\ge0$, $\int_\alpha^\beta f(x)\,dx=1$, $\Prob(a\le X\le b)=\int_a^bf(x)\,dx$를 만족할 때 $f$를 $X$의 확률밀도함수라 한다. 이때 $\Prob(X=a)=0$이므로 $\Prob(a\le X\le b)=\Prob(a<X<b)$이다.\\
+\src{정석 p.170 / 논증 p.96}
+\end{defn}
+
+\begin{defn}{누적분포함수와 중앙값}{aux-2026-04-cdf-p04}
+$F(x)=\Prob(X\le x)=\int_\alpha^xf(t)\,dt$를 $X$의 누적분포함수라 한다. $F$는 연속이고 증가하며 $F(\alpha)=0$, $F(\beta)=1$이다. $F(x_0)=\frac12$인 $x_0$를 $X$의 중앙값이라 한다.\\
+\src{논증 p.98 (교과 외 용어)}
+\end{defn}
+
+\begin{thm}{곱의 최대}{aux-2026-04-prodmax-p04}
+$0\le t\le1$에서 $t(1-t)=\frac14-\left(t-\frac12\right)^2\le\frac14$이고 등호는 $t=\frac12$일 때만 성립한다.
+\end{thm}
+
+\redheading{더 알아보기}
+\begin{deeper}{$F(x)\{1-F(x)\}$의 의미}
+$X_1,X_2$가 독립이고 같은 분포를 따를 때 $\Prob(X_1\le x\le X_2)=F(x)\{1-F(x)\}$이다. 따라서 (2)는 ``두 번 독립으로 뽑은 값 사이에 $x$가 끼어 있을 확률''을 최대로 하는 $x$를 묻는 것이고, 답은 언제나 중앙값이다. 이 양을 $x$에 대해 적분하면 $\int F(1-F)\,dx=\frac12\E|X_1-X_2|$ (지니 평균차)가 되어 분포의 퍼짐을 재는 척도로 쓰인다.
+\end{deeper}
+
+\begin{deeper}{평균과 중앙값}
+이 문제의 분포에서 $\E(X)=\int_0^1xf(x)\,dx=\int_0^{2/3}3x^2dx+\int_{2/3}^1(6x-6x^2)dx=\frac{8}{27}+\frac{7}{27}=\frac59$이다. 중앙값 $\frac1{\sqrt3}\approx0.577$보다 평균 $0.556$이 작다. 왼쪽 꼬리가 긴(왼쪽으로 치우친) 분포에서는 평균이 중앙값보다 작다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[논제 Ⅰ] (30점, 단계별 배점은 대학 채점 기준)}
+\textbf{(1)} $f(x)$는 확률밀도함수이므로 $y=f(x)$의 그래프와 $x$축, $x=0$, $x=1$로 둘러싸인 넓이는 $1$이다. $f(a)=am$, $f(1-a)=2am$이고 $f$는 각 구간에서 일차함수이므로 넓이를 $[0,a]$, $[a,1-a]$, $[1-a,1]$로 나누어 계산하면
+\[\frac12\cdot a\cdot am+\frac12(am+2am)(1-2a)+\frac12\cdot a\cdot2am=\frac32m(a-a^2)=1,\quad m=\frac{2}{3a(1-a)}.\] \pts{6점}
+
+$0<a<\frac12<1-a$이므로 $x=\frac12$는 가운데 구간에 있고 $f\left(\frac12\right)=\frac{am}{1-2a}\left(\frac12-a\right)+am=\frac32am$이다. 따라서
+\[\Prob\left(0\le X\le\tfrac12\right)=\frac12a\cdot am+\frac12\left(am+\frac32am\right)\left(\frac12-a\right)=ma\left(\frac58-\frac34a\right)=\frac38.\]
+$m$을 대입하면 $\dfrac{2}{3(1-a)}\left(\dfrac58-\dfrac34a\right)=\dfrac38$, 즉 $\frac58-\frac34a=\frac9{16}-\frac9{16}a$이므로 $a=\frac13$, $m=3$이다. \pts{8점}
+
+\textbf{(2)} $X$는 연속확률변수이므로 $\Prob(x\le X\le1)=1-\Prob(0\le X\le x)$이다. $t=\Prob(0\le X\le x)$라 하면 주어진 값은
+\[t(1-t)=\frac14-\left(t-\frac12\right)^2\]
+이고 $t=\frac12$일 때 최대이다. $t$는 $x$에 대해 연속이고 $0$에서 $1$까지 증가하므로 $t=\frac12$인 $x$가 존재하고, 그 $x$에서 최대가 된다. \pts{8점}
+
+(1)의 값을 대입하면 가운데 구간의 식은 $\frac{1}{1/3}\left(x-\frac13\right)+1=3x$이므로
+\[f(x)=\begin{cases}3x&\left(0\le x\le\frac23\right)\\[2pt]6-6x&\left(\frac23<x\le1\right)\end{cases}\]
+이다. $\Prob\left(0\le X\le\frac23\right)=\frac12\cdot\frac23\cdot2=\frac23>\frac12$이므로 구하는 $x$는 $0<x<\frac23$에 있고, $\Prob(0\le X\le x)=\frac12\cdot x\cdot3x=\frac32x^2=\frac12$에서 $x=\dfrac{1}{\sqrt3}$이다. \pts{8점}
+\end{answer}
+
+\clearpage
+\probhead{10-7}{모수를 가진 확률밀도함수}{2026}{경희대(의·약학계) 수시 [논제 Ⅱ]}\label{sec:2026-p07}
+
+\redheading{기출문제}
+\univhead{경희대학교(의·약학계) 수시}
+{연속확률변수, 확률밀도함수, 확률}
+{수학(3문항, 8문제)}
+{120분}
+
+\begin{jesi}
+※ 다음 제시문을 읽고 논제에 답하시오. (60점)
+
+(나) 연속확률변수 $X$의 확률밀도함수 $f(x)$ $(\alpha\le x\le\beta)$에 대하여
+(1) $f(x)\ge0$
+(2) $f(x)$의 그래프와 $x$축 및 두 직선 $x=\alpha$, $x=\beta$로 둘러싸인 부분의 넓이는 $1$이다.
+(3) 두 상수 $a$, $b$ $(\alpha\le a\le b\le\beta)$에 대하여 $\Prob(a\le X\le b)$는 $f(x)$의 그래프와 $x$축 및 두 직선 $x=a$, $x=b$로 둘러싸인 부분의 넓이이다.
+
+(가) (삼수선의 정리 — 생략)
+\end{jesi}
+
+\textbf{[논제 Ⅱ]} 제시문 (나)를 참고하여 다음 논제에 답하시오.
+
+상수 $a$, $b$에 대하여 함수
+\[f(x)=\begin{cases}a(bx+1)&(0\le x\le1)\\[2pt]-a(b+1)(x-2)&(1<x\le2)\end{cases}\]
+가 연속확률변수 $X$의 확률밀도함수일 때, 다음 물음에 답하시오. (단, $a>0$)
+
+(1) $a$를 $b$에 대한 식으로 나타낸 후, 이를 이용하여 $c=\displaystyle\int_0^2x^2f(x)\,dx$의 범위를 구하고, 그 근거를 논술하시오. (16점)
+\solspace[8cm]
+
+(2) $b>0$일 때, $\Prob(0\le X\le d)=\frac35$이 되는 $d$를 $b$에 대한 식 $d=g(b)$로 나타낸 후, 이를 이용하여 $g\left(\frac12\right)+g(39)$의 값을 구하고, 그 근거를 논술하시오. (16점)
+\solspace[8cm]
+
+\src{2026 수리논술나침반 XVIII, 11. 경희대학교(의·약학계) 수시. [논제 Ⅰ](삼수선의 정리)은 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{(1) 논리 흐름}
+\begin{flow}
+\item 그래프는 $(0,a)\to(1,a(b+1))\to(2,0)$의 꺾은선. $f\ge0$이려면 꼭짓점 값이 모두 $\ge0$: $a>0$이므로 $b\ge-1$.
+\item 넓이 $=$ 사다리꼴 $+$ 삼각형 $=\frac a2(2b+3)=1\Rightarrow a=\frac2{2b+3}$.
+\item $c=\frac{a(3b+4)}{12}+\frac{11a(b+1)}{12}=\frac{14b+15}{6(2b+3)}=\frac76-\frac1{2b+3}$.
+\item $b\ge-1$에서 $2b+3\ge1$이므로 $\frac16\le c<\frac76$ (하한은 $b=-1$에서 도달, 상한은 도달하지 않음).
+\end{flow}
+\textbf{(2) 논리 흐름}
+\begin{flow}
+\item 먼저 $d$가 어느 구간에 있는지 판단: $\Prob(0\le X\le1)=\frac{b+2}{2b+3}$와 $\frac35$의 비교 $\iff b\le1$.
+\item $0<b\le1$이면 $d\in(0,1]$: $a\left(\frac b2d^2+d\right)=\frac35$, 이차방정식의 양근.
+\item $b>1$이면 $d\in(1,2)$: 오른쪽 꼬리 $\Prob(d\le X\le2)=\frac{b+1}{2b+3}(2-d)^2=\frac25$.
+\item $g\left(\frac12\right)=2\sqrt{\frac{11}5}-2$, $g(39)=2-\frac9{10}$, 합 $2\sqrt{\frac{11}5}-\frac9{10}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 확률밀도함수의 조건, 넓이로서의 확률, $\E(X^2)$, 분수함수의 치역, 분위수(누적확률이 주어진 값이 되는 점), 이차방정식.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 채점 기준에 ``$b$의 범위($b\ge-1$)를 구한다''가 따로 5점 있다. $f\ge0$ 조건을 빠뜨리면 $c$의 범위가 틀린다.
+\item $c$의 범위에서 $\frac16$은 포함, $\frac76$은 불포함. 등호를 정확히 쓴다.
+\item (2)는 ``$d$가 $1$보다 작은가 큰가''의 경우 나누기를 먼저 보여야 한다. 경계 $b=1$에서 $d=1$이 되어 두 식이 이어진다는 확인도 좋다.
+\item $b>1$에서는 왼쪽 넓이 대신 \emph{오른쪽 삼각형의 넓이} $\frac25$를 쓰면 계산이 훨씬 짧다.
+\item 대학 예시답안의 오타: (2)(ⅰ)의 넓이 식 ``$a+a(bc+1)$''은 ``$a+a(bd+1)$''이어야 한다(결론에는 영향 없음).
+\item 검산: 기호 계산으로 전체 넓이 $1$, $c=\frac{14b+15}{6(2b+3)}$, $g\left(\frac12\right)+g(39)=2\sqrt{\frac{11}5}-\frac9{10}$을 확인했다.
+\end{itemize}
+
+\relconcepts{정의~\ref{def:aux-2026-07-cex-p07}, 정리~\ref{thm:aux-2026-07-pdfcond-p07}}
+
+\redheading{보조 개념}
+\begin{defn}{연속확률변수의 기댓값}{aux-2026-07-cex-p07}
+확률밀도함수가 $f(x)$ ($\alpha\le x\le\beta$)인 연속확률변수 $X$에 대하여
+\[\E(X)=\int_\alpha^\beta xf(x)\,dx,\quad \E(X^2)=\int_\alpha^\beta x^2f(x)\,dx,\quad \V(X)=\E(X^2)-\{\E(X)\}^2.\]
+이 문제의 $c$는 $\E(X^2)$이다.\\
+\src{정석 p.172 (심화) / 논증 p.98}
+\end{defn}
+
+\begin{thm}{확률밀도함수의 조건}{aux-2026-07-pdfcond-p07}
+구간별 일차함수 $f$가 확률밀도함수이려면 (i) 각 꼭짓점에서 $f\ge0$ (일차함수는 구간 끝에서 최솟값을 가지므로 충분하다), (ii) 전체 넓이가 $1$이어야 한다.\\
+\src{정석 p.170 / 논증 p.96}
+\end{thm}
+
+\redheading{더 알아보기}
+\begin{deeper}{모수 $b$의 의미와 극한 분포}
+$b=-1$이면 $a=2$이므로 $f(x)=2(1-x)$ ($0\le x\le1$), $f=0$ ($1<x\le2$)이다. 이때 $c=\int_0^12x^2(1-x)\,dx=\frac16$으로 하한과 맞는다.
+
+$b\to\infty$이면 $a\to0$, $ab\to1$이므로 $f\to x$ ($0\le x\le1$), $2-x$ ($1<x\le2$)의 \emph{삼각형 분포}가 되고 $c\to\frac76$이다. 이 삼각형 분포는 $[0,1]$ 균등분포 두 개의 합 $U_1+U_2$의 분포이므로 $\E\{(U_1+U_2)^2\}=\frac13+2\cdot\frac14+\frac13=\frac76$으로 확인할 수 있다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[논제 Ⅱ] (32점, 단계별 배점은 대학 채점 기준)}
+\textbf{(1)} $f$가 확률밀도함수이려면 $[0,2]$에서 $f(x)\ge0$이고 $\Prob(0\le X\le2)=1$이어야 한다. $f$는 $[0,1]$, $(1,2]$에서 각각 일차함수이므로 $f(x)\ge0$은 $f(0)=a\ge0$, $f(1)=a(b+1)\ge0$, $f(2)=0$과 같고, $a>0$이므로 $b\ge-1$이다. \pts{5점}
+
+전체 넓이는 사다리꼴과 삼각형의 넓이의 합이므로
+\[\frac12\{a+a(b+1)\}\cdot1+\frac12\cdot a(b+1)\cdot1=\frac{a(2b+3)}{2}=1,\qquad a=\frac{2}{2b+3}.\] \pts{5점}
+
+\[c=\int_0^1a(bx^3+x^2)\,dx-a(b+1)\int_1^2(x^3-2x^2)\,dx=\frac{a(3b+4)}{12}+\frac{11a(b+1)}{12}=\frac{14b+15}{6(2b+3)}=\frac76-\frac{1}{2b+3}.\]
+$b\ge-1$이면 $2b+3\ge1$이므로 $0<\frac1{2b+3}\le1$이고, $\frac1{2b+3}$은 $b$가 $-1$에서 커질 때 $1$에서 $0$으로 감소하며 $0$에 한없이 가까워진다. 따라서 $\dfrac16\le c<\dfrac76$이다. \pts{6점}
+
+\textbf{(2)} $\Prob(0\le X\le1)=\frac12\{a+a(b+1)\}=\frac{a(b+2)}2=\frac{b+2}{2b+3}$이고, $\frac{b+2}{2b+3}\ge\frac35\iff b\le1$이다 ($b>0$).
+
+(ⅰ) $0<b\le1$이면 $d\in(0,1]$이고
+\[\Prob(0\le X\le d)=\frac12\{a+a(bd+1)\}d=a\left(\frac b2d^2+d\right)=\frac35\iff bd^2+2d-\frac{3(2b+3)}{5}=0.\]
+$d>0$이므로 $d=\dfrac1b\left(-1+\sqrt{1+\dfrac{b(6b+9)}5}\right)$. \pts{7점}
+
+(ⅱ) $b>1$이면 $d\in(1,2)$이고, 오른쪽 삼각형의 넓이를 쓰면
+\[\Prob(d\le X\le2)=\frac12(2-d)\cdot a(b+1)(2-d)=\frac{b+1}{2b+3}(2-d)^2=\frac25.\]
+$2-d>0$이므로 $d=2-\sqrt{\dfrac{4b+6}{5b+5}}$. \pts{7점}
+
+따라서 $g\left(\frac12\right)=2\left(-1+\sqrt{\frac{11}5}\right)=2\sqrt{\frac{11}5}-2$, $g(39)=2-\sqrt{\frac{162}{200}}=2-\frac9{10}$이고
+\[g\left(\tfrac12\right)+g(39)=2\sqrt{\frac{11}5}-\frac9{10}.\] \pts{2점}
+\end{answer}
+
+\end{document}

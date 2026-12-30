@@ -1,0 +1,885 @@
+% !TeX program = xelatex
+% 광주과학고 2학년 겨울 방과후 | 확률과 통계 수리논술 학습지 제8장
+% 출처: 2022-2026 수리논술나침반 XIV-XVIII. 서식: 2.1.tex
+% 이 파일 하나로 컴파일됩니다(xelatex 2회, pdflatex도 가능).
+\documentclass{article}
+\usepackage{kotex}
+\ifdefined\XeTeXversion % xelatex: 나눔명조가 있으면 사용, 없으면 kotex 기본 글꼴
+  \IfFontExistsTF{NanumMyeongjo}{\setmainhangulfont{NanumMyeongjo}[BoldFont=NanumMyeongjo Bold,
+    ItalicFont=NanumMyeongjo,ItalicFeatures={FakeSlant=0.15}]}{}
+\fi
+\usepackage[a4paper,left=3cm, right=3cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,matrix,calc}
+\usepackage[hidelinks]{hyperref}
+
+\title{8. 독립시행과 이항분포}
+\date{}
+\author{}
+\setstretch{1.3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{5em}
+
+\titleformat{name=\section, numberless}
+  {\normalfont\large\bfseries\color{blue}}
+  {}
+  {0pt}
+  {}
+\geometry{a4paper, margin=1in}
+
+\newcommand{\redheading}[1]{\Needspace{11\baselineskip}{\vspace{2mm}\noindent\Large\bfseries\color{red!55!black} #1\par}\vspace{2mm}}
+
+% ---------- 상자: 정의(파랑), 정리(주황), 제시문(검은 테두리) ----------
+\newtcbtheorem[number within=section]{defn}{정의}{enhanced,
+  colback=blue!5, colframe=blue!60!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{def}
+\newtcbtheorem[use counter from=defn]{thm}{정리}{enhanced,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{thm}
+\newtcolorbox{jesi}{enhanced, breakable, colback=white, colframe=black,
+  boxrule=0.5pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt}
+\renewcommand{\proofname}{\normalfont\bfseries 증명}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---------- 문항 서식 ----------
+% \probhead{번호}{제목}{연도}{대학·전형}
+\newcommand{\probhead}[4]{\section*{문제 #1 \textbar\ #2}{\itshape\color{blue!45!black}#3 수리논술나침반 \textbar\ #4\par}}
+% \univhead{대학}{핵심개념}{출제분야}{시험시간}
+\newcommand{\univhead}[4]{%
+  \begin{center}{\large\bfseries #1}\end{center}\vspace{-6pt}
+  {\small\renewcommand{\arraystretch}{1.2}\noindent
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{28mm}|X|}\hline
+  핵심개념 및 용어 & #2\\\hline
+  출제 분야 & #3\\\hline
+  시험 시간 & #4\\\hline
+  \end{tabularx}}\par\medskip}
+\newcommand{\solspace}[1][5.5cm]{\par\vspace{\dimexpr#1\relax minus \dimexpr#1*6/10\relax}\par} % 풀이 공간
+\newcommand{\pts}[1]{\leavevmode\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\small\color{red!55!black}[#1]}} % 배점(오른쪽 끝)
+\newcommand{\src}[1]{{\small\color{gray}[#1]}} % 출처
+\newcommand{\usedby}[1]{\par{\small\color{gray}[사용 문항: #1]}}
+\newcommand{\relconcepts}[1]{\par\textbf{관련 개념.}\quad #1\par}
+\newenvironment{flow}{\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},itemsep=1pt,topsep=2pt]}{\end{enumerate}}
+% 더 알아보기: 정리 상자와 같은 모양
+\newtcolorbox{deeper}[1]{enhanced, breakable,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  before upper={\widowpenalty=10000\clubpenalty=10000},
+  title={#1}, boxrule=0.5mm, arc=3mm}
+\newenvironment{answer}[1]{\subsection*{#1}}{\par}
+
+% ---------- 기호 ----------
+\newcommand{\Prob}{\mathrm{P}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\C}[2]{{}_{#1}\mathrm{C}_{#2}}
+\newcommand{\Hh}[2]{{}_{#1}\mathrm{H}_{#2}}
+
+\begin{document}
+\maketitle
+\setcounter{section}{8}
+
+\begin{tcolorbox}[enhanced, colback=blue!5, colframe=blue!60!black,
+  title={\textbf{제8장: 독립시행과 이항분포}}, boxrule=0.5mm, arc=3mm]
+\textbf{수록 문항}\par\vspace{1mm}
+{\footnotesize\setstretch{1.05}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}Xr@{}}\toprule
+번호 & 연도 & 대학·전형 [문항] & 핵심 개념 & 쪽\\\midrule
+8-1 & 2022 & 서강대(자연계 2차) 수시 [1-1] & 독립시행, 음이항분포 & \pageref{sec:2022-p11}\\
+8-2 & 2022 & 서울과기대(자연 4차) 수시 [1.3] & 여사건, 독립시행, 이항분포 & \pageref{sec:2022-p13}\\
+8-3 & 2022 & 한양대(오후2) 수시 [문제 1-1] & 여사건, 등비수열, 기하분포 & \pageref{sec:2022-p25}\\
+8-4 & 2023 & 서강대(자연계 1차) 수시 [문항 1] & 확률질량함수, 이항정리, 정규근사 & \pageref{sec:2023-p07}\\
+8-5 & 2024 & 경희대(자연계) 모의 [논제 Ⅰ] & 조건부확률, 이항분포의 기댓값 & \pageref{sec:2024-p03}\\
+8-6 & 2024 & 서강대(자연 2차) 모의 [1-4] & 독립시행, 이항계수의 제곱합 & \pageref{sec:2024-p07}\\
+8-7 & 2025 & 중앙대(자연계열Ⅰ) 수시 [문제 1] & 반복 시행, 여사건, 등비급수 & \pageref{sec:2025-p18}\\
+8-8 & 2026 & 경희대(자연계열) 수시 [논제 Ⅱ] & 독립시행, 전확률 공식 & \pageref{sec:2026-p06}\\
+\bottomrule\end{tabularx}}
+\end{tcolorbox}
+
+\vspace{2mm}
+\redheading{개념 정리}
+
+\subsection*{핵심 개념}
+
+\begin{thm}{독립시행의 확률}{indtrial}
+한 번의 시행에서 사건 $A$가 일어날 확률이 $p$일 때, 이 시행을 $n$번 독립적으로 반복하여 특정한 순서로 $A$가 $r$번, $A^c$가 $n-r$번 일어날 확률은 $p^r(1-p)^{n-r}$이고, 순서를 무시하면 $\C nr\,p^r(1-p)^{n-r}$이다.\\
+\src{정석 p.126 / 논증 p.64}
+\end{thm}
+\begin{proof}
+각 시행이 독립이므로 특정한 결과열의 확률은 곱의 법칙에 의해 각 시행 확률의 곱 $p^r(1-p)^{n-r}$이다. $A$가 일어나는 시행의 번호를 고르는 방법이 $\C nr$가지이고 이 사건들은 서로 배반이므로 더한다.
+\end{proof}
+
+\begin{defn}{이항분포}{binom}
+한 번의 시행에서 사건 $A$가 일어날 확률이 $p$일 때, $n$번의 독립시행에서 $A$가 일어나는 횟수를 $X$라 하면
+\[\Prob(X=r)=\C nr p^r(1-p)^{n-r}\quad(r=0,1,\dots,n)\]
+이고, 이 확률분포를 \textbf{이항분포} $\mathrm B(n,p)$라 한다. $\E(X)=np$, $\V(X)=np(1-p)$.\\
+\src{정석 p.159 / 논증 p.125}
+\end{defn}
+\begin{proof}[평균·분산의 증명]
+$i$번째 시행에서 $A$가 일어나면 $1$, 아니면 $0$인 확률변수를 $X_i$라 하면 $X=X_1+\cdots+X_n$이고 $\E(X_i)=p$, $\V(X_i)=p-p^2$. 기댓값의 선형성과 독립인 확률변수의 분산의 합으로 $\E(X)=np$, $\V(X)=np(1-p)$.
+\end{proof}
+
+\begin{thm}{이항분포의 평균과 분산}{binommv}
+$X\sim\mathrm B(n,p)$이면 \quad $\E(X)=np$,\quad $\V(X)=npq$.
+\end{thm}
+\begin{proof}
+$r\,\C nr=n\,\C{n-1}{r-1}$을 이용하면
+\[\E(X)=\sum_{r=1}^{n}r\C nr p^rq^{n-r}=np\sum_{r=1}^{n}\C{n-1}{r-1}p^{r-1}q^{(n-1)-(r-1)}=np(p+q)^{n-1}=np.\]
+같은 방법으로 $r(r-1)\C nr=n(n-1)\C{n-2}{r-2}$에서 $\E\bigl(X(X-1)\bigr)=n(n-1)p^2$.
+따라서 $\V(X)=\E(X(X-1))+\E(X)-\{\E(X)\}^2=n(n-1)p^2+np-n^2p^2=npq$.
+\end{proof}
+
+\begin{thm}{$k$번째 성공이 $n$번째 시행에서 일어날 확률}{negbin}
+성공 확률이 $p$인 독립시행에서 $k$번째 성공이 정확히 $n$번째 시행에서 일어날 확률은
+\[\C{n-1}{k-1}\,p^k(1-p)^{n-k}\quad(n\ge k).\]
+\end{thm}
+\begin{proof}
+$n$번째 시행은 성공이어야 하고(확률 $p$), 앞의 $n-1$번 중 정확히 $k-1$번이 성공이어야 한다: 그 확률은 $\C{n-1}{k-1}p^{k-1}(1-p)^{n-k}$. 두 사건은 독립이므로 곱한다.
+\end{proof}
+
+\begin{thm}{이항분포의 짝수 확률}{evenodd}
+$K\sim\mathrm B(n,p)$이면 $\Prob(K\text{가 짝수})=\dfrac{1+(1-2p)^n}{2}$.\\
+\src{정석 p.64, 159 / 논증 p.47, 125}
+\end{thm}
+\begin{proof}
+$q=1-p$라 하면 $(q+p)^n=\sum\C nkp^kq^{n-k}$, $(q-p)^n=\sum\C nk(-p)^kq^{n-k}$. 더하면 홀수 $k$의 항이 소거되어 $1+(q-p)^n=2\sum_{k\text{ 짝수}}\C nkp^kq^{n-k}$.
+\end{proof}
+
+\subsection*{다른 장에서 다룬 관련 개념}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 정리 5.1 이항정리 \dotfill 제5장
+\item 정리 5.4 방데르몽드 항등식 \dotfill 제5장
+\item 정리 6.3 여사건의 확률 \dotfill 제6장
+\item 정의 7.1 조건부확률 \dotfill 제7장
+\item 정리 7.3 전확률 공식 \dotfill 제7장
+\item 정리 7.6 확률의 곱셈정리와 독립 \dotfill 제7장
+\item 정의 9.1 확률변수·확률분포·기댓값·분산 \dotfill 제9장
+\item 정리 10.2 이항분포의 정규근사 \dotfill 제10장
+\end{itemize}
+
+\clearpage
+\probhead{8-1}{한국시리즈 우승 확률}{2022}{서강대(자연계 2차) 수시 [1-1]}\label{sec:2022-p11}
+
+\redheading{기출문제}
+\univhead{서강대학교(자연계 2차) 수시}
+{확률과 경우의 수}
+{수학(2문항, 8문제)}
+{100분}
+
+[문항 1]
+
+[1-1] 한국시리즈가 코로나 사태로 인하여 $3$번의 경기 중에서 $2$번을 먼저 이기는 팀이 최종 우승하는 방식으로 축소되었다. 한국시리즈에 진출한 두 팀 $\mathrm A$와 $\mathrm B$가 첫 경기를 진행하였는데 $\mathrm A$팀이 패하였다. 하지만 코로나 사태가 진정되어 이미 치러진 $1$차전을 포함하여 $5$번의 경기 중에서 $3$번을 먼저 이기는 팀이 최종 우승하는 방식으로 되돌아가기로 결정하였다. $\mathrm A$팀이 경기마다 승리할 확률이 $p$일 때, 이러한 결정에도 불구하고 $\mathrm A$팀이 최종 우승할 확률이 변하지 않을 $p$의 값을 구하시오. (단, $0<p<1$이고 두 팀이 비기는 경우는 없다.)
+\solspace[9cm]
+
+\src{2022 수리논술나침반 XIV, 22. 서강대학교(자연계 2차) 수시. 제시문 [가]$\sim$[다](연속·역함수·등비급수)와 [1-2]$\sim$[1-4], [문항 2](미적분)는 생략. 배점 비공개}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 3전 2선승제: 이미 1패이므로 A는 남은 두 경기를 모두 이겨야 한다 $\Rightarrow p_1=p^2$.
+\item 5전 3선승제: 이미 1패. A가 우승하는 시점이 4차전인지 5차전인지로 나눈다.
+\begin{itemize}[label=--,itemsep=0pt,topsep=0pt]
+\item 4차전에서 우승: 2,3,4차전 3연승, 확률 $p^3$.
+\item 5차전에서 우승: 5차전 승리, 2$\sim$4차전에서 2승 1패 $\Rightarrow \C31p^2(1-p)\cdot p=3p^3(1-p)$.
+\end{itemize}
+\item $p_1=p_2$를 풀면 $p^2(3p-1)(p-1)=0$, $0<p<1$에서 $p=\frac13$.
+\end{flow}
+
+\textbf{사용 개념}\quad 독립시행의 확률, 배반사건의 덧셈정리, 인수분해.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``먼저 3승''이므로 \textbf{마지막 경기는 반드시 A의 승리}이다. 이것을 쓰지 않고 $\C42p^3(1-p)$처럼 세면 틀린다(4차전에 끝난 경우 중복).
+\item 각 경기는 독립이며 승률이 $p$로 일정하다는 가정을 밝힌다.
+\item 구술 확장: $p_2-p_1=p^2(3p-1)(1-p)$이므로 $p>\frac13$이면 5전 3선승제가 A에게 유리하다.
+\end{itemize}
+
+\relconcepts{정리~\ref{thm:indtrial}, 정리~\ref{thm:negbin}}
+
+\redheading{더 알아보기}
+\begin{deeper}{음이항분포와 ``$n$전 $k$선승제''}
+정리 \ref{thm:negbin}의 분포를 \textbf{음이항분포}라 한다. $(2k-1)$전 $k$선승제에서 승률 $p$인 팀의 우승확률은
+\[W_k(p)=\sum_{n=k}^{2k-1}\C{n-1}{k-1}p^k(1-p)^{n-k}=\sum_{j=k}^{2k-1}\C{2k-1}{j}p^j(1-p)^{2k-1-j}\]
+이다(두 번째 등호: $2k-1$경기를 끝까지 치러도 우승팀은 같다). $p>\frac12$이면 $W_k(p)$는 $k$에 대해 증가하고 $k\to\infty$일 때 $1$로 수렴한다(큰 수의 법칙).
+\end{deeper}
+
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[1-1] (배점 비공개, 25점 가정)}
+각 경기의 결과는 서로 독립이고 A가 이길 확률은 $p$이다.
+
+(ⅰ) 3전 2선승제에서 A는 이미 1패이므로 우승하려면 남은 $2$경기를 모두 이겨야 한다. 따라서 A의 우승확률은 $p_1=p^2$이다. \pts{5점}
+
+(ⅱ) 5전 3선승제에서 A는 1패 상태로 2차전부터 경기한다. A가 우승하려면 $3$승을 먼저 해야 하고, 우승이 확정되는 경기는 4차전 또는 5차전이다.
+\begin{itemize}[itemsep=0pt,leftmargin=18pt]
+\item[①] 4차전에서 우승: 2, 3, 4차전을 모두 이겨야 하므로 확률은 $p^3$.
+\item[②] 5차전에서 우승: 5차전은 반드시 이기고, 2$\sim$4차전에서 정확히 $2$승 $1$패를 해야 하므로 확률은 $\C32p^2(1-p)\times p=3p^3(1-p)$.
+\end{itemize}
+①, ②는 서로 배반이므로 $p_2=p^3+3p^3(1-p)$. \pts{10점}
+
+(ⅲ) 우승확률이 변하지 않으려면 $p_1=p_2$, 즉
+\[p^2=p^3+3p^3(1-p)\iff p^2(3p^2-4p+1)=0\iff p^2(3p-1)(p-1)=0.\]
+$0<p<1$이므로 $p=\dfrac13$이다. \pts{10점}
+\end{answer}
+
+\clearpage
+\probhead{8-2}{여사건과 독립시행}{2022}{서울과기대(자연 4차) 수시 [1.3]}\label{sec:2022-p13}
+
+\redheading{기출문제}
+\univhead{서울과학기술대학교(자연계열-4차) 수시}
+{이항분포}
+{수학(3문항, 10문제)}
+{100분}
+
+[문제 1] 다음 물음에 답하시오. (34점)
+
+[1.3] 클레이 사격선수 A와 B가 표적을 명중시킬 확률은 각각 $\dfrac12$과 $p$이다. A가 $4$회의 사격 중 1회 이상 명중시킬 확률과 B가 $2$회의 사격 중 1회 이상 명중시킬 확률이 같기 위한 $p$를 구하시오. (10점)
+\solspace[9cm]
+
+\src{2022 수리논술나침반 XIV, 27. 서울과학기술대학교(자연계열-4차) 수시. [1.1], [1.2], [문제 2], [문제 3]은 생략. 대학 채점 기준 4/4/2점}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 각 사격은 독립시행이고, 명중 횟수는 이항분포 $\mathrm B(4,\frac12)$, $\mathrm B(2,p)$를 따른다.
+\item ``1회 이상 명중''의 여사건은 ``한 번도 명중하지 못함''이다.
+\item A: $1-(\frac12)^4=\frac{15}{16}$,\quad B: $1-(1-p)^2=p(2-p)$.
+\item $p(2-p)=\frac{15}{16}$을 풀면 $p=\frac34$ 또는 $\frac54$, 확률이므로 $0\le p\le1$에서 $p=\frac34$.
+\end{flow}
+
+\textbf{사용 개념}\quad 여사건의 확률, 독립시행의 확률(이항분포), 이차방정식.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``적어도 한 번''은 여사건으로 처리하는 것이 표준. 직접 $\C41(\frac12)^4+\cdots+\C44(\frac12)^4$로 더해도 되지만 계산 실수가 늘어난다.
+\item 근 $\frac54$를 \textbf{확률의 범위} $0\le p\le1$로 기각하는 근거(2점)를 반드시 쓴다.
+\item 구술 확장: ``명중률 $\frac12$로 4발 = 명중률 $\frac34$로 2발''은 $(1-\frac12)^4=(1-\frac34)^2$, 즉 실패확률의 거듭제곱이 같다는 뜻이다. 일반적으로 $(1-p)^m=(1-q)^n$.
+\end{itemize}
+
+\relconcepts{정리~6.3, 정의~\ref{def:binom}}
+
+\redheading{더 알아보기}
+\begin{deeper}{``적어도 한 번''과 $1-(1-p)^n\approx np$}
+$p$가 작을 때 $1-(1-p)^n\approx np$이다(베르누이 부등식 $(1-p)^n\ge1-np$). 하지만 $n$이 커지면 $1-(1-p)^n\to1$이고 $np$는 $1$을 넘을 수 있으므로 이 근사는 $np\ll1$에서만 유효하다. 또 $n=\frac1p$일 때 $1-(1-p)^{1/p}\to1-e^{-1}\approx0.632$이다(``확률 $1\%$짜리를 $100$번 해도 $63\%$''). 고장 확률이 $q$인 부품 $n$개를 병렬로 연결한 시스템이 작동할 확률 $1-q^n$도 같은 계산이다(신뢰도 공학).
+\end{deeper}
+
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[1.3] (10점)}
+각 사격의 명중 여부는 서로 독립이다. A가 $4$회 중 $1$회 이상 명중시키는 사건의 여사건은 $4$회 모두 명중시키지 못하는 사건이므로 그 확률은
+\[1-\C40\left(\frac12\right)^0\left(\frac12\right)^4=1-\frac1{16}=\frac{15}{16}.\]
+\pts{4점}
+
+같은 방법으로 B가 $2$회 중 $1$회 이상 명중시킬 확률은
+\[1-\C20p^0(1-p)^2=1-(1-p)^2=p(2-p).\]
+\pts{4점}
+
+두 확률이 같으므로 $p(2-p)=\dfrac{15}{16}$, 즉 $16p^2-32p+15=0$, $(4p-3)(4p-5)=0$에서 $p=\dfrac34$ 또는 $p=\dfrac54$이다. $p$는 확률이므로 $0\le p\le1$이고 따라서 $p=\dfrac34$이다. \pts{2점}
+\end{answer}
+
+\clearpage
+\probhead{8-3}{같은 면이 연속으로 나올 때까지}{2022}{한양대(오후2) 수시 [문제 1-1]}\label{sec:2022-p25}
+
+\redheading{기출문제}
+\univhead{한양대학교(오후2) 수시}
+{확률분포}
+{수학Ⅰ, 수학Ⅱ, 확률과 통계, 미적분, 기하}
+{90분}
+
+[문제 1] 다음 물음에 답하시오. (50점)
+
+1. 한 개의 동전을 같은 면이 연속으로 두 번 나올 때까지 반복하여 던지되, 최대 $3000$번까지만 던질 수 있다. 이때 동전을 던진 횟수가 $2022$ 이하일 확률을 구하시오.\par
+(단, 동전의 앞면과 뒷면이 나올 확률은 $\dfrac12$로 동일하다.)
+\solspace[11cm]
+
+\src{2022 수리논술나침반 XIV, 45. 한양대학교(오후2) 수시. [문제 1]의 2, 3과 [문제 2](미적분·이차곡선)는 생략. 소문항 배점 비공개}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 던진 횟수를 $N$이라 하자. $N=n$ ($2\le n\le2022$)이려면 처음 $n-1$번은 앞·뒤가 \textbf{번갈아} 나오고 $n$번째에 직전과 같은 면이 나와야 한다.
+\item 첫 면은 아무거나(확률 $1$), 2$\sim$$(n-1)$번째는 각각 직전과 다른 면(확률 $\frac12$씩), $n$번째는 같은 면(확률 $\frac12$) $\Rightarrow\Prob(N=n)=\left(\frac12\right)^{n-1}$.
+\item 최대 $3000$번이라는 제한은 $n\le2022$인 사건에는 영향을 주지 않는다.
+\item $\Prob(N\le2022)=\sum_{n=2}^{2022}\left(\frac12\right)^{n-1}=1-\left(\frac12\right)^{2021}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 독립시행, 확률의 곱셈정리, 배반사건의 덧셈정리, 여사건, 등비수열의 합.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item \textbf{여사건}으로 보면 한 줄: $N>2022\iff$ 처음 $2022$번이 모두 번갈아 나옴 $\Rightarrow\Prob=2\cdot\left(\frac12\right)^{2022}=\left(\frac12\right)^{2021}$.
+\item ``최대 $3000$번''은 확률분포를 유한하게 만드는 장치일 뿐, 이 질문에는 무관하다는 점을 한 줄로 밝혀 둔다.
+\item 구술 확장: 제한이 없으면 $N-1$은 성공확률 $\frac12$인 기하분포를 따르고 $\E(N)=1+2=3$.
+\end{itemize}
+
+\relconcepts{정리~7.6, 정리~6.3, 정리~\ref{thm:geo}}
+
+\redheading{보조 개념}
+\begin{thm}{등비수열의 합}{geo}
+첫째항 $a$, 공비 $r\ne1$인 등비수열의 첫째항부터 제$n$항까지의 합은 $S_n=\dfrac{a(1-r^n)}{1-r}$이다.
+\usedby{8-3, 1-8, 6-6}
+\end{thm}
+\begin{proof}
+$S_n-rS_n=a-ar^n$이므로 $S_n=\frac{a(1-r^n)}{1-r}$.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{기하분포와 무기억성}
+성공확률 $p$인 독립시행에서 첫 성공까지의 시행 횟수 $T$는 $\Prob(T=k)=(1-p)^{k-1}p$인 \textbf{기하분포}를 따르고 $\E(T)=\frac1p$, $\V(T)=\frac{1-p}{p^2}$이다. 이 문제에서 둘째 시행부터 ``직전과 같은 면''을 성공으로 보면 $N-1$이 $p=\frac12$인 기하분포이다. 기하분포는 $\Prob(T>m+n\,|\,T>m)=\Prob(T>n)$인 \textbf{무기억성}을 가진 유일한 이산분포이다.
+\end{deeper}
+
+\begin{deeper}{패턴이 처음 나올 때까지의 기다림}
+``HH가 처음 나올 때까지''의 기댓값은 $6$, ``HT''는 $4$이다. 같은 길이의 패턴인데도 기댓값이 다른 이유는 패턴이 자기 자신과 겹치는 정도(자기상관) 때문이다. 이 문제의 ``HH 또는 TT''는 기댓값 $3$이다. 일반적인 패턴의 대기시간은 콘웨이의 상관다항식이나 마팅게일(공정한 도박) 논법으로 깔끔하게 구할 수 있다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 1] 1. (배점 비공개, 15점 가정)}
+동전을 던진 횟수를 $N$이라 하자. $2\le n\le2022$일 때 $N=n$인 사건은 처음 $n-1$번은 앞면과 뒷면이 번갈아 나오고, $n$번째에 $(n-1)$번째와 같은 면이 나오는 사건이다. 이 사건들은 최대 $3000$번이라는 제한과 관계없이 일어난다. \pts{4점}
+
+첫 번째 결과는 앞면 또는 뒷면의 $2$가지이고, 그 각각에 대하여 나머지 $n-1$번의 결과는 하나로 정해진다. 각 시행은 독립이므로
+\[\Prob(N=n)=2\times\left(\frac12\right)^n=\left(\frac12\right)^{n-1}\qquad(n=2,3,\dots,2022).\]
+\pts{6점}
+
+$N=2,3,\dots,2022$는 서로 배반이므로
+\[\Prob(N\le2022)=\sum_{n=2}^{2022}\left(\frac12\right)^{n-1}=\frac{\frac12\left\{1-\left(\frac12\right)^{2021}\right\}}{1-\frac12}=1-\left(\frac12\right)^{2021}.\]
+\pts{5점}
+
+(검산) 여사건 $N>2022$는 처음 $2022$번이 모두 번갈아 나오는 사건이므로 확률이 $2\times\left(\frac12\right)^{2022}=\left(\frac12\right)^{2021}$이고 결과가 일치한다.
+\end{answer}
+
+\clearpage
+\probhead{8-4}{확률질량함수와 이항정리}{2023}{서강대(자연계 1차) 수시 [문항 1]}\label{sec:2023-p07}
+
+\redheading{기출문제}
+\univhead{서강대학교(자연계 1차) 수시}
+{중복조합, 이항분포, 이항정리, 정규분포, 확률변수, 표준정규분포, 확률질량함수}
+{수학(2문항, 8문제)}
+{100분}
+
+\textbf{[문항 1]}
+\begin{jesi}
+[가] 중복조합의 수\quad 서로 다른 $n$개에서 $r$개를 택하는 중복조합의 수는 $\Hh nr=\C{n+r-1}{r}$
+
+[나] 이항정리\quad $n$이 자연수일 때,
+\[(a+b)^n=\C n0a^n+\C n1a^{n-1}b^1+\cdots+\C nra^{n-r}b^r+\cdots+\C nnb^n\]
+
+[다] 이산확률변수 $X$의 확률질량함수 $\Prob(X=x_i)=p_i$ $(i=1,2,\dots,n)$에 대하여 다음이 성립한다.\quad ① $0\le p_i\le1$\quad ② $p_1+p_2+p_3+\cdots+p_n=1$
+
+[라] 이산확률변수 $X$의 확률질량함수 $\Prob(X=x_i)=p_i$ $(i=1,2,\dots,n)$일 때, $X$의 기댓값(평균) $\E(X)$는 $\E(X)=x_1p_1+x_2p_2+\cdots+x_np_n$
+
+[마] 확률변수 $X$가 이항분포 $\mathrm B(n,p)$를 따를 때, $n$이 충분히 크면 $X$는 근사적으로 정규분포 $\mathrm N(np,npq)$를 따른다. (단, $q=1-p$)
+\end{jesi}
+
+\textbf{[1-1]} 상자 속에 $0$부터 $10$까지의 정수 중 하나를 적은 종이가 여러 장 들어있고, 각 숫자가 적힌 종이의 개수는 동일하지 않을 수 있다. 상자에서 임의로 종이 한 장을 한 번 꺼낼 때, 꺼낸 종이에 적힌 숫자를 확률변수 $X$라 하자. $X$에 대한 확률질량함수가
+\[\Prob(X=i)=\frac{\Hh{11-i}{i}\times\Hh{11-i}{i}}{\Hh d{10}}\quad(i=0,1,2,\dots,10)\]
+일 때, 자연수 $d$의 값을 구하시오.
+\solspace[5cm]
+
+\textbf{[1-2]} 문항 [1-1]의 상자에서 각 숫자가 적힌 종이의 개수를 조정하였다. 이 상자에서 임의로 종이 한 장을 한 번 꺼낼 때, 꺼낸 종이에 적힌 숫자를 확률변수 $Y$라 하자. $Y$에 대한 확률질량함수
+\[\Prob(Y=i)=\frac{\C{21}{2i+1}}{b}s^{20-2i}(1-s)^{2i+1}\quad(i=0,1,2,\dots,10)\]
+일 때, $b$를 $s$에 대한 식으로 나타내시오. (단, $s$는 $0<s<1$을 만족하는 유리수)
+\solspace[5cm]
+
+\textbf{[1-3]} 숫자 $0$이 적힌 종이가 $50$장, $1$이 적힌 종이가 $50$장 들어있는 상자에서 임의로 종이를 한 장 꺼내어 숫자를 확인하고 다시 집어넣는 시행을 $10$회 반복한다. $10$회 시행 후 $1$이 적힌 종이를 꺼낸 횟수 $i$에 대한 상금 $g(i)$가 아래의 표와 같다고 할 때, 상금의 기댓값을 구하시오.
+\begin{center}\small
+\begin{tabular}{|c|*{11}{c|}}\hline
+$i$ & 0&1&2&3&4&5&6&7&8&9&10\\\hline
+$g(i)$ & 2&1&5&7&17&31&65&127&257&511&1025\\\hline
+\end{tabular}
+\end{center}
+\solspace[5cm]
+
+\textbf{[1-4]} 숫자 $0$이 적힌 종이가 $90$장, $1$이 적힌 종이가 $10$장 들어있는 상자에서 임의로 종이를 한 장 꺼내어 숫자를 확인하고 다시 집어넣는 시행을 $100$회 반복한다. $100$회 시행 후 $1$이 적힌 종이를 꺼낸 횟수가 $k$번 이상이면 상금을 준다고 한다. 상금을 받을 확률이 $23\%$ 이상이 되는 자연수 $k$의 최댓값을 아래의 표준정규분포표를 이용하여 구하시오.
+\begin{center}\small
+\begin{tabular}{|c|*{11}{c|}}\hline
+$z$ & 0&0.1&0.2&0.3&0.4&0.5&0.6&0.7&0.8&0.9&1.0\\\hline
+$\Prob(0\le Z\le z)$ & 0&.0398&.0793&.1179&.1554&.1915&.2257&.2580&.2881&.3159&.3413\\\hline
+\end{tabular}
+\end{center}
+\solspace[5cm]
+
+\src{2023 수리논술나침반 XV, 17. 서강대학교(자연계 1차) 수시. [문항 2](삼각형의 넓이·미분가능성·접선)는 생략. 소문항 배점 비공개}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름 — [1-1]}
+\begin{flow}
+\item $\Hh{11-i}{i}=\C{10}{i}$ $\Rightarrow$ 분자 $=(\C{10}i)^2$, 분모 $\Hh d{10}=\C{d+9}{10}$.
+\item 확률의 합 $=1$ $\Rightarrow$ $\sum_{i=0}^{10}(\C{10}i)^2=\C{d+9}{10}$.
+\item $(1+x)^{10}(1+x)^{10}=(1+x)^{20}$의 $x^{10}$ 계수 비교(방데르몽드) $\Rightarrow$ $\sum(\C{10}i)^2=\C{20}{10}$ $\Rightarrow$ $d=11$.
+\end{flow}
+\textbf{논리 흐름 — [1-2]}
+\begin{flow}
+\item 확률의 합 $=1$ $\Rightarrow$ $b=\sum_{i=0}^{10}\C{21}{2i+1}s^{20-2i}(1-s)^{2i+1}$: $(1-s)$의 지수가 \textbf{홀수}인 항만의 합.
+\item $\{s+(1-s)\}^{21}-\{s-(1-s)\}^{21}=2\times(\text{홀수 차수 항의 합})$ $\Rightarrow$ $b=\dfrac{1-(2s-1)^{21}}{2}$.
+\end{flow}
+\textbf{논리 흐름 — [1-3]}
+\begin{flow}
+\item 표에서 규칙 발견: $g(i)=2^i+(-1)^i$.
+\item $X\sim\mathrm B(10,\frac12)$, $\E[g(X)]=\frac1{2^{10}}\sum\C{10}i\{2^i+(-1)^i\}=\frac{3^{10}+0^{10}}{2^{10}}=\dfrac{59049}{1024}$.
+\end{flow}
+\textbf{논리 흐름 — [1-4]}
+\begin{flow}
+\item $X\sim\mathrm B(100,\frac1{10})\approx\mathrm N(10,3^2)$.
+\item $\Prob(X\ge k)\approx\Prob\left(Z\ge\frac{k-10}3\right)=0.5-\Prob\left(0\le Z\le\frac{k-10}3\right)\ge0.23$ $\iff$ $\Prob\left(0\le Z\le\frac{k-10}3\right)\le0.27$.
+\item 표에서 $0.2580\le0.27<0.2881$이므로 $\frac{k-10}3\le0.7$이면 충분, $k=13$이면 $\frac{k-10}{3}=1$로 $\Prob(X\ge13)\approx0.1587<0.23$ $\Rightarrow$ $k=12$.
+\end{flow}
+
+\textbf{사용 개념}\quad 확률질량함수의 성질, 중복조합, 이항정리와 이항계수의 항등식, 이항분포, 기댓값, 정규근사.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 네 소문항 모두 ``\textbf{확률의 합 $=1$}'' 또는 ``\textbf{기댓값의 정의}''에서 출발해 \textbf{이항정리로 합을 닫는} 같은 구조이다. 첫 줄에 어떤 제시문을 쓰는지 밝히면 논리가 선명해진다.
+\item {}[1-1] $\Hh{11-i}{i}=\C{(11-i)+i-1}{i}=\C{10}{i}$ 계산을 꼭 적는다.
+\item {}[1-2] 홀수 차수 항만 뽑는 \textbf{$(a+b)^n-(a-b)^n$} 기법. 이때 $b$를 $s$의 식으로 쓸 때 문자 $b$(제시문 [나]의 $b$)와 혼동하지 않게 주의.
+\item {}[1-3] 표의 규칙 $g(i)=2^i+(-1)^i$를 \textbf{추측만 하지 말고} 표의 모든 값과 맞는지 확인했다고 적는다. 그 뒤는 $\sum\C nix^i=(1+x)^n$.
+\item {}[1-4] 이항분포 그대로 계산하면 $\Prob(X\ge12)\approx0.297$, $\Prob(X\ge13)\approx0.198$로 답 $12$가 근사 없이도 맞다.
+\end{itemize}
+
+\relconcepts{정의~9.1, 정리~5.1, 정리~5.4, 정리~\ref{thm:aux-2023-07-oddsum-p07}, 정리~10.2}
+
+\redheading{보조 개념}
+\begin{thm}{홀수(짝수) 번째 항의 합}{aux-2023-07-oddsum-p07}
+\[\sum_{r\text{ 홀수}}\C nra^{n-r}b^r=\frac{(a+b)^n-(a-b)^n}{2},\qquad\sum_{r\text{ 짝수}}\C nra^{n-r}b^r=\frac{(a+b)^n+(a-b)^n}{2}.\]
+\end{thm}
+\begin{proof}
+$(a-b)^n=\sum\C nr a^{n-r}(-1)^rb^r$에서 홀수 $r$의 항만 부호가 바뀐다. $(a+b)^n$에서 빼면 짝수 항은 소거되고 홀수 항은 두 배가 된다.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{초기하분포와 [1-1]}
+[1-1]의 분포 $\Prob(X=i)=\dfrac{\C{10}i\C{10}{10-i}}{\C{20}{10}}$은 ``흰 공 $10$개, 검은 공 $10$개 중 $10$개를 뽑을 때 흰 공의 개수''의 분포, 즉 \textbf{초기하분포}이다. 방데르몽드 항등식은 바로 ``초기하분포의 확률의 합이 $1$''이라는 사실과 같다. 비복원추출이 초기하분포, 복원추출이 이항분포이다.
+\end{deeper}
+
+\begin{deeper}{생성함수와 기댓값 — [1-3]의 일반화}
+$X\sim\mathrm B(n,p)$일 때 $\E(t^X)=\sum\C nr(pt)^rq^{n-r}=(q+pt)^n$을 \textbf{확률생성함수}라 한다. [1-3]은 $t=2$와 $t=-1$을 넣은 것: $\E(2^X)+\E((-1)^X)=\left(\frac32\right)^{10}+0$. 또 $\frac{d}{dt}(q+pt)^n\big|_{t=1}=np$로 평균을, 두 번 미분해 분산을 얻는다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[1-1] (가정 배점 6점)}
+제시문 [가]에 의해 $\Hh{11-i}{i}=\C{10}{i}$, $\Hh d{10}=\C{d+9}{10}$이다. 제시문 [다]의 ②에 의해 확률의 합은 $1$이므로
+\[\sum_{i=0}^{10}(\C{10}i)^2=\C{d+9}{10}.\]
+\pts{3점}
+
+제시문 [나]에 의해 $(1+x)^{10}(1+x)^{10}=(1+x)^{20}$의 양변에서 $x^{10}$의 계수를 비교하면 좌변은 $\sum_{i}\C{10}i\C{10}{10-i}=\sum_i(\C{10}i)^2$, 우변은 $\C{20}{10}$이다. 따라서 $\C{d+9}{10}=\C{20}{10}$이고 $\C{m}{10}$은 $m\ge10$에서 $m$에 대해 증가하므로 $d+9=20$, 즉 $d=11$. \pts{3점}
+\end{answer}
+
+\begin{answer}{[1-2] (가정 배점 6점)}
+확률의 합이 $1$이므로
+\[b=\sum_{i=0}^{10}\C{21}{2i+1}s^{20-2i}(1-s)^{2i+1},\]
+즉 $\{s+(1-s)\}^{21}$의 전개에서 $(1-s)$의 지수가 홀수인 항의 합이다. \pts{2점}
+
+제시문 [나]를 $a=s$, $b=1-s$와 $a=s$, $b=-(1-s)$에 적용하여 빼면 지수가 짝수인 항은 소거되고 홀수인 항은 두 배가 되므로
+\[b=\frac{\{s+(1-s)\}^{21}-\{s-(1-s)\}^{21}}{2}=\frac{1-(2s-1)^{21}}{2}.\]
+\pts{4점}
+
+\end{answer}
+
+\begin{answer}{[1-3] (가정 배점 6점)}
+$1$이 적힌 종이를 꺼낼 확률은 $\frac12$이고 복원추출이므로 독립시행이다. 꺼낸 횟수 $X$는 $\mathrm B(10,\frac12)$를 따르고 $\Prob(X=i)=\dfrac{\C{10}i}{2^{10}}$. \pts{2점}
+
+표의 모든 값은 $g(i)=2^i+(-1)^i$를 만족한다($i=0,1,\dots,10$에서 확인). 제시문 [라]에 의해
+\[\E[g(X)]=\frac1{2^{10}}\sum_{i=0}^{10}\C{10}i2^i+\frac1{2^{10}}\sum_{i=0}^{10}\C{10}i(-1)^i=\frac{(1+2)^{10}+(1-1)^{10}}{2^{10}}=\frac{59049}{1024}.\]
+\pts{4점}
+
+\end{answer}
+
+\begin{answer}{[1-4] (가정 배점 7점)}
+$1$이 적힌 종이를 꺼낸 횟수 $X$는 $\mathrm B(100,\frac1{10})$를 따르고, 평균 $10$, 분산 $100\cdot\frac1{10}\cdot\frac9{10}=9$이다. 시행 횟수가 충분히 크므로 제시문 [마]에 의해 $X$는 근사적으로 $\mathrm N(10,3^2)$을 따르고 $Z=\frac{X-10}{3}$은 표준정규분포를 따른다. \pts{3점}
+
+\[\Prob(X\ge k)=\Prob\!\left(Z\ge\tfrac{k-10}3\right)=0.5-\Prob\!\left(0\le Z\le\tfrac{k-10}3\right)\ge0.23\iff\Prob\!\left(0\le Z\le\tfrac{k-10}3\right)\le0.27.\]
+\pts{2점}
+
+$k=12$이면 $\frac{k-10}3=\frac23<0.7$이므로 $\Prob(0\le Z\le\frac23)<0.2580<0.27$로 조건을 만족한다. $k=13$이면 $\frac{k-10}3=1$이고 $\Prob(X\ge13)=0.5-0.3413=0.1587<0.23$. $\Prob(X\ge k)$는 $k$에 대해 감소하므로 $k$의 최댓값은 $12$. \pts{2점}
+\end{answer}
+
+\clearpage
+\probhead{8-5}{조건부확률과 이항분포의 기댓값}{2024}{경희대(자연계) 모의 [논제 Ⅰ]}\label{sec:2024-p03}
+
+\redheading{기출문제}
+\univhead{경희대학교(자연계) 모의}
+{조건부확률, 확률변수, 이산확률변수의 기댓값(평균)}
+{수학 4$\sim$6문항 내외}
+{120분}
+
+제시문 [가]$\sim$[사]를 읽고 다음 질문에 답하시오.
+\begin{jesi}
+[가] 사건 $A$가 일어났을 때의 사건 $B$의 조건부확률은
+\[\Prob(B\,|\,A)=\frac{\Prob(A\cap B)}{\Prob(A)}\quad(\text{단, }\Prob(A)>0)\]
+[나] 이산확률변수 $X$의 기댓값(평균)은
+\[\E(X)=x_1p_1+x_2p_2+x_3p_3+\cdots+x_np_n\]
+\end{jesi}
+
+\textbf{[논제 Ⅰ]} [배점 30점]\par
+상자 안에 총 $60$개의 공이 들어있다. 그 중 $n$ ($1\le n<60$)개의 공은 흰색이고 나머지 공은 모두 검은색이다. 경희는 상자 안에 있는 공을 하나 임의로 꺼내어 색을 확인하고 다시 상자에 공을 집어넣는 것을 $3$번 반복한다. 경희는 흰색 공을 꺼낼 때마다 $100$원을 얻고, 검은색 공을 꺼낼 때마다 $100$원을 잃는다. 경희는 공을 꺼내기 전에 $300$원을 가지고 있다고 한다.
+
+(1) $3$번째 공을 꺼내고 난 후, 경희가 $400$원을 가지고 있을 사건을 $A$, $1$번째 공을 꺼내고 난 후, 경희가 $400$원을 가지고 있을 사건을 $B$라고 하자. 조건부 확률 $\Prob(B\,|\,A)$를 구하고, 그 근거를 논술하시오. (10점)
+\solspace[6.5cm]
+
+(2) $3$번째 공을 꺼내고 난 후 경희가 가지고 있는 금액을 $X$라고 하자. $X$의 기댓값이 $200$원일 때, $n$의 값을 구하고, 그 근거를 논술하시오. (20점)
+\solspace[7cm]
+
+\src{2024 수리논술나침반 XVI, 08. 경희대학교(자연계) 모의. 제시문 [다]$\sim$[사]와 논제 Ⅱ, Ⅲ(부분적분·쌍곡선)은 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름} — (1)
+\begin{flow}
+\item 흰 공을 꺼낼 확률 $p=\frac{n}{60}$, 복원 추출이므로 세 번의 시행은 독립.
+\item $A$: 흰 공 $2$번, 검은 공 $1$번 ($300+100-\cdots=400$). $\Prob(A)=\C32p^2(1-p)=3p^2(1-p)$.
+\item $A\cap B$: 첫 번째가 흰 공이고 나머지 두 번 중 흰 공 $1$번. $\Prob(A\cap B)=p\cdot\C21p(1-p)=2p^2(1-p)$.
+\item $\Prob(B\,|\,A)=\frac23$ ($p$와 무관).
+\end{flow}
+\textbf{논리 흐름} — (2)
+\begin{flow}
+\item 흰 공의 횟수를 $Y$라 하면 $Y\sim\mathrm B(3,p)$, $X=300+100Y-100(3-Y)=200Y$.
+\item $\E(X)=200\E(Y)=600p=200\Rightarrow p=\frac13\Rightarrow n=20$.
+\end{flow}
+
+\textbf{사용 개념}\quad 독립시행의 확률, 조건부확률, 이항분포, 기댓값의 선형성.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (1)의 답이 $p$와 무관한 이유를 설명할 수 있어야 한다: ``흰 공 $2$번, 검은 공 $1$번''이라는 조건 아래 세 순서(흰흰검, 흰검흰, 검흰흰)는 모두 확률 $p^2(1-p)$로 \textbf{같은 확률}이므로, 조건부로는 균등하게 $\frac13$씩이다. 그중 첫 번째가 흰 공인 것은 $2$개.
+\item (2)는 대학 답안처럼 $X$의 확률분포를 다 써서 삼차방정식을 풀어도 되지만, $X=200Y$로 바꾸면 한 줄이다. 대학 답안의 식 $6p^3+12p^2(1-p)+6p(1-p)^2=6p\{p+(1-p)\}^2=6p$임을 보이면 ``삼차방정식''이 실은 일차식이라는 것을 드러낼 수 있다.
+\item $1\le n<60$이므로 $0<p<1$, 즉 $\Prob(A)>0$임을 언급해야 조건부확률이 정의된다.
+\end{itemize}
+
+\relconcepts{정의~7.1, 정리~\ref{thm:indtrial}, 정리~\ref{thm:binommv}}
+
+\redheading{더 알아보기}
+\begin{deeper}{교환가능성 — 조건부로 보면 순서는 균등하다}
+독립이고 같은 분포를 따르는 시행 $Z_1,\dots,Z_m$에서 ``전체 성공 횟수가 $k$''라는 조건을 주면, 성공한 시행들의 위치는 $\C mk$가지가 모두 같은 확률이다. 따라서
+\[\Prob(Z_1=\text{성공}\mid \text{성공 }k\text{번})=\frac km.\]
+이 문제는 $m=3$, $k=2$인 경우로 답 $\frac23$이 바로 나온다. 이 성질 덕분에 이항분포의 조건부 분포는 \textbf{초기하분포}가 된다.
+\end{deeper}
+
+\begin{deeper}{공정한 게임과 마팅게일}
+매 판 $+100$ 또는 $-100$인 게임에서 $p=\frac12$이면 $\E(X)=300$으로 처음 금액이 유지된다. 이처럼 ``다음 순간의 기댓값이 현재 값과 같은'' 과정을 \textbf{마팅게일}이라 하며, 도박사의 파산 문제, 금융수학의 기초가 된다. 이 문제처럼 $p<\frac12$이면 기댓값은 매 판 $100(2p-1)$씩 줄어든다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[논제 Ⅰ] (30점)}
+흰 공을 꺼낼 확률을 $p$라 하면 $p=\dfrac{n}{60}$이고 $1\le n<60$이므로 $0<p<1$이다. 공을 다시 넣으므로 각 시행은 독립이다.
+
+\textbf{(1)} $3$번 꺼낸 후 $400$원을 가지려면 흰 공 $2$번, 검은 공 $1$번을 꺼내야 한다($300+100+100-100=400$). 따라서
+\[\Prob(A)=\C32\,p^2(1-p)=3p^2(1-p)>0.\] \pts{4점}
+
+$1$번째 공을 꺼낸 후 $400$원이려면 첫 번째 공이 흰 공이어야 하므로, $A\cap B$는 첫 번째가 흰 공이고 나머지 두 번 중 한 번이 흰 공인 사건이다.
+\[\Prob(A\cap B)=p\times\C21\,p(1-p)=2p^2(1-p).\] \pts{4점}
+
+따라서 $\Prob(B\,|\,A)=\dfrac{2p^2(1-p)}{3p^2(1-p)}=\dfrac23$. \pts{2점}
+
+\medskip
+\textbf{(2)} $3$번의 시행에서 흰 공을 꺼낸 횟수를 $Y$라 하면 $Y$는 이항분포 $\mathrm B(3,p)$를 따르므로 $\E(Y)=3p$. \pts{6점}
+
+흰 공 $Y$번, 검은 공 $3-Y$번이므로
+\[X=300+100Y-100(3-Y)=200Y.\] \pts{6점}
+
+따라서 $\E(X)=200\,\E(Y)=600p$이고, $\E(X)=200$에서 $p=\dfrac13$. \pts{5점}
+
+그러므로 $\dfrac{n}{60}=\dfrac13$, 즉 $n=20$이다. \pts{3점}
+\end{answer}
+
+\clearpage
+\probhead{8-6}{격자 위 두 말의 만남}{2024}{서강대(자연 2차) 모의 [1-4]}\label{sec:2024-p07}
+
+\redheading{기출문제}
+\univhead{서강대학교(자연계열 2차) 모의}
+{확률의 합과 곱}
+{수학(1문제, 4문항)}
+{50분}
+
+\begin{jesi}
+제시문\par
+[다] 두 사건 $A$, $B$에 대하여 $\Prob(A)>0$, $\Prob(B)>0$일 때, $A$, $B$가 동시에 일어날 확률은
+\[\Prob(A\cap B)=\Prob(A)\,\Prob(B\,|\,A)=\Prob(B)\,\Prob(A\,|\,B)\]
+이다.
+\end{jesi}
+
+다음을 읽고 문항 [1-4]에 답하시오.
+
+원점 $O$로 하는 일사분면에 표시된 정수격자 도로망이 있다. 크기는 가로와 세로의 그물 개수가 각각 $3$이다. 동전을 던져 말을 움직이는 말놀이의 규칙을 정하려고 한다. 점 $O(0,0)$에서 검정말이, 점 $A(3,3)$에서 흰말이 출발한다. 온전한 동전을 번갈아 던져 앞면이 나오면 검정말은 위로, 흰말은 아래로 움직인다. 뒷면이 나오면 검정말은 오른쪽으로, 흰말은 왼쪽으로 움직인다. 검정말이 먼저 움직이는 것으로 시작한다. 도로망의 위 또는 아래에 도착한 말은 동전의 앞면이 나오는 경우에 각각 말은 움직이지 않는다.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[densely dotted] (0,0) grid (3,3);
+\draw (0,0) rectangle (3,3);
+\node[below left] at (0,0) {$O(0,0)$};
+\node[above right] at (3,3) {$A(3,3)$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{[1-4]} 검정말과 흰말이 만나게 될 때의 확률을 계산하시오.
+\solspace[9cm]
+
+\src{2024 수리논술나침반 XVI, 16. 서강대학교(자연계열 2차) 모의. 제시문 [가], [나]와 [1-1]$\sim$[1-3](로그·넓이·접선)은 생략. 배점 비공개}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 검정말이 $k$번 움직인 뒤 좌표의 합은 $k$ (위 끝에서 멈추는 경우 제외), 흰말이 $j$번 움직인 뒤 좌표의 합은 $6-j$.
+\item 같은 점에 있으려면 좌표의 합이 같아야 한다. 번갈아 움직이므로 $k=j$ 또는 $k=j+1$이고, $k=6-j$와 함께 풀면 $k=j=3$뿐이다 $\Rightarrow$ 만날 수 있는 때는 각자 $3$번씩 움직인 직후, 장소는 직선 $x+y=3$ 위의 격자점.
+\item $3$번 움직이는 동안에는 경계에서 멈추는 규칙이 작동하지 않는다(위 끝 $y=3$에 도달하는 것은 $3$번째 이동뿐). 검정말이 $(i,3-i)$에 있을 확률 $\C3i/2^3$, 흰말도 같은 점에 있을 확률 $\C3i/2^3$ (뒷면 $3-i$번).
+\item 두 말의 동전 던지기는 독립 $\Rightarrow$ $\sum_{i=0}^{3}\left(\dfrac{\C3i}{8}\right)^2=\dfrac{1+9+9+1}{64}=\dfrac{5}{16}$.
+\item $3$번 이후: 검정말의 좌표합은 $3$ 이상, 흰말은 $3$ 이하이므로 다시 만나려면 둘 다 합이 $3$에 머물러야 하는데, 그것은 검정말이 $(0,3)$, 흰말이 $(3,0)$에서 멈춰 있는 경우뿐이라 만나지 않는다.
+\end{flow}
+
+\textbf{사용 개념}\quad 독립시행, 확률의 곱셈정리, 배반사건의 덧셈, 이항계수의 제곱합.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 대학 답안은 ``만날 수 있는 점은 $(0,3),(1,2),(2,1),(3,0)$''이라고 바로 시작한다. 그러나 \textbf{왜 그 점들뿐인지, 왜 각자 $3$번 움직인 뒤에만 만나는지}를 좌표의 합(불변량)으로 설명해야 완결된 논증이 된다.
+\item 경계 규칙(위·아래 끝에서 앞면이면 정지)은 이 문항에서는 결과에 영향을 주지 않는다. ``영향이 없다''는 것을 한 줄 언급하면 출제자가 넣은 조건을 검토했다는 인상을 준다.
+\item 네 점에서 만나는 사건은 서로 배반이므로 더한다. 각 점에서는 두 말의 사건이 독립이므로 곱한다(제시문 [다]).
+\item 구술 질문 예: $n\times n$ 격자라면? $\sum_i\left(\C ni/2^n\right)^2=\C{2n}{n}/4^n$.
+\end{itemize}
+
+\relconcepts{정리~\ref{thm:indtrial}, 정리~7.6, 정리~\ref{thm:aux-2024-07-vdm-p07}}
+
+\redheading{보조 개념}
+\begin{thm}{이항계수의 제곱합 (방데르몽드 항등식의 특수한 경우)}{aux-2024-07-vdm-p07}
+\[\sum_{i=0}^{n}\left(\C ni\right)^2=\C{2n}{n}.\]
+\src{정석 p.64 / 논증 p.47}
+\end{thm}
+\begin{proof}
+$(1+x)^n(1+x)^n=(1+x)^{2n}$에서 양변의 $x^n$의 계수를 비교한다. 좌변은 $\sum_i\C ni\C n{n-i}=\sum_i(\C ni)^2$, 우변은 $\C{2n}n$. (조합적으로는: $2n$명 중 $n$명을 고를 때 앞의 $n$명 중 $i$명, 뒤의 $n$명 중 $n-i$명을 고르는 경우로 나눈 것.)
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{두 말을 하나의 경로로 — 만남 확률 $=\C{2n}{n}/4^n$}
+흰말의 이동을 거꾸로 읽으면, 두 말의 이동을 이어 붙인 것은 $O$에서 $A$까지 가는 길이 $2n$인 경로 중 하나가 된다. 두 말이 만나는 경우는 정확히 ``$O\to A$ 최단경로''에 대응하고, 각 경우의 확률은 $1/4^n$이므로
+\[\Prob(\text{만남})=\frac{\C{2n}{n}}{4^n}\approx\frac{1}{\sqrt{\pi n}}\quad(\text{스털링 근사}).\]
+$n=3$이면 $\frac{20}{64}=\frac5{16}$. 격자가 커질수록 만남 확률은 $\frac1{\sqrt n}$ 정도로 줄어든다.
+\end{deeper}
+
+\begin{deeper}{불변량으로 사건을 좁히기}
+``좌표의 합''처럼 이동마다 일정하게 변하는 양을 \textbf{불변량(또는 단조량)}이라 한다. 만남 문제, 격자 경로, 체스판 색칠 논법 등에서 ``가능한 시각·장소''를 먼저 좁히는 데 쓴다. 이 문제에서 불변량을 쓰지 않으면 $64$가지 경우를 일일이 따져야 한다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[1-4] (배점 비공개, 가정 배점 15점)}
+검정말이 $k$번 움직인 뒤의 좌표를 $(x,y)$라 하면, 위 끝에서 멈추는 경우가 없는 한 $x+y=k$이다. 흰말이 $j$번 움직인 뒤의 좌표를 $(x',y')$라 하면 같은 이유로 $x'+y'=6-j$이다. 검정말이 먼저 움직이며 번갈아 움직이므로 어느 순간이든 $k=j$ 또는 $k=j+1$이다. \pts{3점}
+
+두 말이 만나려면 $k=6-j$이어야 하므로 $k=j=3$일 때뿐이다. 즉 두 말은 각각 $3$번씩 움직인 직후, 직선 $x+y=3$ 위의 점 $(0,3)$, $(1,2)$, $(2,1)$, $(3,0)$ 중 하나에서만 만날 수 있다. 이때까지 검정말의 $y$좌표와 흰말의 $y$좌표는 $3$번째 이동 전에 경계에 닿지 않으므로 멈추는 규칙은 적용되지 않는다. 또 그 이후에는 검정말의 좌표의 합은 $3$ 이상, 흰말의 좌표의 합은 $3$ 이하이고, 둘 다 $3$에 머무는 것은 검정말이 $(0,3)$, 흰말이 $(3,0)$에서 멈춰 있는 경우뿐이므로 다시 만나지 않는다. \pts{4점}
+
+검정말이 $3$번 중 뒷면이 $i$번 나와 $(i,3-i)$에 있을 확률은 $\dfrac{\C3i}{2^3}$이고, 흰말이 같은 점 $(i,3-i)$에 있으려면 $3$번 중 뒷면이 $3-i$번 나와야 하므로 그 확률은 $\dfrac{\C3{3-i}}{2^3}=\dfrac{\C3i}{2^3}$이다. 두 말의 동전 던지기는 독립이므로 점 $(i,3-i)$에서 만날 확률은 $\left(\dfrac{\C3i}{8}\right)^2$이다. \pts{5점}
+
+네 점에서 만나는 사건은 서로 배반이므로 구하는 확률은
+\[\frac{1^2+3^2+3^2+1^2}{64}=\frac{20}{64}=\frac{5}{16}.\] \pts{3점}
+\end{answer}
+
+\clearpage
+\probhead{8-7}{두 단계 시행의 반복과 여사건}{2025}{중앙대(자연계열Ⅰ) 수시 [문제 1]}\label{sec:2025-p18}
+
+\redheading{기출문제}
+\univhead{중앙대학교(자연계열Ⅰ) 수시}
+{독립시행, 수학적 확률, 조건부확률}
+{수학(4문제, 7문항)}
+{120분}
+
+\begin{jesi}
+\textbf{[문제 1]} 다음 규칙에 따라 점수를 얻는 시행을 한다. 풀이와 함께 물음에 답하시오.
+
+$\cdot$ 주머니에 빨간색 공 $4$개, 파란색 공 $3$개, 초록색 공 $3$개가 들어 있다.\\
+$\cdot$ 서로 다른 $2$개의 주사위를 동시에 던져 나온 눈의 수의 합이 $4$ 이하이면, 주머니에서 임의로 공 $2$개를 동시에 꺼낸다. 만일 눈의 수의 합이 $5$ 이상이면, 주머니에서 임의로 공 $1$개를 꺼낸다.\\
+$\cdot$ 꺼낸 공 중에서 빨간색 공의 개수를 점수로 얻는다.\\
+$\cdot$ 꺼낸 공을 모두 주머니에 다시 넣는다.
+\end{jesi}
+
+위 시행을 $2$회 반복할 때, 얻은 점수의 합이 $2$ 이상일 확률을 구하시오. [20점]
+\solspace[14cm]
+
+\src{2025 수리논술나침반 XVII, 40. 중앙대학교(자연계열Ⅰ) 수시. [문제 2]$\sim$[문제 4](수열·적분·공간도형·쌍곡선)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 주사위 합 $\le4$인 사건 $A$: $6$가지 $\Rightarrow\mathrm P(A)=\frac16$.
+\item 한 번의 점수 $X$의 분포를 전확률로: $\mathrm P(X=0)=\frac16\cdot\frac{\C62}{\C{10}2}+\frac56\cdot\frac6{10}=\frac59$, $\mathrm P(X=1)=\frac16\cdot\frac{24}{45}+\frac56\cdot\frac4{10}=\frac{19}{45}$, $\mathrm P(X=2)=\frac16\cdot\frac{6}{45}=\frac1{45}$.
+\item 공을 다시 넣으므로 두 번의 시행은 독립 $\Rightarrow$ 합 $\le1$인 확률 $=\mathrm P(0)^2+2\mathrm P(0)\mathrm P(1)$.
+\item 여사건: $1-\frac{25}{81}-\frac{38}{81}=\frac29$.
+\end{flow}
+
+\textbf{사용 개념}\quad 수학적 확률, 조합, 조건부확률과 전확률 공식, 독립시행, 여사건, 배반사건의 덧셈정리.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``$2$ 이상''은 $2,3,4$의 세 경우이므로 여사건($0$ 또는 $1$) 쪽이 짧다. 어느 방법을 택했는지 첫머리에 밝히자.
+\item 한 회의 점수 분포를 먼저 완성하고($\frac59+\frac{19}{45}+\frac1{45}=1$ 확인) 두 회를 결합하는 2단 구조로 쓰면 채점자가 따라가기 쉽다.
+\item 대학 채점 기준: $\mathrm P(A)$ $2$점, 조건부확률 네 개 각 $2$점, $\mathrm P(C)$·$\mathrm P(D)$ 각 $4$점, 최종 답 $2$점. 중간값을 모두 적어야 부분 점수를 받는다.
+\item ``꺼낸 공을 다시 넣는다''는 문장이 두 시행의 독립성 근거이다. 답안에 명시할 것.
+\end{itemize}
+
+\relconcepts{정리~7.3, 정리~\ref{thm:indtrial}, 정리~6.3}
+
+\redheading{더 알아보기}
+\begin{deeper}{확률생성함수로 합의 분포 구하기}
+한 회의 점수 분포를 다항식 $G(t)=\frac59+\frac{19}{45}t+\frac1{45}t^2$로 나타내면, 독립인 두 회의 합의 분포는 $G(t)^2$의 계수로 주어진다:
+\[G(t)^2=\frac{625+950t+411t^2+38t^3+t^4}{2025}.\]
+$t^2,t^3,t^4$의 계수의 합 $\frac{450}{2025}=\frac29$가 답이다(대학의 다른 풀이와 같은 계산). 또 $G'(1)=\E(X)=\frac{19+2}{45}=\frac{7}{15}$이고, 이는 ``꺼내는 공 수의 기댓값 $\frac16\cdot2+\frac56\cdot1=\frac76$''에 빨간 공 비율 $\frac25$를 곱한 것과 같다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 1] (20점, 대학 채점 기준)}
+두 주사위의 눈의 합이 $4$ 이하인 사건을 $A$라 하면 $(1,1),(1,2),(2,1),(1,3),(2,2),(3,1)$의 $6$가지이므로 $\mathrm P(A)=\frac16$. \pts{2점}
+
+한 번의 시행에서 얻는 점수를 $X$라 하고 $C=\{X=0\}$, $D=\{X=1\}$이라 하자. 빨간 공이 아닌 공은 $6$개이므로
+\[\mathrm P(C\mid A)=\frac{\C62}{\C{10}2}=\frac13,\quad\mathrm P(D\mid A)=\frac{\C41\C61}{\C{10}2}=\frac8{15},\quad\mathrm P(C\mid A^C)=\frac6{10}=\frac35,\quad\mathrm P(D\mid A^C)=\frac4{10}=\frac25.\]
+\pts{각 2점}
+
+곱셈정리와 덧셈정리에 의해
+\[\mathrm P(C)=\frac16\cdot\frac13+\frac56\cdot\frac35=\frac59,\qquad\mathrm P(D)=\frac16\cdot\frac8{15}+\frac56\cdot\frac25=\frac{19}{45}.\]
+\pts{각 4점}
+
+꺼낸 공을 다시 넣으므로 두 번의 시행은 독립이다. 점수의 합이 $2$ 이상인 사건의 여사건은 합이 $0$ 또는 $1$인 사건이고, 합이 $1$인 경우는 $(0,1)$, $(1,0)$의 두 가지이다. 따라서 구하는 확률은
+\[1-\mathrm P(C)^2-2\mathrm P(C)\mathrm P(D)=1-\frac{25}{81}-\frac{38}{81}=\frac29.\] \pts{2점}
+\end{answer}
+
+\clearpage
+\probhead{8-8}{윷짝 말판과 음이항 확률}{2026}{경희대(자연계열) 수시 [논제 Ⅱ]}\label{sec:2026-p06}
+
+\redheading{기출문제}
+\univhead{경희대학교(자연계열) 수시}
+{조건부확률, 확률의 덧셈정리, 확률의 곱셈정리, 사건의 독립과 종속}
+{수학(3문항, 8문제)}
+{120분}
+
+\begin{jesi}
+※ 다음 제시문을 읽고 논제에 답하시오. (100점)
+
+(다) 두 사건 $A$, $B$에 대하여 $\Prob(A\cap B)=\Prob(A)\Prob(B\mid A)=\Prob(B)\Prob(A\mid B)$이다. (단, $\Prob(A)>0$, $\Prob(B)>0$)
+
+(가), (나), (라), (마) (매개변수 미분, 움직인 거리, 접선, 증가·감소 — 생략)
+\end{jesi}
+
+\textbf{[논제 Ⅱ]} <그림 1>의 말판에서 처음에 말은 맨 왼쪽 점에서 출발한다. 그리고 앞면(둥근 면)이 나올 확률이 $p$ $(0<p<1)$이고 뒷면(평평한 면)이 나올 확률이 $1-p$인 윷짝 한 개를 계속해서 던진다. 앞면이 나오면 말은 오른쪽으로 한 칸 이동하고 뒷면이 나오면 말은 이동하지 않는다. 다음 물음에 답하시오.
+
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (0,0)--(6,0);
+\foreach \x in {0,2,4,6} \fill (\x,0) circle (3pt);
+\node[below=3pt] at (0,0) {\small 출발};
+\node[below=3pt] at (6,0) {\small 도착};
+\node at (3,-0.9) {<그림 1>};
+\end{tikzpicture}\\
+{\small (말판은 네 점. 대학 예시답안의 칸 수에 맞추어 다시 그린 것)}
+\end{center}
+
+(1) 처음 윷짝을 던진 결과가 앞면이 나왔을 때, 뒷면이 세 번 나오기 전에 말이 맨 오른쪽 점까지 도달할 확률 $f(p)$를 구하고, 그 근거를 논술하시오. (12점)
+\solspace[6cm]
+
+(2) $1$, $2$, $3$, $4$, $5$라는 다섯 개의 영역이 있는 돌림판이 있고, 각 영역이 나올 확률은 동일하다. 돌림판을 돌려서 영역 $1$, $2$, $3$, $4$ 중 하나가 나오면 말을 왼쪽에서 세 번째 점에 두고, 반면에 영역 $5$가 나오면 말을 왼쪽에서 두 번째 점에 둔다. 그 후에 윷짝을 계속해서 던져서 뒷면이 두 번 나오기 전에 말이 맨 오른쪽 점까지 도달할 확률을 $g(p)$라고 하자. (1)에서 구한 $f(p)$에 대하여 $f(p)=g(p)$인 $p$의 값을 구하고, 그 근거를 논술하시오. (단, $0<p<1$) (21점)
+\solspace[8cm]
+
+\src{2026 수리논술나침반 XVIII, 10. 경희대학교(자연계열) 수시. [논제 Ⅰ](매개변수), [논제 Ⅲ](이차곡선)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{(1) 논리 흐름}
+\begin{flow}
+\item 첫 결과가 앞면이므로(조건) 말은 두 번째 점. 남은 것은 앞면 $2$번이 뒷면 $3$번보다 먼저 나오는 것.
+\item 마지막 시행은 반드시 앞면. 그 앞까지 뒷면이 $t$번($t=0,1,2$), 앞면이 $1$번.
+\item 뒷면 $t$번일 때 순서의 수 $\C{1+t}{t}=t+1$, 각 확률 $p^2(1-p)^t$.
+\item $f(p)=p^2\{1+2(1-p)+3(1-p)^2\}=p^2(3p^2-8p+6)$.
+\end{flow}
+\textbf{(2) 논리 흐름}
+\begin{flow}
+\item 돌림판 결과로 경우를 나눈다(전확률). 세 번째 점(확률 $\frac45$)이면 앞면 $1$번, 두 번째 점(확률 $\frac15$)이면 앞면 $2$번이 필요하고, 둘 다 뒷면은 $1$번까지 허용.
+\item $g_1=p+p(1-p)=p(2-p)$, $g_2=p^2+2p^2(1-p)=p^2(3-2p)$.
+\item $g=\frac45g_1+\frac15g_2=\frac15p(8-p-2p^2)$.
+\item $f=g$를 $p$로 나누면 $15p^3-38p^2+31p-8=0=(p-1)^2(15p-8)$. $0<p<1$에서 $p=\frac8{15}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 독립시행, 확률의 곱셈정리, 배반사건의 덧셈정리, 전확률 공식(조건부확률), 고차방정식.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``처음 던진 결과가 앞면이 나왔을 때''는 조건이다. $f(p)$는 조건부확률이므로 첫 앞면의 확률 $p$를 곱하지 않는다. 답안 첫 줄에 이 해석을 밝힌다.
+\item ``마지막 시행은 앞면''이라는 관찰이 핵심이다. 이것을 빼고 $\C{3}{1}$ 같은 식을 쓰면 도착 후에 나온 뒷면까지 세게 된다.
+\item 삼차방정식은 $p=1$이 근임을 먼저 보고 조립제법을 쓰면 빠르다. $p=1$이 \emph{중근}이라는 것도 확인하자($f-g$의 그래프가 $p=1$에서 접함).
+\item 검산: 기호 계산으로 $f$, $g$와 근 $p=0,\frac8{15},1$을 확인했다. 대학 예시답안과 일치.
+\end{itemize}
+
+\relconcepts{정리~\ref{thm:indtrial}, 정리~\ref{thm:negbin}, 정리~7.3}
+
+\redheading{더 알아보기}
+\begin{deeper}{문제의 구조: ``누가 먼저 목표에 도달하나''}
+``앞면 $r$번이 뒷면 $s$번보다 먼저''의 확률은 처음 $r+s-1$번 안에 앞면이 $r$번 이상 나올 확률과 같다:
+\[\Prob=\sum_{t=0}^{s-1}\C{r-1+t}{t}p^r(1-p)^t=\sum_{j=r}^{r+s-1}\C{r+s-1}{j}p^j(1-p)^{r+s-1-j}.\]
+(시합이 끝난 뒤에도 가상으로 계속 던진다고 생각하면 된다.) 이것은 파스칼과 페르마가 서신으로 풀었던 ``점수 문제(problem of points)''와 같은 구조다. (1)은 $r=2$, $s=3$이므로 $\sum_{j=2}^{4}\C4jp^j(1-p)^{4-j}$로도 계산할 수 있다. 직접 전개해서 $p^2(3p^2-8p+6)$과 같은지 확인해 보자.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[논제 Ⅱ] (33점, 단계별 배점은 대학 채점 기준을 세분한 가정)}
+\textbf{(1)} 첫 결과가 앞면이라는 조건 아래에서 말은 왼쪽에서 두 번째 점에 있고, 맨 오른쪽 점까지는 앞면이 $2$번 더 필요하다. 뒷면이 세 번 나오기 전에 도달하려면 그때까지 뒷면은 많아야 $2$번이고, 도달하는 순간의 결과는 앞면이어야 한다. 뒷면의 횟수로 나누면 \pts{3점}
+
+\begin{itemize}[itemsep=0pt,topsep=2pt]
+\item 뒷면 $0$번: 앞앞 \quad $p^2$
+\item 뒷면 $1$번: 앞뒤앞, 뒤앞앞 \quad $2p^2(1-p)$
+\item 뒷면 $2$번: 앞뒤뒤앞, 뒤앞뒤앞, 뒤뒤앞앞 \quad $3p^2(1-p)^2$
+\end{itemize}
+각 시행은 독립이고 세 경우는 서로 배반이므로 \pts{6점}
+
+\[f(p)=p^2\{1+2(1-p)+3(1-p)^2\}=p^2(3p^2-8p+6).\] \pts{3점}
+
+\textbf{(2)} 영역 $1\sim4$가 나오는 사건(확률 $\frac45$)이면 말은 세 번째 점에 있고, 앞면 $1$번이 뒷면 $2$번보다 먼저 나와야 하므로 ``앞'' 또는 ``뒤앞'':
+\[g_1(p)=p+p(1-p)=p(2-p).\] \pts{5점}
+
+영역 $5$가 나오는 사건(확률 $\frac15$)이면 말은 두 번째 점에 있고, 앞면 $2$번이 필요하며 뒷면은 많아야 $1$번이므로 ``앞앞'', ``앞뒤앞'', ``뒤앞앞'':
+\[g_2(p)=p^2+2p^2(1-p)=p^2(3-2p).\] \pts{5점}
+
+돌림판과 윷짝은 독립이므로 확률의 곱셈정리와 덧셈정리에 의해
+\[g(p)=\frac45p(2-p)+\frac15p^2(3-2p)=\frac15p(8-p-2p^2).\] \pts{5점}
+
+$f(p)=g(p)$에서 $p>0$이므로 양변을 $p$로 나누고 $5$를 곱하면
+\[5p(3p^2-8p+6)=8-p-2p^2\iff15p^3-38p^2+31p-8=0\iff(p-1)^2(15p-8)=0.\]
+$0<p<1$이므로 $p=\dfrac8{15}$이다. \pts{6점}
+\end{answer}
+
+\end{document}

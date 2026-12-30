@@ -1,0 +1,230 @@
+\documentclass{article}
+\usepackage{kotex}
+\ifdefined\XeTeXversion % xelatex: 나눔명조가 있으면 사용, 없으면 kotex 기본 글꼴
+  \IfFontExistsTF{NanumMyeongjo}{\setmainhangulfont{NanumMyeongjo}[BoldFont=NanumMyeongjo Bold,
+    ItalicFont=NanumMyeongjo,ItalicFeatures={FakeSlant=0.15}]}{}
+\fi
+\usepackage[a4paper,left=3cm, right=3cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,matrix,calc}
+\usepackage[hidelinks]{hyperref}
+
+\title{1. 경우의 수의 기본 — 합·곱의 법칙, 순열, 포함배제}
+\date{}
+\author{}
+\setstretch{1.3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{5em}
+
+\titleformat{name=\section, numberless}
+  {\normalfont\large\bfseries\color{blue}}
+  {}
+  {0pt}
+  {}
+\geometry{a4paper, margin=1in}
+
+\newcommand{\redheading}[1]{\Needspace{11\baselineskip}{\vspace{2mm}\noindent\Large\bfseries\color{red!55!black} #1\par}\vspace{2mm}}
+
+% ---------- 상자: 정의(파랑), 정리(주황), 제시문(검은 테두리) ----------
+\newtcbtheorem[number within=section]{defn}{정의}{enhanced,
+  colback=blue!5, colframe=blue!60!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{def}
+\newtcbtheorem[use counter from=defn]{thm}{정리}{enhanced,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{thm}
+\newtcolorbox{jesi}{enhanced, breakable, colback=white, colframe=black,
+  boxrule=0.5pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt}
+\renewcommand{\proofname}{\normalfont\bfseries 증명}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---------- 문항 서식 ----------
+% \probhead{번호}{제목}{연도}{대학·전형}
+\newcommand{\probhead}[4]{\section*{문제 #1 \textbar\ #2}{\itshape\color{blue!45!black}#3 수리논술나침반 \textbar\ #4\par}}
+% \univhead{대학}{핵심개념}{출제분야}{시험시간}
+\newcommand{\univhead}[4]{%
+  \begin{center}{\large\bfseries #1}\end{center}\vspace{-6pt}
+  {\small\renewcommand{\arraystretch}{1.2}\noindent
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{28mm}|X|}\hline
+  핵심개념 및 용어 & #2\\\hline
+  출제 분야 & #3\\\hline
+  시험 시간 & #4\\\hline
+  \end{tabularx}}\par\medskip}
+\newcommand{\solspace}[1][5.5cm]{\par\vspace{\dimexpr#1\relax minus \dimexpr#1*6/10\relax}\par} % 풀이 공간
+\newcommand{\pts}[1]{\leavevmode\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\small\color{red!55!black}[#1]}} % 배점(오른쪽 끝)
+\newcommand{\src}[1]{{\small\color{gray}[#1]}} % 출처
+\newcommand{\usedby}[1]{\par{\small\color{gray}[사용 문항: #1]}}
+\newcommand{\relconcepts}[1]{\par\textbf{관련 개념.}\quad #1\par}
+\newenvironment{flow}{\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},itemsep=1pt,topsep=2pt]}{\end{enumerate}}
+% 더 알아보기: 정리 상자와 같은 모양
+\newtcolorbox{deeper}[1]{enhanced, breakable,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  before upper={\widowpenalty=10000\clubpenalty=10000},
+  title={#1}, boxrule=0.5mm, arc=3mm}
+\newenvironment{answer}[1]{\subsection*{#1}}{\par}
+
+% ---------- 기호 ----------
+\newcommand{\Prob}{\mathrm{P}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\C}[2]{{}_{#1}\mathrm{C}_{#2}}
+\newcommand{\Hh}[2]{{}_{#1}\mathrm{H}_{#2}}
+
+\begin{document}
+
+[문제 1] (20점) \\
+다음 상황에 기초하여 문제에 답하시오.
+\begin{jesi}
+아래와 같이 번호가 부여된 $8$개의 의자가 있다. 1번부터 7번까지의 서로 다른 등번호를 부여받은 $7$명의 사람들을 7개의 의자에 앉히려고 한다.
+\begin{center}
+\begin{tikzpicture}[x=1.1cm]
+\foreach \i in {0,...,7}{\draw[thick] (\i,0) rectangle ++(0.7,0.5); \node at (\i+0.35,0.25) {\small $\i$};}
+\end{tikzpicture}
+\end{center}
+단, 자리를 배치할 때, 다음의 조건을 모두 만족하여야 한다.\par
+· 한 의자에 $2$명 이상 앉을 수 없다.\par
+· 모든 사람은 본인의 등번호보다 큰 번호의 의자에 앉을 수 없다.\par
+· 등번호가 $5$번인 사람은 $4$번, $5$번 의자 중 하나에 앉아야 한다.\par
+· 등번호가 $6$번인 사람은 $4$번, $5$번, $6$번 의자 중 하나에 앉아야 한다.\par
+· 등번호가 $7$번인 사람은 $6$번, $7$번 의자 중 하나에 앉아야 한다.
+\end{jesi}
+자리를 배치하는 경우의 수를 구하시오. 
+\solspace[11cm]
+
+[문제 2] (105점)\\
+다음 그림과 같이 $12$개의 칸에 번호를 붙인 보관함을 흰 구슬 $5$개와 검은 구슬 $7$개로 빈칸 없이 채우려고 한다.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\foreach \r in {0,1,2,3}{\foreach \c in {0,1,2}{
+  \draw (\c,-\r) rectangle +(1,-1);
+  \pgfmathtruncatemacro{\n}{3*\r+\c+1}
+  \node at (\c+0.5,-\r-0.5) {\small\n};}}
+\end{tikzpicture}
+\end{center}
+보관함의 적어도 한 개의 가로줄 또는 세로줄을 같은 색의 구슬로 채우는 경우의 수를 구하여라. (단, 보관함의 한 칸에는 구슬 한 개만 넣을 수 있다.)
+\solspace[11cm]
+
+
+\clearpage
+
+[문제 1] (30점) \\
+다음 <제시문1> <제시문3>를 읽고 [문제1-ⅰ]$\sim$[문제1-ⅲ]을 문항별로 풀이와 함께 답하시오. 
+\begin{jesi}
+<제시문1> 첫째항부터 차례대로 일정한 수를 더하여 만든 수열을 등차수열이라 하며, 그 일정한 수를 공차라고 한다. 공차가 $d$인 등차수열 $\{a_n\}$에서 제$n$항에 공차 $d$를 더하면 제$(n+1)$항이 되므로 다음이 성립한다.
+\[a_{n+1}=a_n+d\quad(n=1,2,3,\dots)\]
+<제시문2> 첫째항부터 차례대로 일정한 수를 곱하여 만든 수열을 등비수열이라 하며, 그 일정한 수를 공비라고 한다. 공비가 $r\,(r\ne0)$인 등비수열 $\{a_n\}$에서 제$n$항에 공비 $r$를 곱하면 제$(n+1)$항이 되므로 다음이 성립한다.
+\[a_{n+1}=ra_n\quad(r\ne0,\ n=1,2,3,\dots)\]
+<제시문3> 세 개의 정수로 이루어진 순서쌍의 집합 $M$을 다음과 같이 정의하자.
+\[M=\{(a,b,c)\mid a,b,c\text{는 정수이고 }1\le|a|,|b|,|c|\le100\}\]
+이때, 집합 $M$의 원소의 개수는 $200^3$이다.
+\end{jesi}
+[문제1-ⅰ] 삼각형의 세 변의 길이가 각각 $100$ 이하의 자연수이면서 등차수열을 이루는 삼각형의 개수를 구하고 그 이유를 논하시오. (단, 합동인 두 삼각형은 한 개의 삼각형으로 간주한다.)
+\solspace[5.5cm]
+[문제1-ⅱ] 삼각형의 세 변의 길이가 각각 $100$ 이하의 자연수이면서 등비수열을 이루는 삼각형의 개수를 구하고 그 이유를 논하시오. (단, 합동인 두 삼각형은 한 개의 삼각형으로 간주하며, $\sqrt5=2.236\cdots$이다.)
+\solspace[7cm]
+[문제1-ⅲ] <제시문3>에서 정의된 집합 $M$의 원소 $(a,b,c)$ 중에서 다음의 조건을 모두 만족하는 모든 원소의 개수를 구하고 그 이유를 논하시오.\\
+\quad(가) $a,b,c$는 이 순서대로 등차수열을 이룬다.\\
+\quad(나) $a,b,c$를 일렬로 나열하여 적어도 한 개의 등비수열을 만들 수 있다. 예를 들어, $(a,b,c)=(1,2,3)$인 경우 $a,b,c$를 일렬로 나열하는 방법은 다음의 여섯 가지가 있다.\\
+\quad\quad ① $1,2,3$\quad ② $1,3,2$\quad ③ $2,1,3$\quad ④ $2,3,1$\quad ⑤ $3,1,2$\quad ⑥ $3,2,1$
+\solspace[7cm]
+
+[문제 2]  (20점) \\
+세 사람 A, B, C의 이름이 각각 적힌 서로 다른 $3$장의 이름표가 들어 있는 상자가 있다. 다음과 같은 규칙의 게임을 고려하자.
+\begin{jesi}
+$1$라운드: A, B, C가 상자에서 임의로 각각 한 장씩 이름표를 뽑은 다음, 자신의 이름표를 뽑은 사람을 제외하고 다른 사람의 이름표를 뽑은 사람만 이름표를 상자에 다시 넣는다.
+
+$n$라운드($n\ge2$): 아직 자신의 이름표를 뽑지 못한 사람만 $(n-1)$라운드 직후의 상자에서 임의로 각각 한 장씩 이름표를 뽑는다. 이때 자신의 이름표를 뽑은 사람을 제외하고 다른 사람의 이름표를 뽑은 사람만 이름표를 상자에 다시 넣는다.
+
+각 라운드 직후 상자에 남은 이름표가 없으면 게임은 종료된다.
+\end{jesi}
+위와 같은 규칙으로 게임이 종료되지 않고 $6$라운드까지 진행된다고 할 때, 오직 한 사람만 자신의 이름표를 뽑는 경우의 수를 구하시오. (단, 각 라운드에서 이름표를 뽑는 순서는 고려하지 않는다.) [20점]
+\solspace[12cm]
+
+\clearpage
+
+[문제 1] (35점) \\
+다음 제시문을 읽고 물음에 답하시오.
+
+\begin{jesi}
+(가) (수학적 귀납법) 자연수 $n$에 대한 명제 $p(n)$이 모든 자연수 $n$에 대하여 성립함을 증명하려면 다음 두 가지를 보이면 된다.\par
+\quad($1$) $n=1$일 때, 명제 $p(n)$이 성립한다.\par
+\quad($2$) $n=k$ ($k\ge1$)일 때 명제 $p(n)$이 성립한다고 가정하면, $n=k+1$일 때에도 명제 $p(n)$이 성립한다.
+
+(나) (귀류법) 어떤 명제가 참임을 증명할 때, 명제의 결론을 부정하여 가정한 사실 또는 이미 알려진 사실에 모순이 생김을 보이면 된다. 이처럼 증명하는 방법을 귀류법이라 한다.
+\end{jesi}
+
+(※) $a_1,a_2,\dots,a_{99}$는 자연수 $1,2,\dots,99$의 재배열이다. 즉, $\{a_1,a_2,\dots,a_{99}\}=\{1,2,\dots,99\}$이다.
+$b_1=a_2-a_1$, $b_2=a_3-a_2$, $\cdots$, $b_{98}=a_{99}-a_{98}$, $b_{99}=a_1-a_{99}$라 하고
+$b_1b_2$, $b_2b_3$, $b_3b_4$, $\cdots$, $b_{98}b_{99}$, $b_{99}b_1$ 중에 양수인 것의 개수를 $N$이라 하자.
+
+\textbf{(1-1)} $2$ 이상의 자연수 $n$에 대하여 실수 $x_1,x_2,\dots,x_n$이 다음 조건을 만족한다.
+\begin{center}\fbox{모든 $i=1,2,\dots,n-1$에 대하여 $x_ix_{i+1}<0$이다.}\end{center}
+수학적 귀납법을 이용하여 $n$이 홀수이면 $x_n$과 $x_1$은 부호가 서로 같고, $n$이 짝수이면 $x_n$과 $x_1$은 부호가 서로 다름을 보이시오. (5점)
+\solspace[4.5cm]
+
+\textbf{(1-2)} (a) 모든 재배열 $a_1,a_2,\dots,a_{99}$에 대하여 $N\ge1$임을 보이시오. (5점)
+\solspace[3cm]
+
+(b) $N=1$인 재배열 $a_1,a_2,\dots,a_{99}$가 존재함을 보이시오. (5점)
+\solspace[3.5cm]
+
+\textbf{(1-3)} $N=1$일 때, $\sum_{i=1}^{99}|b_i|$이 가질 수 있는 값 중 가장 큰 값을 $M$이라 하자.
+
+(a) $M$의 값을 구하시오. (10점)
+\solspace[5cm]
+
+(b) $N=1$일 때, $\sum_{i=1}^{99}|b_i|=M$인 재배열 $a_1,a_2,\dots,a_{99}$의 개수를 구하시오. (10점)
+\solspace[5cm]
+
+\clearpage
+
+[문제 2] (35점)\\
+ 다음 제시문을 읽고 물음에 답하시오. 
+
+\begin{jesi}
+(수학적 귀납법) $2$ 이상의 자연수 $n$에 대한 명제 $p(n)$이 $2$ 이상의 모든 자연수 $n$에 대하여 성립함을 증명하려면 다음 두 가지를 보이면 된다.\\
+⑴ $n=2$일 때, 명제 $p(n)$이 성립한다.\\
+⑵ $n=k$ ($k\ge2$)일 때, 명제 $p(n)$이 성립한다고 가정하면 $n=k+1$일 때에도 명제 $p(n)$이 성립한다.
+\end{jesi}
+
+(※) 자연수를 원소로 갖는 유한집합 $S$에 대하여 $a+b=c$인 $S$의 원소 $a$, $b$, $c$ $(a<b<c)$의 순서쌍 $(a,b,c)$의 개수를 $\sigma(S)$라 하자. ($n(S)\le2$인 경우, $\sigma(S)=0$으로 간주한다.)
+
+\textbf{2-1.} $S=\{2,4,6,8,10,12,14,16,18,20\}$일 때, $\sigma(S)$의 값을 구하시오. (5점)
+\solspace[3.5cm]
+
+\textbf{2-2.} 집합 $S$는 $2n+1$개 ($n\ge2$)의 자연수로 이루어진 집합이다.
+
+⒜ $S$의 원소 중 가장 큰 것을 $x$, 두 번째로 큰 것을 $y$라 할 때, $a+b\in\{x,y\}$인 $S$의 원소 $a$, $b$ ($a<b$)의 순서쌍 $(a,b)$의 개수로 가능한 값 중 가장 큰 것을 구하시오. (5점)
+\solspace[4cm]
+
+⒝ $\sigma(S)$의 최댓값 $M$을 구하시오. (5점)
+\solspace[4cm]
+
+⒞ $\sigma(S)$가 최댓값 $M$과 같고 $1\in S$인 집합 $S$를 모두 구하시오. (10점)
+\solspace[6cm]
+
+\textbf{2-3.} 다음 세 조건을 모두 만족하는 집합 $S$의 개수를 구하시오. (10점)
+\begin{center}
+(ⅰ) $S\subset\{1,2,3,\cdots,2024\}$\qquad (ⅱ) $n(S)=202$\qquad (ⅲ) $\sigma(S)=10100$
+\end{center}
+\solspace[6cm]
+
+\end{document}

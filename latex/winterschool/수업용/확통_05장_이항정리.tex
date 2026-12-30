@@ -1,0 +1,570 @@
+% !TeX program = xelatex
+% 광주과학고 2학년 겨울 방과후 | 확률과 통계 수리논술 학습지 제5장
+% 출처: 2022-2026 수리논술나침반 XIV-XVIII. 서식: 2.1.tex
+% 이 파일 하나로 컴파일됩니다(xelatex 2회, pdflatex도 가능).
+\documentclass{article}
+\usepackage{kotex}
+\ifdefined\XeTeXversion % xelatex: 나눔명조가 있으면 사용, 없으면 kotex 기본 글꼴
+  \IfFontExistsTF{NanumMyeongjo}{\setmainhangulfont{NanumMyeongjo}[BoldFont=NanumMyeongjo Bold,
+    ItalicFont=NanumMyeongjo,ItalicFeatures={FakeSlant=0.15}]}{}
+\fi
+\usepackage[a4paper,left=3cm, right=3cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,matrix,calc}
+\usepackage[hidelinks]{hyperref}
+
+\title{5. 이항정리와 이항계수의 성질}
+\date{}
+\author{}
+\setstretch{1.3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{5em}
+
+\titleformat{name=\section, numberless}
+  {\normalfont\large\bfseries\color{blue}}
+  {}
+  {0pt}
+  {}
+\geometry{a4paper, margin=1in}
+
+\newcommand{\redheading}[1]{\Needspace{11\baselineskip}{\vspace{2mm}\noindent\Large\bfseries\color{red!55!black} #1\par}\vspace{2mm}}
+
+% ---------- 상자: 정의(파랑), 정리(주황), 제시문(검은 테두리) ----------
+\newtcbtheorem[number within=section]{defn}{정의}{enhanced,
+  colback=blue!5, colframe=blue!60!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{def}
+\newtcbtheorem[use counter from=defn]{thm}{정리}{enhanced,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{thm}
+\newtcolorbox{jesi}{enhanced, breakable, colback=white, colframe=black,
+  boxrule=0.5pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt}
+\renewcommand{\proofname}{\normalfont\bfseries 증명}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---------- 문항 서식 ----------
+% \probhead{번호}{제목}{연도}{대학·전형}
+\newcommand{\probhead}[4]{\section*{문제 #1 \textbar\ #2}{\itshape\color{blue!45!black}#3 수리논술나침반 \textbar\ #4\par}}
+% \univhead{대학}{핵심개념}{출제분야}{시험시간}
+\newcommand{\univhead}[4]{%
+  \begin{center}{\large\bfseries #1}\end{center}\vspace{-6pt}
+  {\small\renewcommand{\arraystretch}{1.2}\noindent
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{28mm}|X|}\hline
+  핵심개념 및 용어 & #2\\\hline
+  출제 분야 & #3\\\hline
+  시험 시간 & #4\\\hline
+  \end{tabularx}}\par\medskip}
+\newcommand{\solspace}[1][5.5cm]{\par\vspace{\dimexpr#1\relax minus \dimexpr#1*6/10\relax}\par} % 풀이 공간
+\newcommand{\pts}[1]{\leavevmode\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\small\color{red!55!black}[#1]}} % 배점(오른쪽 끝)
+\newcommand{\src}[1]{{\small\color{gray}[#1]}} % 출처
+\newcommand{\usedby}[1]{\par{\small\color{gray}[사용 문항: #1]}}
+\newcommand{\relconcepts}[1]{\par\textbf{관련 개념.}\quad #1\par}
+\newenvironment{flow}{\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},itemsep=1pt,topsep=2pt]}{\end{enumerate}}
+% 더 알아보기: 정리 상자와 같은 모양
+\newtcolorbox{deeper}[1]{enhanced, breakable,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  before upper={\widowpenalty=10000\clubpenalty=10000},
+  title={#1}, boxrule=0.5mm, arc=3mm}
+\newenvironment{answer}[1]{\subsection*{#1}}{\par}
+
+% ---------- 기호 ----------
+\newcommand{\Prob}{\mathrm{P}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\C}[2]{{}_{#1}\mathrm{C}_{#2}}
+\newcommand{\Hh}[2]{{}_{#1}\mathrm{H}_{#2}}
+
+\begin{document}
+\maketitle
+\setcounter{section}{5}
+
+\begin{tcolorbox}[enhanced, colback=blue!5, colframe=blue!60!black,
+  title={\textbf{제5장: 이항정리와 이항계수의 성질}}, boxrule=0.5mm, arc=3mm]
+\textbf{수록 문항}\par\vspace{1mm}
+{\footnotesize\setstretch{1.05}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}Xr@{}}\toprule
+번호 & 연도 & 대학·전형 [문항] & 핵심 개념 & 쪽\\\midrule
+5-1 & 2022 & 건국대(자연A) 수시 [문제 1-2] & 이항정리, 최대 계수 & \pageref{sec:2022-p04}\\
+5-2 & 2023 & 한양대(자연계 오후Ⅰ) 수시 [문제 2-2, 3] & 삼각형 순서쌍, 이항계수 꼬리 합 & \pageref{sec:2023-p20}\\
+5-3 & 2023 & 한양대(자연계 오후Ⅱ) 수시 [문제 1] & 파스칼의 법칙, 이항계수의 3배수 합 & \pageref{sec:2023-p21}\\
+5-4 & 2024 & 한양대(자연계열) 모의 [1-1, 2-3] & 이항계수의 대칭성, 기댓값의 선형성 & \pageref{sec:2024-p19}\\
+\bottomrule\end{tabularx}}
+\end{tcolorbox}
+
+\vspace{2mm}
+\redheading{개념 정리}
+
+\subsection*{핵심 개념}
+
+\begin{thm}{이항정리}{binthm}
+$(a+b)^n=\sum_{r=0}^n\C nr a^{n-r}b^r$. 특히
+\[\sum_r\C nr=2^n,\quad\sum_r(-1)^r\C nr=0,\quad\sum_r\C nrx^r=(1+x)^n.\]
+\src{정석 p.64 / 논증 p.47}
+\end{thm}
+\begin{proof}
+$(a+b)^n$을 전개하면 $n$개의 인수 각각에서 $a$ 또는 $b$를 하나씩 골라 곱한 항들의 합이다. $b$를 $r$개의 인수에서 고르는 방법이 $\C nr$가지이므로 $a^{n-r}b^r$의 계수는 $\C nr$.
+\end{proof}
+
+\begin{thm}{파스칼의 법칙과 하키스틱 항등식}{pascal}
+(1) $\C nr=\C{n-1}{r-1}+\C{n-1}{r}$ \quad $(1\le r\le n-1)$\\[2pt]
+(2) 자연수 $m\le N$에 대하여 \quad $\displaystyle\sum_{k=m}^{N}\C km=\C{m}{m}+\C{m+1}{m}+\cdots+\C Nm=\C{N+1}{m+1}$.\\
+\src{정석 p.40, 68 / 논증 p.26, 47}
+\end{thm}
+\begin{proof}
+(1) $\{1,\dots,n\}$에서 $r$개를 고를 때 원소 $n$을 포함하는 것 $\C{n-1}{r-1}$가지, 포함하지 않는 것 $\C{n-1}{r}$가지.
+
+(2) \textit{대수적 증명.} (1)에서 $\C km=\C{k+1}{m+1}-\C{k}{m+1}$이므로 합이 망원급수가 되어 $\C{N+1}{m+1}-\C{m}{m+1}=\C{N+1}{m+1}$ ($\C m{m+1}=0$).
+
+\textit{조합적 증명.} $\{1,\dots,N+1\}$에서 $m+1$개를 고르는 방법을 \textbf{가장 큰 원소} $k+1$로 분류하면, 나머지 $m$개는 $\{1,\dots,k\}$에서 고르므로 $\C km$가지. $k=m,\dots,N$에 대해 더한다.
+
+\textit{생성함수 증명.} (대학 답안의 방법) $\sum_{k=m}^{N}(1+x)^k=\frac{(1+x)^{N+1}-(1+x)^m}{x}$에서 양변의 $x^m$의 계수를 비교한다.
+\end{proof}
+
+\begin{thm}{이항계수의 합과 대칭성}{binsym}
+\[\sum_{k=0}^{n}\C nk=2^n,\qquad\C nk=\C n{n-k}.\]
+따라서 $n=2m+1$이 홀수이면 $\displaystyle\sum_{k=0}^{m}\C nk=\sum_{k=m+1}^{n}\C nk=2^{2m}$.\\
+\src{정석 p.64, 68 / 논증 p.47}
+\end{thm}
+\begin{proof}
+이항정리 $(1+1)^n=\sum\C nk$. 대칭성은 ``$k$개를 고르는 것 $=$ 고르지 않을 $n-k$개를 고르는 것''. $k\mapsto n-k$가 $\{0,\dots,m\}$과 $\{m+1,\dots,n\}$의 일대일 대응이므로 두 합이 같고 합이 $2^n$이다.
+\end{proof}
+
+\begin{thm}{방데르몽드 항등식}{vdm}
+\[\sum_{k=0}^{r}\C mk\C n{r-k}=\C{m+n}{r},\qquad\text{특히}\ \sum_{k=0}^n(\C nk)^2=\C{2n}{n}.\]
+\src{정석 p.68 / 논증 p.47}
+\end{thm}
+\begin{proof}
+$(1+x)^m(1+x)^n=(1+x)^{m+n}$의 양변에서 $x^r$의 계수를 비교한다. 좌변의 $x^r$ 계수는 $\sum_k\C mk\C n{r-k}$, 우변은 $\C{m+n}r$. 특수한 경우는 $m=n=r$과 $\C n{n-k}=\C nk$에서 나온다.\\
+(조합적 증명) 남자 $m$명, 여자 $n$명 중 $r$명을 뽑는 방법을 뽑힌 남자 수 $k$로 분류한다.
+\end{proof}
+
+\subsection*{다른 장에서 다룬 관련 개념}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 정리 1.1 합의 법칙과 곱의 법칙 \dotfill 제1장
+\item 정리 9.3 기댓값의 선형성 \dotfill 제9장
+\end{itemize}
+
+\clearpage
+\probhead{5-1}{이항정리와 최대 계수}{2022}{건국대(자연A) 수시 [문제 1-2]}\label{sec:2022-p04}
+
+\redheading{기출문제}
+\univhead{건국대학교(자연\_A) 수시}
+{조합}
+{수학(2문항, 4문제)}
+{100분}
+
+\textbf{[제시문 1]}
+\begin{jesi}
+(나) $n$이 자연수일 때, 다음 식이 성립한다.
+\[(a+b)^n=\C n0a^n+\C n1a^{n-1}b^1+\C n2a^{n-2}b^2+\cdots+\C nka^{n-k}b^k+\cdots+\C nnb^n\]
+
+(라) $(5+2x)^{60}$을 전개했을 때 $x^k$의 계수를 $a_k$라 하자. 즉,
+\[(5+2x)^{60}=a_0+a_1x+a_2x^2+\cdots+a_kx^k+\cdots+a_{60}x^{60}\]
+\end{jesi}
+문제 1-2\; 제시문 1의 (라)에서 계수 $a_k\ (0\le k\le60)$ 중 가장 큰 것을 $a_p$, 두 번째로 큰 것을 $a_q$라 하자. $p$와 $q$를 구하고 풀이 과정을 쓰시오.
+\solspace[12cm]
+
+\src{2022 수리논술나침반 XIV, 04. 건국대학교(자연\_A) 수시. 제시문 1의 (가),(다)와 문제 1-1(극한), 제시문 2·문제 2(미분)는 생략. 원본 제시문의 ``$(5+20x)^{60}$''은 식과 대학 답안에 따라 $(5+2x)^{60}$으로 바로잡음. 배점 비공개}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 이항정리로 $a_k=\C{60}{k}\,5^{60-k}2^k$.
+\item 연속한 두 계수의 \textbf{비} $\dfrac{a_{k+1}}{a_k}=\dfrac{60-k}{k+1}\cdot\dfrac25$를 $1$과 비교한다.
+\item $\dfrac{a_{k+1}}{a_k}>1\iff k<\dfrac{115}{7}=16.4\cdots$ $\Rightarrow$ $a_0<a_1<\cdots<a_{17}>a_{18}>\cdots>a_{60}$ (단봉성) $\Rightarrow p=17$.
+\item 두 번째로 큰 것은 최댓값의 \textbf{이웃} $a_{16}$, $a_{18}$ 중 하나 $\Rightarrow$ $\dfrac{a_{18}}{a_{16}}$을 계산해 비교 $\Rightarrow q=16$.
+\end{flow}
+
+\textbf{사용 개념}\quad 이항정리, 조합의 성질 $\dfrac{\C n{k+1}}{\C nk}=\dfrac{n-k}{k+1}$, 수열의 증가·감소 판정(비 판정).
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 계수 자체를 계산하면 수가 너무 크다. \textbf{비를 $1$과 비교}하는 것이 핵심 아이디어임을 첫 줄에 밝힌다.
+\item $k=\frac{115}{7}$이 정수가 아니므로 $a_k=a_{k+1}$인 경우가 없다는 점(최댓값이 유일)을 언급한다.
+\item ``두 번째로 큰 값은 최댓값 바로 옆''이라는 주장의 근거는 단봉성 $(*)$이다. $a_{15}<a_{16}$, $a_{19}<a_{18}$이므로 후보는 둘뿐.
+\item 면접 연결: 이 계수 비율은 이항분포 $\mathrm B\!\left(60,\frac27\right)$의 확률 비율과 같다. 최빈값은 $[(n+1)p]=\left[\frac{122}{7}\right]=17$.
+\end{itemize}
+
+\medskip
+\textbf{적용}\quad $a_k=5^{60}\C{60}{k}\left(\frac25\right)^k$이므로 $x=\frac25$, $n=60$: $\frac{nx-1}{x+1}=\frac{24-1}{7/5}=\frac{115}{7}$.
+
+\relconcepts{정리~\ref{thm:binthm}, 정리~\ref{thm:aux-2022-04-unimodal}}
+
+\redheading{보조 개념}
+\begin{thm}{이항계수의 비와 단봉성}{aux-2022-04-unimodal}
+$\dfrac{\C n{k+1}}{\C nk}=\dfrac{n-k}{k+1}$. 따라서 $b_k=\C nk\,x^k\ (x>0)$에 대하여
+\[\frac{b_{k+1}}{b_k}=\frac{(n-k)x}{k+1}>1\iff k<\frac{nx-1}{x+1}.\]
+즉 수열 $b_k$는 증가하다가 감소한다(\textbf{단봉}).
+\end{thm}
+\begin{proof}
+$\C n{k+1}=\dfrac{n!}{(k+1)!(n-k-1)!}=\dfrac{n!}{k!(n-k)!}\cdot\dfrac{n-k}{k+1}$. 부등식은 양변에 $k+1>0$을 곱해 정리한 것이다. $\frac{(n-k)x}{k+1}$은 $k$에 대한 감소함수이므로 $1$보다 큰 구간 뒤에 $1$보다 작은 구간이 온다.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{이항분포의 최빈값}
+$X\sim\mathrm B(n,p)$이면 $\Prob(X=k)$가 최대가 되는 $k$는 $[(n+1)p]$ (단, $(n+1)p$가 정수이면 $(n+1)p-1$과 $(n+1)p$ 둘 다). 이 문제는 $(5+2x)^{60}=7^{60}\left(\frac57+\frac27x\right)^{60}$으로 보면 $\mathrm B\!\left(60,\frac27\right)$의 최빈값 문제와 같다: $\left[61\cdot\frac27\right]=\left[\frac{122}7\right]=17$.
+\end{deeper}
+
+\begin{deeper}{로그 오목성(log-concavity)}
+$b_k^2\ge b_{k-1}b_{k+1}$이 모든 $k$에서 성립하는 양수열을 \textbf{로그 오목}이라 한다. 이항계수는 $\C nk^2\ge\C n{k-1}\C n{k+1}$을 만족하며, 로그 오목인 수열은 항상 단봉이다. 대학 조합론에서 다항식의 계수(예: 그래프의 채색다항식)가 로그 오목인지는 중요한 연구 주제였다(2022년 필즈상 허준이 교수의 업적).
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+{\small\color{red!55!black} ※ 배점 비공개 — 25점 만점으로 가정한 배분이다.}
+\begin{answer}{문제 1-2 (25점 가정)}
+제시문 (나)의 이항정리에 의해
+\[(5+2x)^{60}=\sum_{k=0}^{60}\C{60}{k}5^{60-k}(2x)^k\quad\Rightarrow\quad a_k=\C{60}{k}\,5^{60-k}\,2^k>0.\]
+\pts{5점}
+
+$0\le k\le59$에 대하여
+\[\frac{a_{k+1}}{a_k}=\frac{\C{60}{k+1}}{\C{60}{k}}\cdot\frac25=\frac{60-k}{k+1}\cdot\frac25\]
+이므로 $\dfrac{a_{k+1}}{a_k}>1\iff 2(60-k)>5(k+1)\iff k<\dfrac{115}{7}=16.4\cdots$ 이다. \pts{8점}
+
+$\frac{115}{7}$은 정수가 아니므로 $k\le16$이면 $a_k<a_{k+1}$, $k\ge17$이면 $a_k>a_{k+1}$이고
+\[a_0<a_1<\cdots<a_{16}<a_{17}>a_{18}>\cdots>a_{60}\qquad(*)\]
+이다. 따라서 가장 큰 계수는 $a_{17}$이고 $p=17$. \pts{6점}
+
+$(*)$에서 두 번째로 큰 계수는 $a_{16}$ 또는 $a_{18}$이다.
+\[\frac{a_{18}}{a_{16}}=\frac{a_{18}}{a_{17}}\cdot\frac{a_{17}}{a_{16}}=\left(\frac{43}{18}\cdot\frac25\right)\left(\frac{44}{17}\cdot\frac25\right)=\frac{7568}{7650}<1\]
+이므로 $a_{18}<a_{16}$이고 $q=16$. \pts{6점}
+
+\hfill\textbf{답}\; $p=17,\ q=16$
+\end{answer}
+
+\clearpage
+\probhead{5-2}{삼각형 순서쌍의 점화식과 이항계수의 합}{2023}{한양대(자연계 오후Ⅰ) 수시 [문제 2-2, 3]}\label{sec:2023-p20}
+
+\redheading{기출문제}
+\univhead{한양대학교(자연계 오후Ⅰ) 수시}
+{이항정리}
+{수학(2문항, 6문제)}
+{90분}
+
+\textbf{[문제 2]} 다음 물음에 답하시오. (50점)
+
+2. (15점) $3$개의 바구니 X, Y, Z 각각에 $1$부터 $n$까지 자연수가 각각 하나씩 적힌 공 $n$개가 들어 있다. 각 바구니에서 공을 하나씩 꺼냈을 때, X, Y, Z에서 나온 공에 적힌 세 수를 각각 $x$, $y$, $z$라 하자. $x$, $y$, $z$가 삼각형의 세 변의 길이가 되는 모든 순서쌍 $(x,y,z)$의 개수를 $A_n$이라 할 때, $A_{n+1}-A_n$을 $n$에 대한 식으로 나타내시오.
+\solspace[8cm]
+
+3. (20점) 함수 $f(x)=x^{-\frac23}(x+1)$은 $x>1$인 범위에서 $1.9$보다 작은 최솟값을 갖는다. 이를 이용하여 $3$의 배수인 자연수 $n$에 대해
+\[\sum_{k=0}^{\frac n3}\C nk<1.9^n\]
+이 성립함을 보이시오.
+\solspace[8cm]
+
+\src{2023 수리논술나침반 XV, 41. 한양대학교(자연계 오후Ⅰ) 수시. [문제 1](미적분)과 [문제 2]의 1(정사영)은 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름 — 2}
+\begin{flow}
+\item $A_{n+1}-A_n=$ 삼각형이 되는 순서쌍 중 \textbf{적어도 하나가 $n+1$}인 것의 수.
+\item $n+1$의 개수로 분류(배반): 정확히 $1$개, $2$개, $3$개.
+\item 정확히 하나($x=n+1$, $y,z\le n$): 조건은 $y+z>n+1$ (나머지 두 부등식은 자동). $y=a$이면 $z\in\{n+2-a,\dots,n\}$의 $a-1$개 $\Rightarrow$ $\sum_{a=1}^{n}(a-1)=\frac{n(n-1)}2$. 위치 $3$가지.
+\item 정확히 둘: 남은 하나는 $1\sim n$ 무엇이든 가능 $\Rightarrow$ $3n$. 셋 다: $1$.
+\item $A_{n+1}-A_n=\frac{3n(n-1)}2+3n+1=\frac{3n(n+1)}2+1$.
+\end{flow}
+\textbf{논리 흐름 — 3}
+\begin{flow}
+\item 대칭 $\C nk=\C n{n-k}$로 $\sum_{k\le n/3}\C nk=\sum_{k\ge 2n/3}\C nk$ (큰 쪽 꼬리).
+\item $x>1$, $k\ge\frac{2n}3$이면 $x^{k-2n/3}\ge1$ $\Rightarrow$ 각 항에 곱해도 커지기만 함. 나머지 항($k<\frac{2n}3$)을 더해도 커짐.
+\item $\sum_{k\ge2n/3}\C nk\le x^{-2n/3}\sum_{k=0}^n\C nkx^k=\left(\dfrac{1+x}{x^{2/3}}\right)^n=f(x)^n$ (이항정리).
+\item 모든 $x>1$에서 성립하므로 최솟값 $f(2)=\frac{3}{\sqrt[3]4}\approx1.8899<1.9$를 대입. 실제로는 \textbf{엄격한} 부등호(덧붙인 항이 양수).
+\end{flow}
+
+\textbf{사용 개념}\quad 합의 법칙(배반인 경우 나누기), 삼각형의 결정조건, 이항계수의 대칭성, 이항정리, 미분을 이용한 최솟값.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 2. 차이 $A_{n+1}-A_n$을 ``\textbf{새로 생긴 것만 센다}''로 해석하는 것이 출발점. 이를 명시하지 않고 $A_n$ 전체를 구하려 하면 시간이 부족하다.
+\item ``정확히 하나가 $n+1$''일 때 가장 긴 변이 $n+1$이므로 삼각형 조건은 $y+z>n+1$ 하나뿐임을 밝혀야 한다($y,z\le n<n+1$).
+\item 3. 꼬리 부분을 전체 합으로 덮는 이 기법을 \textbf{체르노프 기법}(지수 모멘트 방법)이라 한다. 핵심 부등식 ``$k\ge\frac{2n}3$이면 $x^{k-2n/3}\ge1$''을 정확히 쓸 것.
+\item $f(x)$의 최솟값: $f'(x)=\frac13x^{-5/3}(x-2)$이므로 $x=2$에서 최소, $f(2)=3\cdot2^{-2/3}$. $f(2)<1.9\iff27<1.9^3\cdot4=27.436$으로 확인 가능(문제에서 주어졌지만 구술에서 물어볼 수 있다).
+\end{itemize}
+
+\medskip
+\textbf{적용}\quad $\alpha=\frac23$: $g(x)=\frac{1+x}{x^{2/3}}$의 최솟값은 $x=\frac{\alpha}{1-\alpha}=2$에서 $\frac{3}{2^{2/3}}$.
+
+\relconcepts{정리~1.1, 정리~\ref{thm:aux-2023-20-bin-p20}, 정리~\ref{thm:aux-2023-20-chernoff-p20}}
+
+\redheading{보조 개념}
+\begin{thm}{이항정리와 이항계수의 대칭성}{aux-2023-20-bin-p20}
+$(1+x)^n=\sum_{k=0}^n\C nkx^k$, $\C nk=\C n{n-k}$.\\
+\src{정석 p.64 / 논증 p.47}
+\end{thm}
+
+\begin{thm}{꼬리 합의 지수 상계}{aux-2023-20-chernoff-p20}
+$0<\alpha<1$, $x>1$이면
+\[\sum_{k\ge\alpha n}\C nk\le\left(\frac{1+x}{x^{\alpha}}\right)^n,\qquad\text{특히}\ \sum_{k\ge\alpha n}\C nk\le\min_{x>1}\left(\frac{1+x}{x^\alpha}\right)^n.\]
+\end{thm}
+\begin{proof}
+$k\ge\alpha n$이면 $x^{k-\alpha n}\ge1$이므로 $\sum_{k\ge\alpha n}\C nk\le\sum_{k\ge\alpha n}\C nkx^{k-\alpha n}\le x^{-\alpha n}\sum_{k=0}^n\C nkx^k=x^{-\alpha n}(1+x)^n$.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{엔트로피와 최적의 상수}
+위 정리에서 $x=\frac{\alpha}{1-\alpha}$를 넣으면
+\[\sum_{k\ge\alpha n}\C nk\le2^{nH(\alpha)},\qquad H(\alpha)=-\alpha\log_2\alpha-(1-\alpha)\log_2(1-\alpha)\]
+($\alpha\ge\frac12$)이다. $H$는 정보이론의 \textbf{이진 엔트로피}이다. $\alpha=\frac23$이면 $2^{H(2/3)}=\frac{3}{2^{2/3}}\approx1.8899$로 이 문제의 상수와 같고, 스털링 공식으로 보면 이 상수는 더 줄일 수 없다(최적). 즉 $\left(\sum_{k\le n/3}\C nk\right)^{1/n}\to1.8899\cdots$.
+\end{deeper}
+
+\begin{deeper}{$A_n$의 닫힌 식}
+점화식 $A_{n+1}-A_n=\frac{3n(n+1)}2+1$과 $A_1=1$에서
+\[A_n=1+\sum_{m=1}^{n-1}\left(\frac{3m(m+1)}{2}+1\right)=\frac{(n-1)n(n+1)}{2}+n=\frac{n(n^2+1)}{2}.\]
+확인: $A_2=5$ ($(1,1,1)$, $(2,2,2)$, $(1,2,2)$의 배열 $3$가지). 따라서 무작위로 꺼낸 세 수가 삼각형이 될 확률은 $\frac{A_n}{n^3}\to\frac12$.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 2] 2 (15점)}
+$A_{n+1}-A_n$은 $1\sim n+1$에서 고른 순서쌍 중 삼각형이 되고 적어도 하나가 $n+1$인 것의 개수이다. $n+1$의 개수로 나누면 서로 배반이다. \pts{3점}
+
+(ⅰ) 정확히 하나가 $n+1$: $x=n+1$, $y,z\le n$이라 하자. 가장 긴 변이 $x$이므로 조건은 $y+z>n+1$뿐이다. $y=a$이면 $z$는 $n+2-a,\dots,n$의 $a-1$개 ($a=1$이면 $0$개)이므로 $\sum_{a=1}^n(a-1)=\frac{n(n-1)}2$가지. $y$나 $z$가 $n+1$인 경우도 같으므로 $\frac{3n(n-1)}2$가지. \pts{7점}
+
+(ⅱ) 정확히 둘이 $n+1$: 예를 들어 $x=y=n+1$, $z\le n$이면 $z$가 $1\sim n$ 무엇이든 삼각형이 되므로 $n$가지, 위치 $3$가지로 $3n$가지. \pts{3점}
+
+(ⅲ) 셋 다 $n+1$: $1$가지.
+
+따라서 $A_{n+1}-A_n=\dfrac{3n(n-1)}2+3n+1=\dfrac{3n(n+1)}2+1$. \pts{2점}
+\end{answer}
+
+\begin{answer}{[문제 2] 3 (20점)}
+$\C nk=\C n{n-k}$이므로
+\[\sum_{k=0}^{n/3}\C nk=\sum_{k=2n/3}^{n}\C nk.\] \pts{4점}
+
+$x>1$이고 $k\ge\frac{2n}3$이면 $x^{k-\frac{2n}3}\ge1$이므로, 이항정리에 의해
+\[\sum_{k=2n/3}^n\C nk\le\sum_{k=2n/3}^n\C nkx^{k-\frac{2n}3}<\sum_{k=0}^n\C nkx^{k-\frac{2n}3}=x^{-\frac{2n}3}(1+x)^n=\{f(x)\}^n.\]
+(두 번째 부등호는 $k<\frac{2n}{3}$인 양수 항들을 더했기 때문에 엄격하다.) \pts{10점}
+
+이 부등식은 모든 $x>1$에서 성립한다. $f'(x)=\frac13x^{-\frac53}(x-2)$이므로 $f$는 $x=2$에서 최솟값 $f(2)=3\cdot2^{-\frac23}<1.9$를 갖는다(문제의 조건). $x=2$를 대입하면
+\[\sum_{k=0}^{n/3}\C nk<\{f(2)\}^n<1.9^n.\] \pts{6점}
+\end{answer}
+
+\clearpage
+\probhead{5-3}{세 칸씩 건너뛴 이항계수의 합}{2023}{한양대(자연계 오후Ⅱ) 수시 [문제 1]}\label{sec:2023-p21}
+
+\redheading{기출문제}
+\univhead{한양대학교(자연계 오후Ⅱ) 수시}
+{이항계수}
+{수학(2문항, 6문제)}
+{90분}
+
+\textbf{[문제 1]} 다음 제시문을 읽고 물음에 답하시오. (50점)
+\begin{jesi}
+<가> 자연수 $n$에 대하여 $a_n=\displaystyle\sum_{k=0}^n\C{3n}{3k}$이다.
+
+<나> 정수 $n$과 $k$가 $0\le k<n$을 만족시킬 때, $\C nk+\C n{k+1}=\C{n+1}{k+1}$이 성립한다.
+\end{jesi}
+1. (10점) 정수 $n$과 $k$가 $1\le k\le n$을 만족시킬 때, 제시문 <나>를 이용하여
+\[\C{3n+3}{3k}=\C{3n}{3k-3}+3\times\C{3n}{3k-2}+3\times\C{3n}{3k-1}+\C{3n}{3k}\]
+가 성립함을 보이시오.
+\solspace[5cm]
+
+2. (20점) 자연수 $n$에 대해 $a_{n+1}=2+\displaystyle\sum_{k=1}^n\C{3n+3}{3k}$를 이용하여 $a_n+a_{n+1}=3\times2^{3n}$이 성립함을 보이시오.
+\solspace[6.5cm]
+
+3. (20점) $\displaystyle\sum_{k=1}^{100}\C{300}{3k-1}$의 값을 구하시오.
+\solspace[6.5cm]
+
+\src{2023 수리논술나침반 XV, 42. 한양대학교(자연계 오후Ⅱ) 수시. [문제 2](미적분·도형)는 생략. 대학 답안 1번 첫 줄의 ${}_{3n+3k}\mathrm C_{3k}$는 ${}_{3n+3}\mathrm C_{3k}$의 오타}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름 — 1}
+\begin{flow}
+\item 파스칼의 법칙을 $3$번 연속 적용: $\C{3n+3}{3k}\to\C{3n+2}{\cdot}$ 두 항 $\to\C{3n+1}{\cdot}$ 세 항(계수 $1,2,1$) $\to\C{3n}{\cdot}$ 네 항(계수 $1,3,3,1$).
+\item 계수가 이항계수 $1,3,3,1$로 나오는 것은 $(1+x)^3$ 곱하기와 같은 구조($\C{m+3}{r}=\sum_j\C3j\C m{r-j}$).
+\end{flow}
+\textbf{논리 흐름 — 2}
+\begin{flow}
+\item $a_{n+1}=\C{3n+3}{0}+\C{3n+3}{3n+3}+\sum_{k=1}^n\C{3n+3}{3k}=2+\sum_{k=1}^{n}(\cdots)$.
+\item 1의 식을 대입하면 $\C{3n}{3k-3}$ 항의 합 $=a_n-1$, $\C{3n}{3k}$ 항의 합 $=a_n-1$.
+\item 정리하면 $a_n+a_{n+1}=3\left[\sum_k\C{3n}{3k}+\sum_k\C{3n}{3k-1}+\sum_k\C{3n}{3k-2}\right]=3\sum_{j=0}^{3n}\C{3n}j=3\cdot2^{3n}$.
+\end{flow}
+\textbf{논리 흐름 — 3}
+\begin{flow}
+\item $b_n=(-1)^{n+1}(a_n+a_{n+1})=(-1)^{n+1}3\cdot8^n$은 등비수열. 교대 합으로 망원: $a_1+a_{100}=\sum_{k=1}^{99}(-1)^{k+1}(a_k+a_{k+1})$.
+\item $a_1=2$이므로 $a_{100}=\frac83(8^{99}+1)-2=\dfrac{8^{100}+2}3$.
+\item $\sum_k\C{300}{3k-1}=\sum_k\C{300}{3k-2}$ (대칭 $\C{300}{j}=\C{300}{300-j}$, $300-(3k-1)=3(100-k)+1$). 세 부류의 합이 $2^{300}=8^{100}$이므로 $\dfrac{8^{100}-a_{100}}2=\dfrac{8^{100}-1}3$.
+\end{flow}
+
+\textbf{사용 개념}\quad 파스칼의 법칙, 이항계수의 합 $2^n$과 대칭성, 등비수열의 합, 점화식.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 1. 파스칼 법칙을 쓸 때마다 \textbf{조건 $0\le k<n$}을 만족하는지 확인해야 한다($1\le k\le n$이므로 $3k-3\ge0$, $3k\le3n$). 대학 답안은 생략했지만 엄밀한 답안이라면 한 줄 쓴다.
+\item 2. 합의 \textbf{인덱스 이동}이 핵심: $\sum_{k=1}^n\C{3n}{3k-3}=\sum_{k=0}^{n-1}\C{3n}{3k}=a_n-\C{3n}{3n}=a_n-1$.
+\item 3. 나머지가 $0,1,2$인 세 부류로 이항계수를 나누면 합이 $2^{3n}$이고, 나머지 $1$과 $2$ 부류는 대칭으로 같다. ``$a_{100}$만 알면 끝''이라는 구조를 먼저 말하면 답안이 명료해진다.
+\item 검산: $a_1=2$, $a_2=\C60+\C63+\C66=22$이므로 $a_1+a_2=24=3\cdot2^3$. 작은 $n$으로 식을 확인하는 습관을 보여 주자.
+\end{itemize}
+
+\relconcepts{정리~\ref{thm:pascal}, 정리~\ref{thm:binsym}, 정리~\ref{thm:aux-2023-21-v3-p21}}
+
+\redheading{보조 개념}
+\begin{thm}{세 번 연속 파스칼 — 방데르몽드의 특수형}{aux-2023-21-v3-p21}
+$\C{m+3}{r}=\C m{r-3}+3\C m{r-2}+3\C m{r-1}+\C mr$ (범위 밖의 이항계수는 $0$).
+\end{thm}
+\begin{proof}
+$(1+x)^{m+3}=(1+x)^3(1+x)^m$의 $x^r$ 계수를 비교한다. 또는 $m+3$개 중 특정한 $3$개에서 몇 개를 고르느냐로 분류한다.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{단위근 필터 — 한 줄에 끝내기}
+$\omega=\cos\frac{2\pi}3+i\sin\frac{2\pi}3$ ($\omega^3=1$, $1+\omega+\omega^2=0$)를 쓰면
+\[\sum_{j\equiv0\,(3)}\C Nj=\frac{(1+1)^N+(1+\omega)^N+(1+\omega^2)^N}{3}.\]
+$1+\omega=-\omega^2$, $1+\omega^2=-\omega$이므로 $N=3n$이면 $(1+\omega)^{3n}=(-1)^{n}$, 따라서
+\[a_n=\frac{8^n+2(-1)^n}{3}.\]
+$n=100$이면 $\frac{8^{100}+2}3$으로 문제 3의 결과와 같다. 마찬가지로 $\sum_{j\equiv2\,(3)}\C Nj=\frac13\bigl[2^N+\omega^{-2}(1+\omega)^N+\omega^{-4}(1+\omega^2)^N\bigr]$에서 $N=300$이면 $\frac{8^{100}-1}{3}$. 홀수 $n$이면 값이 달라진다(예: $N=3$이면 $\C32=3=\frac{8+1}3$).
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 1] 1 (10점)}
+$1\le k\le n$이므로 아래에서 쓰는 이항계수의 아래 첨자는 모두 $0$ 이상이고 위 첨자 이하이며, 제시문 <나>를 적용할 수 있다. 제시문 <나>를 차례로 적용하면
+\begin{align*}
+\C{3n+3}{3k}&=\C{3n+2}{3k-1}+\C{3n+2}{3k}\\
+&=\left(\C{3n+1}{3k-2}+\C{3n+1}{3k-1}\right)+\left(\C{3n+1}{3k-1}+\C{3n+1}{3k}\right)=\C{3n+1}{3k-2}+2\C{3n+1}{3k-1}+\C{3n+1}{3k}\\
+&=\C{3n}{3k-3}+3\C{3n}{3k-2}+3\C{3n}{3k-1}+\C{3n}{3k}.
+\end{align*}
+\pts{10점}
+\end{answer}
+
+\begin{answer}{[문제 1] 2 (20점)}
+1의 결과를 대입하면
+\[a_{n+1}=2+\sum_{k=1}^n\C{3n}{3k-3}+3\sum_{k=1}^n\left(\C{3n}{3k-2}+\C{3n}{3k-1}\right)+\sum_{k=1}^n\C{3n}{3k}.\] \pts{6점}
+
+여기서 $\sum_{k=1}^n\C{3n}{3k-3}=\sum_{k=0}^{n-1}\C{3n}{3k}=a_n-1$, $\sum_{k=1}^n\C{3n}{3k}=a_n-1$이므로
+\[a_{n+1}=2a_n+3\sum_{k=1}^n\left(\C{3n}{3k-2}+\C{3n}{3k-1}\right).\] \pts{6점}
+
+따라서
+\[a_n+a_{n+1}=3\left\{\sum_{k=0}^{n}\C{3n}{3k}+\sum_{k=1}^n\C{3n}{3k-2}+\sum_{k=1}^n\C{3n}{3k-1}\right\}=3\sum_{j=0}^{3n}\C{3n}j=3\times2^{3n}.\] \pts{8점}
+\end{answer}
+
+\begin{answer}{[문제 1] 3 (20점)}
+2에 의해 $(-1)^{k+1}(a_k+a_{k+1})=(-1)^{k+1}\cdot3\cdot8^k$이다. $k=1,\dots,99$에 대해 더하면 가운데 항이 소거되어
+\[a_1+a_{100}=\sum_{k=1}^{99}(-1)^{k+1}\cdot3\cdot8^k=\frac{24\{1-(-8)^{99}\}}{1-(-8)}=\frac83(8^{99}+1).\]
+$a_1=\C30+\C33=2$이므로 $a_{100}=\dfrac83(8^{99}+1)-2=\dfrac{8^{100}+2}{3}$. \pts{10점}
+
+$\C{300}{3k-1}=\C{300}{300-(3k-1)}=\C{300}{3(100-k)+1}$이므로 $k$가 $1$부터 $100$까지 변할 때
+\[\sum_{k=1}^{100}\C{300}{3k-1}=\sum_{k=1}^{100}\C{300}{3k-2}.\] \pts{5점}
+
+세 부류의 합은 $\sum_j\C{300}j=2^{300}=8^{100}$이므로
+\[\sum_{k=1}^{100}\C{300}{3k-1}=\frac{8^{100}-a_{100}}{2}=\frac12\cdot\frac{2\cdot8^{100}-2}{3}=\frac{8^{100}-1}{3}.\] \pts{5점}
+\end{answer}
+
+\clearpage
+\probhead{5-4}{이항계수의 대칭성, 주사위 이동의 기댓값}{2024}{한양대(자연계열) 모의 [1-1, 2-3]}\label{sec:2024-p19}
+
+\redheading{기출문제}
+\univhead{한양대학교(자연계열) 모의}
+{부분집합의 개수, 독립사건, 이산확률변수의 기댓값}
+{수학(2문항, 6문제)}
+{90분}
+
+\textbf{[문제 1]} 다음 물음에 답하시오. (50점)
+
+1. 집합 $A=\{k\mid k\text{는 }4n+2\text{ 이하의 자연수}\}$의 부분집합 중에서 $n+1$개 이상의 짝수를 포함하고 $n$개 이하의 홀수를 포함하는 부분집합의 개수는? 단, $n$은 자연수이다.
+\solspace[7cm]
+
+\textbf{[문제 2]} 다음 물음에 답하시오. (50점)
+
+3. 각 면에 $1,2,3,4$ 네 개의 수가 각각 하나씩 적혀있는 정사면체 주사위 A와 각 면에 $1,2,3,4,5,6$ 여섯 개의 수가 각각 하나씩 적혀있는 정육면체 주사위 B를 한 번씩 던질 때마다, 다음과 같은 규칙으로 수직선 위의 점 P를 이동시킨다.
+\begin{jesi}
+(ⅰ) 주사위 A를 던져 바닥에 닿는 면에 적혀있는 수를 $3$으로 나눈 나머지가 $1$이면 양의 방향으로 $1$만큼 이동하고, $3$으로 나눈 나머지가 $2$이면 음의 방향으로 $2$만큼 이동하고, 적혀있는 수가 $3$의 배수이면 양의 방향으로 $3$만큼 이동한다.\par
+(ⅱ) 주사위 B를 던져 바닥에 닿는 면에 적혀있는 수가 $3$의 배수이면 양의 방향으로 $1$만큼 이동하고, $3$의 배수가 아니면 음의 방향으로 $2$만큼 이동한다.
+\end{jesi}
+주사위 A와 주사위 B를 함께 던지는 시행을 세 번 반복한 후, 수직선의 원점에서 출발한 점 P가 규칙대로 이동하여 도착한 점이 나타내는 수의 기댓값을 구하시오.
+\solspace[7.5cm]
+
+\src{2024 수리논술나침반 XVI, 36. 한양대학교(자연계열) 모의. [문제 1]의 2, 3과 [문제 2]의 1, 2(정적분·벡터·정사영·미분)는 생략. 소문항 배점 비공개}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름} — [문제 1] 1
+\begin{flow}
+\item $A=\{1,\dots,4n+2\}$에는 짝수 $2n+1$개, 홀수 $2n+1$개. 짝수 선택과 홀수 선택은 독립 $\Rightarrow$ 곱의 법칙.
+\item 짝수를 $n+1$개 이상: $\sum_{t=n+1}^{2n+1}\C{2n+1}t$. 홀수를 $n$개 이하: $\sum_{s=0}^{n}\C{2n+1}s$.
+\item 대칭성 $\C{2n+1}{t}=\C{2n+1}{2n+1-t}$에 의해 두 합은 같고, 둘을 더하면 $2^{2n+1}$ $\Rightarrow$ 각각 $2^{2n}$.
+\item $2^{2n}\times2^{2n}=2^{4n}$.
+\end{flow}
+\textbf{논리 흐름} — [문제 2] 3
+\begin{flow}
+\item 한 번의 시행에서 A에 의한 이동 $Y$: $+1$ ($\frac24$), $-2$ ($\frac14$), $+3$ ($\frac14$) $\Rightarrow\E(Y)=\frac34$.
+\item B에 의한 이동 $Z$: $+1$ ($\frac26$), $-2$ ($\frac46$) $\Rightarrow\E(Z)=-1$.
+\item 한 시행의 이동 $X=Y+Z$, $\E(X)=-\frac14$. 세 번 후 위치 $X_1+X_2+X_3$, $\E=3\times\left(-\frac14\right)=-\frac34$.
+\end{flow}
+
+\textbf{사용 개념}\quad 부분집합의 개수, 곱의 법칙, 이항계수의 대칭성과 합 $\sum\C nk=2^n$, 독립사건, 기댓값의 선형성.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 1번은 ``$2n+1$이 \textbf{홀수}라서 가운데 항이 없고 정확히 반으로 나뉜다''가 핵심이다. 짝수 개였다면 가운데 항 $\C{2n}{n}$ 처리가 필요하다(구술 질문 예).
+\item 2-3번에서 대학 답안은 위치의 기댓값을 $\E(3X)=3\E(X)$로 썼다. 그러나 세 번 후의 위치는 $3X$가 아니라 \textbf{독립인 세 확률변수의 합} $X_1+X_2+X_3$이다. 값은 같지만 근거는 $\E(X_1+X_2+X_3)=\E(X_1)+\E(X_2)+\E(X_3)$(기댓값의 선형성)이다. 분산을 물으면 $\V(3X)=9\V(X)$와 $\V(X_1+X_2+X_3)=3\V(X)$로 답이 달라진다.
+\item 대학 답안처럼 $X$의 분포표($-4,-1,1,2,4$)를 만들어도 되지만, A와 B의 기댓값을 따로 구해 더하는 것이 계산이 짧고 실수가 적다.
+\end{itemize}
+
+\relconcepts{정리~\ref{thm:binsym}, 정리~9.3, 정리~\ref{thm:aux-2024-19-var-p19}}
+
+\redheading{보조 개념}
+\begin{thm}{독립인 확률변수의 합의 분산}{aux-2024-19-var-p19}
+$X$, $Y$가 독립이면 $\V(X+Y)=\V(X)+\V(Y)$. 반면 $\V(aX)=a^2\V(X)$.
+\end{thm}
+
+\redheading{더 알아보기}
+\begin{deeper}{분산까지 구해 보면}
+$\V(Y)=\E(Y^2)-\E(Y)^2=\frac{2+4+9}{4}-\frac9{16}=\frac{51}{16}$, $\V(Z)=\frac{2+16}{6}-1=2$이고 $Y$, $Z$는 독립이므로 $\V(X)=\frac{83}{16}$. 세 번 후 위치의 분산은 $3\cdot\frac{83}{16}=\frac{249}{16}$이다. 만약 잘못하여 $3X$로 보면 $9\cdot\frac{83}{16}$으로 세 배 크게 나온다. 평균은 선형성만으로 충분하지만 분산에는 독립성이 필요하다.
+\end{deeper}
+
+\begin{deeper}{이항계수의 반쪽 합과 중심극한정리}
+$\sum_{k\le n/2}\C nk/2^n$은 ``공정한 동전을 $n$번 던져 앞면이 절반 이하일 확률''이다. $n$이 홀수이면 정확히 $\frac12$, 짝수이면 $\frac12+\frac{\C n{n/2}}{2^{n+1}}\to\frac12$. 이는 이항분포가 정규분포에 가까워지며 평균에 대해 대칭이라는 사실의 이산형 버전이다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 1] 1, [문제 2] 3 (배점 비공개, 가정 배점 각 15점)}
+\textbf{[문제 1] 1.} $A=\{1,2,\dots,4n+2\}$에는 짝수와 홀수가 각각 $2n+1$개 있다. 부분집합은 포함할 짝수들과 홀수들을 각각 독립적으로 정하여 만들어지므로, 곱의 법칙에 의해 구하는 개수는
+\[\left(\sum_{t=n+1}^{2n+1}\C{2n+1}{t}\right)\times\left(\sum_{s=0}^{n}\C{2n+1}{s}\right).\] \pts{5점}
+
+$\C{2n+1}{t}=\C{2n+1}{2n+1-t}$이고 $t\mapsto2n+1-t$는 $\{n+1,\dots,2n+1\}$과 $\{0,\dots,n\}$ 사이의 일대일 대응이므로 두 합은 같다. 두 합을 더하면 $\sum_{k=0}^{2n+1}\C{2n+1}k=2^{2n+1}$이므로 각 합은 $2^{2n}$이다. \pts{7점}
+
+따라서 구하는 부분집합의 개수는 $2^{2n}\times2^{2n}=2^{4n}$. \pts{3점}
+
+\medskip
+\textbf{[문제 2] 3.} 한 번의 시행에서 주사위 A에 의한 이동을 $Y$, 주사위 B에 의한 이동을 $Z$라 하자. A의 눈이 $1,4$이면 $+1$, $2$이면 $-2$, $3$이면 $+3$이므로
+\[\E(Y)=1\cdot\frac24+(-2)\cdot\frac14+3\cdot\frac14=\frac34.\]
+B의 눈이 $3,6$이면 $+1$, 그 외이면 $-2$이므로
+\[\E(Z)=1\cdot\frac26+(-2)\cdot\frac46=-1.\] \pts{6점}
+
+한 번의 시행에서 점 P의 이동 $X=Y+Z$의 기댓값은 $\E(X)=\E(Y)+\E(Z)=-\frac14$이다. \pts{4점}
+
+$k$번째 시행의 이동을 $X_k$ ($k=1,2,3$)라 하면 세 번 후 P의 위치는 $X_1+X_2+X_3$이고, 각 $X_k$는 $X$와 같은 분포를 가지므로 기댓값의 선형성에 의해
+\[\E(X_1+X_2+X_3)=3\times\left(-\frac14\right)=-\frac34.\] \pts{5점}
+\end{answer}
+
+\end{document}

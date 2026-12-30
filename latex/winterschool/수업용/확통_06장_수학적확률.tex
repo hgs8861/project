@@ -1,0 +1,833 @@
+% !TeX program = xelatex
+% 광주과학고 2학년 겨울 방과후 | 확률과 통계 수리논술 학습지 제6장
+% 출처: 2022-2026 수리논술나침반 XIV-XVIII. 서식: 2.1.tex
+% 이 파일 하나로 컴파일됩니다(xelatex 2회, pdflatex도 가능).
+\documentclass{article}
+\usepackage{kotex}
+\ifdefined\XeTeXversion % xelatex: 나눔명조가 있으면 사용, 없으면 kotex 기본 글꼴
+  \IfFontExistsTF{NanumMyeongjo}{\setmainhangulfont{NanumMyeongjo}[BoldFont=NanumMyeongjo Bold,
+    ItalicFont=NanumMyeongjo,ItalicFeatures={FakeSlant=0.15}]}{}
+\fi
+\usepackage[a4paper,left=3cm, right=3cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,matrix,calc}
+\usepackage[hidelinks]{hyperref}
+
+\title{6. 수학적 확률과 확률의 기본 성질}
+\date{}
+\author{}
+\setstretch{1.3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{5em}
+
+\titleformat{name=\section, numberless}
+  {\normalfont\large\bfseries\color{blue}}
+  {}
+  {0pt}
+  {}
+\geometry{a4paper, margin=1in}
+
+\newcommand{\redheading}[1]{\Needspace{11\baselineskip}{\vspace{2mm}\noindent\Large\bfseries\color{red!55!black} #1\par}\vspace{2mm}}
+
+% ---------- 상자: 정의(파랑), 정리(주황), 제시문(검은 테두리) ----------
+\newtcbtheorem[number within=section]{defn}{정의}{enhanced,
+  colback=blue!5, colframe=blue!60!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{def}
+\newtcbtheorem[use counter from=defn]{thm}{정리}{enhanced,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  separator sign={\ \textbar}, description delimiters none,
+  boxrule=0.5mm, arc=3mm}{thm}
+\newtcolorbox{jesi}{enhanced, breakable, colback=white, colframe=black,
+  boxrule=0.5pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt}
+\renewcommand{\proofname}{\normalfont\bfseries 증명}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% ---------- 문항 서식 ----------
+% \probhead{번호}{제목}{연도}{대학·전형}
+\newcommand{\probhead}[4]{\section*{문제 #1 \textbar\ #2}{\itshape\color{blue!45!black}#3 수리논술나침반 \textbar\ #4\par}}
+% \univhead{대학}{핵심개념}{출제분야}{시험시간}
+\newcommand{\univhead}[4]{%
+  \begin{center}{\large\bfseries #1}\end{center}\vspace{-6pt}
+  {\small\renewcommand{\arraystretch}{1.2}\noindent
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{28mm}|X|}\hline
+  핵심개념 및 용어 & #2\\\hline
+  출제 분야 & #3\\\hline
+  시험 시간 & #4\\\hline
+  \end{tabularx}}\par\medskip}
+\newcommand{\solspace}[1][5.5cm]{\par\vspace{\dimexpr#1\relax minus \dimexpr#1*6/10\relax}\par} % 풀이 공간
+\newcommand{\pts}[1]{\leavevmode\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\small\color{red!55!black}[#1]}} % 배점(오른쪽 끝)
+\newcommand{\src}[1]{{\small\color{gray}[#1]}} % 출처
+\newcommand{\usedby}[1]{\par{\small\color{gray}[사용 문항: #1]}}
+\newcommand{\relconcepts}[1]{\par\textbf{관련 개념.}\quad #1\par}
+\newenvironment{flow}{\begin{enumerate}[label=\textcircled{\scriptsize\arabic*},itemsep=1pt,topsep=2pt]}{\end{enumerate}}
+% 더 알아보기: 정리 상자와 같은 모양
+\newtcolorbox{deeper}[1]{enhanced, breakable,
+  colback=orange!6, colframe=orange!80!black, fonttitle=\bfseries,
+  before upper={\widowpenalty=10000\clubpenalty=10000},
+  title={#1}, boxrule=0.5mm, arc=3mm}
+\newenvironment{answer}[1]{\subsection*{#1}}{\par}
+
+% ---------- 기호 ----------
+\newcommand{\Prob}{\mathrm{P}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\C}[2]{{}_{#1}\mathrm{C}_{#2}}
+\newcommand{\Hh}[2]{{}_{#1}\mathrm{H}_{#2}}
+\newcommand{\stripB}[2]{\fill[black] (#1,#2) rectangle ++(0.45,0.45); \draw (#1,#2) rectangle ++(0.45,0.45);}
+\newcommand{\stripW}[2]{\draw (#1,#2) rectangle ++(0.45,0.45);}
+
+\begin{document}
+\maketitle
+\setcounter{section}{6}
+
+\begin{tcolorbox}[enhanced, colback=blue!5, colframe=blue!60!black,
+  title={\textbf{제6장: 수학적 확률과 확률의 기본 성질}}, boxrule=0.5mm, arc=3mm]
+\textbf{수록 문항}\par\vspace{1mm}
+{\footnotesize\setstretch{1.05}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}Xr@{}}\toprule
+번호 & 연도 & 대학·전형 [문항] & 핵심 개념 & 쪽\\\midrule
+6-1 & 2022 & 경희대(자연계) 모의 [논제 2] & 근과 계수의 관계, 수학적 확률 & \pageref{sec:2022-p06}\\
+6-2 & 2022 & 경희대(자연계 오전) 수시 [논제 Ⅲ] & 덧셈정리, 같은 것이 있는 순열, 번사이드 & \pageref{sec:2022-p08}\\
+6-3 & 2022 & 중앙대(자연계) 모의 [문제 1] & 곱의 법칙, 현의 길이, 베르트랑 역설 & \pageref{sec:2022-p20}\\
+6-4 & 2023 & 중앙대(자연계) 모의 [문제 1] & 로그 부등식, 순서쌍 세기 & \pageref{sec:2023-p16}\\
+6-5 & 2025 & 서울시립대(자연계) 수시 [문제 3] & 이웃한 칸의 개수, 확률 & \pageref{sec:2025-p12}\\
+6-6 & 2026 & 서울시립대(자연계열) 모의 [문제 2] & 조합, 등비수열의 확률 & \pageref{sec:2026-p14}\\
+6-7 & 2026 & 중앙대(자연계열1) 수시 [문제 1] & 원순열, 수학적 확률 & \pageref{sec:2026-p17}\\
+\bottomrule\end{tabularx}}
+\end{tcolorbox}
+
+\vspace{2mm}
+\redheading{개념 정리}
+
+\subsection*{핵심 개념}
+
+\begin{defn}{수학적 확률}{mathp}
+표본공간 $S$의 근원사건이 모두 같은 정도로 일어날 때 사건 $A$의 확률은 $\Prob(A)=\frac{n(A)}{n(S)}$. 동시에 꺼내는 시행에서는 $S$를 ``$r$개의 부분집합 전체''로 잡으면 근원사건의 가능성이 같다.\\
+\src{정석 p.83 / 논증 p.56}
+\end{defn}
+
+\begin{thm}{확률의 덧셈정리}{add}
+$\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)$. 특히 $A,B$가 배반이면 $\Prob(A\cup B)=\Prob(A)+\Prob(B)$.\\
+\src{정석 p.97, 100}
+\end{thm}
+\begin{proof}
+$A\cup B$를 배반인 세 부분 $A\cap B^C$, $A\cap B$, $A^C\cap B$로 나누어 확률의 공리(배반사건의 확률은 더해진다)를 적용한다.
+\end{proof}
+
+\begin{thm}{여사건의 확률}{comp}
+사건 $A$의 여사건 $A^c$에 대하여 $\Prob(A^c)=1-\Prob(A)$.\\
+\src{정석 p.100}
+\end{thm}
+\begin{proof}
+$A$와 $A^c$는 서로 배반이고 $A\cup A^c=S$이므로 덧셈정리에서 $\Prob(A)+\Prob(A^c)=\Prob(S)=1$.
+\end{proof}
+
+\subsection*{다른 장에서 다룬 관련 개념}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 정리 1.1 합의 법칙과 곱의 법칙 \dotfill 제1장
+\item 정리 1.3 원순열 \dotfill 제1장
+\item 정리 8.1 독립시행의 확률 \dotfill 제8장
+\item 정리 8.6 등비수열의 합 \dotfill 제8장
+\end{itemize}
+
+\clearpage
+\probhead{6-1}{이차방정식의 정수해와 확률}{2022}{경희대(자연계) 모의 [논제 2]}\label{sec:2022-p06}
+
+\redheading{기출문제}
+\univhead{경희대학교(자연계) 모의}
+{경우의 수, 확률}
+{수학(4문항, 8문제)}
+{120분}
+
+제시문 [가]∼[사]를 읽고 다음 질문에 답하시오.
+\begin{jesi}
+[가] 하나의 다항식을 두 개 이상의 다항식의 곱으로 나타내는 인수분해는 다항식의 전개 과정을 거꾸로 생각한 것이다. 다음 인수분해 공식은 곱셈 공식에서 얻은 것이다.\par
+\quad(1) $a^2+2ab+b^2=(a+b)^2$\quad (2) $a^2-2ab+b^2=(a-b)^2$\quad (3) $a^2-b^2=(a+b)(a-b)$\par
+\quad(4) $x^2+(a+b)x+ab=(x+a)(x+b)$\quad (5) $acx^2+(ad+bc)x+bd=(ax+b)(cx+d)$
+
+\smallskip
+[마] 어떤 시행에서 사건 $A$가 일어날 가능성을 수로 나타낸 것을 사건 $A$의 확률이라 하며, 이것을 기호로 $\Prob(A)$와 같이 나타낸다. 표본공간이 $S$인 어떤 시행에서 각 근원사건이 일어날 가능성이 모두 같은 정도로 기대될 때, 사건 $A$가 일어날 확률 $\Prob(A)$를 $\Prob(A)=\dfrac{n(A)}{n(S)}$로 정의하고, 이것을 표본공간 $S$에서 사건 $A$가 일어날 수학적 확률이라고 한다.
+\end{jesi}
+[논제 2]\; 정수가 적힌 공이 여러 개 들어있는 세 개의 상자 $\mathrm A,\mathrm B,\mathrm C$가 있다. 상자 $\mathrm A,\mathrm B,\mathrm C$에서 각각 임의로 $1$개씩의 공을 꺼냈을 때, 상자 $\mathrm A$에서 꺼낸 공에 적힌 수를 $a$, 상자 $\mathrm B$에서 꺼낸 공에 적힌 수를 $b$, 상자 $\mathrm C$에서 꺼낸 공에 적힌 수를 $c$라 하자.
+
+(1) 상자 $\mathrm A$에 $0,1,2,3,4,5$가 각각 적힌 공 $6$개가, 상자 $\mathrm B$에 $1,2,3,4,5$가 각각 적힌 공 $5$개가, 상자 $\mathrm C$에 $1,-1$이 각각 적힌 공 $2$개가 들어있는 경우, 이차방정식 $x^2-ax+bc=0$이 서로 다른 $2$개의 정수해를 갖는 경우의 수를 구하여라. (10점)
+\solspace[6cm]
+
+(2) 상자 $\mathrm A$에 $2$부터 $16$까지 자연수가 각각 하나씩 적힌 $15$개의 공이, 상자 $\mathrm B$에 $2,3,5,7,11,13,17,19$가 각각 적힌 $8$개의 공이, 상자 $\mathrm C$에 $1,-1$이 각각 적힌 $2$개의 공이 들어있는 경우를 생각하자. 이차방정식 $x^2-ax+bc=0$이 서로 다른 $2$개의 정수해를 가질 확률을 구하여라. (15점)
+\solspace[6cm]
+
+\src{2022 수리논술나침반 XIV, 10. 경희대학교(자연계) 모의. 제시문 [나]～[라], [바], [사]와 논제 1, 3, 4(미적분·도형)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+
+(1)
+\begin{flow}
+\item 정수해를 $\alpha,\beta$ ($\alpha\ne\beta$)라 하면 근과 계수의 관계로 $\alpha+\beta=a$, $\alpha\beta=bc$.
+\item $bc\in\{\pm1,\dots,\pm5\}$이므로 $\alpha\beta$의 \textbf{약수 쌍}을 나열하고 $a=\alpha+\beta\in\{0,\dots,5\}$인 것만 남긴다.
+\item 순서쌍 $(a,b,c)$가 하나 정해지면 방정식이 하나 정해지므로 방정식(= 해의 집합)의 개수를 센다.
+\end{flow}
+(2)
+\begin{flow}
+\item $b$가 소수 $p$이므로 $bc=\pm p$, 정수해 쌍은 $\{1,p\},\{-1,-p\},\{1,-p\},\{-1,p\}$뿐.
+\item $a=\alpha+\beta\ge2$이므로 가능한 것은 $\{1,p\}$ ($a=p+1$, $c=1$)와 $\{-1,p\}$ ($a=p-1$, $c=-1$).
+\item 각 소수 $p$에 대해 $p\pm1\in\{2,\dots,16\}$인지 확인해 센다 $\to$ 전체 $15\times8\times2$로 나눈다.
+\end{flow}
+
+\textbf{사용 개념}\quad 근과 계수의 관계, 약수, 소수, 수학적 확률, 곱의 법칙.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``정수해를 가진다 $\Rightarrow$ 판별식이 제곱수''로 접근할 수도 있으나, \textbf{근과 계수의 관계로 약수 쌍을 나열}하는 쪽이 빠짐없음을 보이기 쉽다.
+\item $(1)$에서 ``경우의 수''는 $(a,b,c)$의 순서쌍 개수이다. 같은 방정식이 다른 $(b,c)$로 나올 수 없음(예: $bc=4$이면 $(b,c)=(4,1)$뿐)을 확인한다.
+\item $(2)$에서 $p=2$일 때 $p-1=1\notin\mathrm A$, $p=17$일 때 $p+1=18\notin\mathrm A$, $p=19$는 둘 다 없음 — \textbf{경계 확인}을 빠뜨리지 말 것.
+\item 확률은 근원사건이 같은 정도로 기대되는 표본공간($15\times8\times2=240$)을 명시한다.
+\end{itemize}
+
+\relconcepts{정의~\ref{def:mathp}, 정리~1.1, 정리~\ref{thm:aux-2022-06-vieta}}
+
+\redheading{보조 개념}
+\begin{thm}{근과 계수의 관계와 정수해}{aux-2022-06-vieta}
+이차방정식 $x^2-sx+t=0$의 두 근이 $\alpha,\beta$이면 $\alpha+\beta=s$, $\alpha\beta=t$. 특히 $s,t$가 정수이고 한 근이 정수이면 다른 근도 정수이다.
+\end{thm}
+\begin{proof}
+$x^2-sx+t=(x-\alpha)(x-\beta)$를 전개해 계수를 비교한다. $\alpha$가 정수이면 $\beta=s-\alpha$도 정수이다.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{유리근 정리}
+정수 계수 다항식 $a_nx^n+\cdots+a_0$의 유리근 $\frac pq$ (기약분수)는 $p\mid a_0$, $q\mid a_n$을 만족한다. 최고차항 계수가 $1$이면 유리근은 모두 정수이고 상수항의 약수이다. 이 문제에서 ``약수 쌍 나열''이 정당한 이유이다.
+\end{deeper}
+
+\begin{deeper}{임의로 뽑은 이차방정식이 정수근을 가질 확률}
+$a,b$를 $1$부터 $N$까지에서 임의로 뽑을 때 $x^2-ax+b=0$이 정수근을 가질 확률은 $N\to\infty$일 때 $0$으로 간다. ``제곱수는 드물다''는 직관과 연결된다. 정수근 $\alpha$가 있으면 $b=\alpha(a-\alpha)$이므로, 결국 $N^2$개의 순서쌍 중 이런 꼴로 쓰이는 $(a,b)$를 세는 문제가 된다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{(1) (10점)}
+서로 다른 정수해를 $\alpha<\beta$라 하면 근과 계수의 관계에 의해 $\alpha+\beta=a\in\{0,1,\dots,5\}$, $\alpha\beta=bc\in\{\pm1,\pm2,\dots,\pm5\}$이다. \pts{3점}
+
+$a$의 값에 따라 가능한 경우를 나열하면
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|l}
+\toprule
+$a$ & 방정식 (인수분해)\\\midrule
+$0$ & $x^2-1=(x-1)(x+1)$,\quad $x^2-4=(x-2)(x+2)$\\
+$1$ & $x^2-x-2=(x-2)(x+1)$\\
+$2$ & $x^2-2x-3=(x-3)(x+1)$\\
+$3$ & $x^2-3x+2=(x-1)(x-2)$,\quad $x^2-3x-4=(x-4)(x+1)$\\
+$4$ & $x^2-4x+3=(x-1)(x-3)$,\quad $x^2-4x-5=(x-5)(x+1)$\\
+$5$ & $x^2-5x+4=(x-1)(x-4)$\\\bottomrule
+\end{tabular}
+\end{center}
+\pts{5점}
+
+각 방정식에 대하여 $bc$의 값이 정해지면 $b\in\{1,\dots,5\}$, $c=\pm1$이 하나로 정해지므로 구하는 경우의 수는 $9$이다. \pts{2점}
+\end{answer}
+
+\begin{answer}{(2) (15점)}
+상자 B의 수는 모두 소수이므로 $bc=p$ 또는 $bc=-p$ ($p$는 소수)이다. 두 정수해의 곱이 $\pm p$이므로 두 정수해는 $\{1,p\},\{-1,-p\},\{1,-p\},\{-1,p\}$ 중 하나이다. \pts{4점}
+
+두 근의 합 $a$는 $2$ 이상이므로 $\{-1,-p\}$ (합 $-p-1$)와 $\{1,-p\}$ (합 $1-p\le-1$)는 불가능하다. 가능한 경우는
+\[(x-1)(x-p)=x^2-(p+1)x+p\ \ (a=p+1,\ c=1),\qquad (x+1)(x-p)=x^2-(p-1)x-p\ \ (a=p-1,\ c=-1).\]
+\pts{4점}
+
+$3\le p\le13$인 소수 $3,5,7,11,13$은 $p-1,p+1$이 모두 상자 A에 있으므로 각각 $2$가지, $p=2$는 $3$만 있어 $1$가지, $p=17$은 $16$만 있어 $1$가지, $p=19$는 $18,20$이 모두 없어 $0$가지이다. 따라서 경우의 수는 $5\times2+1+1=12$. \pts{4점}
+
+전체 경우의 수는 $15\times8\times2=240$이고 각 경우가 일어날 가능성은 같으므로 구하는 확률은 $\dfrac{12}{240}=\dfrac1{20}$. \pts{3점}
+\end{answer}
+
+\clearpage
+\probhead{6-2}{가위바위보와 띠 모양 세기}{2022}{경희대(자연계 오전) 수시 [논제 Ⅲ]}\label{sec:2022-p08}
+
+\redheading{기출문제}
+\univhead{경희대학교(자연계 오전) 수시}
+{경우의 수, 순열과 조합, 확률의 뜻과 활용, 조건부 확률}
+{수학(4문항, 8문제)}
+{120분}
+
+다음 제시문을 읽고 논제에 답하시오. (100점)
+\begin{jesi}
+[마] 표본공간 $S$의 두 사건 $A$, $B$에 대하여\par
+\quad① 사건 $A$ 또는 $B$가 일어날 확률 $\Prob(A\cup B)$는 $\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)$\par
+\quad② 두 사건 $A$, $B$가 서로 배반사건이면 $\Prob(A\cup B)=\Prob(A)+\Prob(B)$
+
+[바] $n$개 중에서 서로 같은 것이 각각 $p$개, $q$개, $\dots$, $r$개 있을 때, $n$개를 일렬로 나열하는 순열의 수는
+\[\frac{n!}{p!\times q!\times\cdots\times r!}\quad(\text{단, }p+q+\cdots+r=n)\]
+\end{jesi}
+[논제 Ⅲ]
+
+(1) 다음과 같이 두 학생 $\mathrm A$, $\mathrm B$ 중에서 상품을 받을 한 명을 결정한다.
+\begin{itemize}[label={},leftmargin=20pt,itemsep=0pt]
+\item (ⅰ) 비긴 경우도 포함해서 가위바위보를 최대 $4$회 실시한다.
+\item (ⅱ) $\mathrm A$는 $\mathrm B$보다 이긴 횟수가 많거나 같을 때 상품을 받는다.
+\item (ⅲ) $\mathrm B$는 $\mathrm A$보다 이긴 횟수가 많을 때만 상품을 받는다.
+\item (ⅳ) 가위바위보는 상품을 받을 학생이 결정될 때까지만 한다.
+\end{itemize}
+예를 들어, $\mathrm A$가 먼저 $1$회 이기고 $2$회 비긴 경우에는 남은 $1$회를 실시하지 않고 $\mathrm A$가 상품을 받는다. 또한, $4$회 모두 비긴 경우에도 $\mathrm A$가 상품을 받는다. 이때 $\mathrm A$가 상품을 받을 확률을 구하고, 그 근거를 논술하시오. (단, $\mathrm A$, $\mathrm B$가 가위, 바위, 보를 낼 확률은 각각 $\frac13$이다.) (10점)
+\solspace[7cm]
+
+(2) 앞면이 검은색이고 뒷면이 흰색인 종이를 가로로 $n$장 붙여서 띠를 만든다. 이 띠와 같은 띠를 왼쪽과 오른쪽으로 계속 이어 붙여서 만들어지는 모양을 생각하자. 예를 들어 세 장의 종이를 검은색, 검은색, 흰색이 보이도록 순서대로 붙여서 띠를 만든 뒤, 이를 계속 이어 붙이면 <그림 2>와 같은 모양이 된다.
+\begin{center}
+\begin{tikzpicture}
+\node at (-0.4,0.22) {$\cdots\cdots$};
+\foreach \k in {0,1,2} {\stripB{\k*1.35}{0} \stripB{\k*1.35+0.45}{0} \stripW{\k*1.35+0.9}{0}}
+\node at (4.45,0.22) {$\cdots\cdots$};
+\node at (2,-0.35) {\small <그림 2>};
+\end{tikzpicture}
+\end{center}
+이때, 옆으로 몇 칸 움직이거나, 위아래로 뒤집은 것들을 같은 모양으로 본다. 예를 들어 <그림 3>과 <그림 4>는 <그림 2>와 같은 모양으로 본다.
+\begin{center}
+\begin{tikzpicture}
+\node at (-0.4,0.22) {$\cdots\cdots$};
+\foreach \k in {0,1,2} {\stripB{\k*1.35}{0} \stripW{\k*1.35+0.45}{0} \stripB{\k*1.35+0.9}{0}}
+\node at (4.45,0.22) {$\cdots\cdots$};
+\node at (2,-0.35) {\small <그림 3>};
+\begin{scope}[xshift=6.5cm]
+\node at (-0.4,0.22) {$\cdots\cdots$};
+\foreach \k in {0,1,2} {\stripW{\k*1.35}{0} \stripW{\k*1.35+0.45}{0} \stripB{\k*1.35+0.9}{0}}
+\node at (4.45,0.22) {$\cdots\cdots$};
+\node at (2,-0.35) {\small <그림 4>};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+위의 규칙대로 $n$장의 종이로 만든 띠를 이어 붙여서 얻어지는 서로 다른 모양의 개수를 $a_n$이라 하자. 예를 들어 $n=2$일 때 검은색 면이 보이도록 놓인 종이를 $\mathrm B$, 흰색 면이 보이도록 놓인 종이를 $\mathrm W$로 표시하면, 서로 다른 모양은 $\mathrm{BW}$로 만든 것과 $\mathrm{BB}$로 만든 것뿐이므로 $a_2$는 $2$이다. 이와 같이 $a_4$, $a_5$, $a_6$을 각각 구하고, 그 근거를 논술하시오. (15점)
+\solspace[7cm]
+
+\src{2022 수리논술나침반 XIV, 12. 경희대학교(자연계 오전) 수시. 제시문 [가]～[라], [사]와 논제 Ⅰ, Ⅱ, Ⅳ는 생략. 그림 2～4는 원본을 바탕으로 다시 그림}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+
+(1)
+\begin{flow}
+\item 한 판의 결과는 A 승·무·패가 각각 $\frac13$ (독립).
+\item ``상품을 받을 학생이 결정되는 시점''을 정확히 정의: A의 승수 $w$, B의 승수 $l$, 남은 판수 $r$에 대해 $w\ge l+r$이면 A 확정, $l>w+r$이면 B 확정.
+\item 경기가 끝나는 판수($2,3,4$회)별로 A가 받는 결과 열을 나열하고, 길이 $k$인 열의 확률 $\left(\frac13\right)^k$를 곱해 더한다.
+\end{flow}
+(2)
+\begin{flow}
+\item 띠의 모양 = B/W 원형 배열에서 \textbf{회전}(옆으로 이동)과 \textbf{색 반전}(위아래로 뒤집기)을 같게 본 것.
+\item 색 반전으로 B의 개수 $r\ge$ W의 개수 $s$인 경우만 보면 된다($r=s$일 때는 반전으로 서로 바뀌는 것끼리 묶인다).
+\item B의 개수별로 같은 것이 있는 순열을 회전으로 묶어 대표를 센다. 개수 확인에 $\dfrac{n!}{r!\,s!}$을 쓴다.
+\end{flow}
+
+\textbf{사용 개념}\quad 독립시행, 확률의 덧셈정리(배반사건), 같은 것이 있는 순열, 원순열, 동치관계로 묶어 세기.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item (1) 규칙 (ⅳ) 때문에 결과 열의 길이가 다르다. 길이가 다른 열은 \textbf{서로 배반}이므로 확률을 더할 수 있다는 근거를 쓴다. 여사건(B가 받을 확률 $\frac{31}{81}$)으로 검산할 수 있다.
+\item (1) ``A가 $1$회 이긴 뒤 바로 확정''은 불가능함을 먼저 밝히면 경우 나열이 깔끔하다($4-1=3$판이 남아 B가 역전할 수 있다).
+\item (2) 같은 모양으로 묶인 순열의 개수를 합하여 \textbf{전체 순열 수와 일치}함을 보여야 빠짐없음이 보장된다(예: $n=6$, B 3개: $6+12+2=20$).
+\item (2) 면접 연결: 일반적인 $a_n$은 번사이드 보조정리로 계산한다(더 알아보기).
+\end{itemize}
+
+\relconcepts{정리~8.1, 정리~\ref{thm:add}, 정의~\ref{def:aux-2022-08-equiv}}
+
+\redheading{보조 개념}
+\begin{defn}{동치관계와 동치류}{aux-2022-08-equiv}
+집합 위의 관계 $\sim$가 반사적($x\sim x$), 대칭적($x\sim y\Rightarrow y\sim x$), 추이적($x\sim y,\ y\sim z\Rightarrow x\sim z$)이면 \textbf{동치관계}라 한다. 동치관계는 집합을 서로 겹치지 않는 \textbf{동치류}로 나눈다. ``같은 모양''의 개수는 동치류의 개수이다.
+\end{defn}
+
+\redheading{더 알아보기}
+\begin{deeper}{번사이드 보조정리로 $a_n$ 구하기}
+유한군 $G$가 집합 $X$에 작용할 때 궤도(동치류)의 개수는
+\[\frac1{|G|}\sum_{g\in G}|\mathrm{Fix}(g)|\qquad(\mathrm{Fix}(g):\ g\text{로 변하지 않는 원소의 집합}).\]
+여기서 $G$는 회전 $n$개와 (회전+색 반전) $n$개로 $|G|=2n$. $k$칸 회전으로 고정되는 띠는 $2^{\gcd(n,k)}$개, (회전+반전)으로 고정되는 띠는 주기 조건 때문에 $\frac{n}{\gcd(n,k)}$가 짝수일 때만 $2^{\gcd(n,k)}$개 있다. 계산하면 $a_1,\dots,a_8=1,2,2,4,4,8,10,20$이다.
+\end{deeper}
+
+\begin{deeper}{공정한 게임인가?}
+(1)의 규칙에서 A가 받을 확률은 $\frac{50}{81}\approx0.62$로 A에게 유리하다. 동점(비김 포함)을 A에게 준 효과이다. ``최대 $n$판'' 규칙에서 $n\to\infty$이면 A가 받을 확률은 $\frac12$에 가까워질까? 승·무·패의 차이 $W-L$은 대칭 랜덤워크이므로 $\Prob(W-L\ge0)\to\frac12$이다(규칙 (ⅳ)는 결과를 바꾸지 않는다).
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{(1) (10점)}
+한 번의 가위바위보에서 A가 이길 확률, 비길 확률, 질 확률은 모두 $\frac13$이고 각 회는 독립이다. A의 승수 $w$, 패수 $l$, 남은 판수 $r$에 대하여 $w\ge l+r$이 되는 순간 A가, $l>w+r$이 되는 순간 B가 상품을 받는다. $1$회 후에는 $r=3$이므로 결정되지 않는다. \pts{3점}
+
+A가 상품을 받는 결과를 끝나는 회차별로 나열하면 (승=○, 무=△, 패=×)
+\begin{itemize}[itemsep=0pt,leftmargin=14pt]
+\item $2$회: ○○ \;($1$가지)
+\item $3$회: ○×○, ×○○, ○△○, △○○, ○△△, △○△, △△○ \;($7$가지)
+\item $4$회: ○××○, ×○×○, ××○○, ○△×○, ○×△○, △○×○, △×○○, ×○△○, ×△○○, ○×△△, ○△×△, ×○△△, ×△○△, ×△△○, △○×△, △△×○, △×○△, △×△○, △△△○, △△△△ \;($20$가지)
+\end{itemize}
+\pts{5점}
+
+서로 다른 결과 열은 배반사건이므로 구하는 확률은
+\[1\times\frac19+7\times\frac1{27}+20\times\frac1{81}=\frac{9+21+20}{81}=\frac{50}{81}.\]
+\pts{2점}
+\end{answer}
+
+\begin{answer}{(2) (15점)}
+검은색이 보이는 종이를 B, 흰색을 W로 나타내자. $r$개의 B와 $s$개의 W로 된 띠를 위아래로 뒤집으면 $s$개의 B와 $r$개의 W로 된 띠가 되므로 $r\ge s$인 경우만 세면 된다($r=s$이면 뒤집기로 같아지는 것끼리 묶는다). 옆으로 이동하면 띠를 원형으로 돌린 것과 같다. \pts{3점}
+
+\textbf{$n=4$}: B $4$개: BBBB ($1$). B $3$개: BBBW ($4$개의 순열이 모두 같은 모양, $1$). B $2$개: BBWW와 BWBW ($\frac{4!}{2!2!}=6=4+2$, $2$). \quad $a_4=1+1+2=4$. \pts{4점}
+
+\textbf{$n=5$}: B $5$개 $1$, B $4$개 $1$, B $3$개: BBBWW, BBWBW (각 $5$개씩, $\frac{5!}{3!2!}=10$), $2$. \quad $a_5=1+1+2=4$. \pts{4점}
+
+\textbf{$n=6$}: B $6$개 $1$, B $5$개 $1$, B $4$개: BBBBWW, BBBWBW (각 $6$개), BBWBBW ($3$개) — $6+6+3=15=\frac{6!}{4!2!}$이므로 $3$. B $3$개: BBBWWW와 그 반전(합쳐서 $6$개), BBWBWW와 그 반전·이동(합쳐서 $12$개), BWBWBW와 WBWBWB($2$개) — $6+12+2=20=\frac{6!}{3!3!}$이므로 $3$. \quad $a_6=1+1+3+3=8$. \pts{4점}
+
+\hfill\textbf{답}\; $a_4=4,\ a_5=4,\ a_6=8$
+\end{answer}
+
+\clearpage
+\probhead{6-3}{정다면체 주사위와 현의 길이}{2022}{중앙대(자연계) 모의 [문제 1]}\label{sec:2022-p20}
+
+\redheading{기출문제}
+\univhead{중앙대학교(자연계) 모의}
+{경우의 수}
+{수리논술(3문항), 과학논술(1문항-생명과학, 물리학, 화학 중 택1)}
+{120분}
+
+[문제 1] 다음 상황에 기초하여 문제에 답하시오.
+\begin{jesi}
+· 다음과 같이 두 종류의 정다면체 주사위를 고려한다. 즉, 정사면체 주사위는 각 면에 $1$부터 $4$까지의 자연수가 중복되지 않게 한 번씩 적혀있고, 정팔면체 주사위는 각 면에 $1$부터 $8$까지의 자연수가 같은 방식으로 적혀있다. 이때 각 주사위를 던졌을 때 밑면에 적혀있는 수를 그 주사위의 눈의 수라고 정의한다.\par
+· 두 가지 정다면체 주사위를 각각 한 번씩 던지는 실험을 시행할 때, 정사면체 주사위를 던져서 나오는 눈의 수를 $a$라고 하고 정팔면체 주사위를 던져서 나오는 눈의 수를 $b$라고 한다.\par
+· 이때 원 $x^2+y^2=a^2$과 직선 $y=|b-4|$가 서로 다른 두 점에서 만날 때, 두 점 사이의 선분의 길이를 $l$이라고 한다.
+\end{jesi}
+$\sqrt{15}\le l\le\sqrt{20}$을 만족시키는 순서쌍 $(a,b)$를 모두 구하시오. (20점)
+\solspace[11cm]
+
+\src{2022 수리논술나침반 XIV, 38. 중앙대학교(자연계) 모의. [문제 2], [문제 3](미적분)은 생략. 원문의 ``정다면체 주사위를 던져서 나오는 눈의 수를 $a$''는 문맥상 정사면체 주사위. 대학 채점 기준 4/4/4/4/4점}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item $h=|b-4|\in\{0,1,2,3,4\}$. 원과 직선이 서로 다른 두 점에서 만날 조건은 $h<a$.
+\item 현의 길이: 중심에서 직선까지 거리가 $h$이므로 피타고라스 정리로 $l=2\sqrt{a^2-h^2}$.
+\item $\sqrt{15}\le l\le\sqrt{20}\iff15\le4(a^2-h^2)\le20\iff\frac{15}4\le a^2-h^2\le5$, 정수이므로 $a^2-h^2\in\{4,5\}$.
+\item $a^2-h^2=4$: $(a,h)=(2,0)$, \quad $a^2-h^2=5$: $(a,h)=(3,2)$ $\Rightarrow$ $b=4$ 또는 $b=2,6$.
+\end{flow}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|ccccc}
+\toprule
+$a\backslash h$ & $0$ & $1$ & $2$ & $3$\\\midrule
+$1$ & $l=2$ & -- & -- & --\\
+$2$ & $\mathbf{l=4}$ & $2\sqrt3$ & -- & --\\
+$3$ & $6$ & $4\sqrt2$ & $\mathbf{2\sqrt5}$ & --\\
+$4$ & $8$ & $2\sqrt{15}$ & $4\sqrt3$ & $2\sqrt7$\\\bottomrule
+\end{tabular}\quad(굵은 값이 조건 만족, $\sqrt{15}\approx3.87$, $\sqrt{20}\approx4.47$)
+\end{center}
+
+\textbf{사용 개념}\quad 표본공간과 순서쌍, 곱의 법칙, 원과 직선의 위치 관계, 현의 길이.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item $h=|b-4|$는 $b$에 대해 2대1 대응($b=4$ 제외, $b=8$은 $h=4$)이므로, 마지막에 $h$에서 $b$로 \textbf{되돌릴 때 두 값}이 나오는 것을 빠뜨리지 말 것.
+\item 가능한 $(a,h)$를 표로 \textbf{빠짐없이 나열}하는 것이 채점 기준($a$별 4점씩)의 핵심.
+\item $l^2=4(a^2-h^2)$로 제곱하여 비교하면 근호 계산 실수가 없다.
+\item 구술 확장: 이 사건의 확률은? 표본공간은 $4\times8=32$가지이고 조건을 만족하는 순서쌍은 $3$개이므로 $\frac3{32}$.
+\end{itemize}
+
+\relconcepts{정리~1.1, 정의~\ref{def:mathp}, 정리~\ref{thm:circline}}
+
+\redheading{보조 개념}
+\begin{thm}{원과 직선의 위치 관계, 현의 길이}{circline}
+반지름이 $r$인 원의 중심과 직선 사이의 거리를 $d$라 하면, $d<r$일 때 서로 다른 두 점에서 만나고 그 현의 길이는 $2\sqrt{r^2-d^2}$이다.
+\usedby{6-3, 1-15}
+\end{thm}
+\begin{proof}
+중심에서 직선에 내린 수선의 발은 현의 중점이다(이등변삼각형). 중심, 수선의 발, 교점이 이루는 직각삼각형에서 피타고라스 정리로 반현의 길이가 $\sqrt{r^2-d^2}$이다.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{베르트랑의 역설: ``임의의 현''의 길이}
+반지름 $1$인 원에서 ``임의로'' 현을 그을 때 그 길이가 내접 정삼각형의 한 변 $\sqrt3$보다 길 확률은? (ⅰ) 원주 위 두 점을 균등하게 고르면 $\frac13$, (ⅱ) 중심까지의 거리 $d$를 $[0,1]$에서 균등하게 고르면 $\frac12$, (ⅲ) 현의 중점을 원 내부에서 균등하게 고르면 $\frac14$. 이 문제처럼 거리 $h$를 이산적으로 고르는 것은 (ⅱ)에 해당한다. ``임의''의 뜻, 즉 \textbf{확률분포를 명시하는 것}이 왜 중요한지 보여 주는 고전적 예이다.
+\end{deeper}
+
+\begin{deeper}{정다면체 주사위}
+공정한 주사위가 되려면 모든 면이 대칭적으로 같아야 한다(면 추이적). 정다면체 $5$종($4,6,8,12,20$면)이 대표적이고, 그 밖에 쌍원뿔, 사다리꼴 면체(10면체) 등도 공정한 주사위가 될 수 있다. 정사면체는 꼭짓점이 위로 오므로 ``밑면의 수''를 눈으로 정의한다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 1] (20점)}
+$a\in\{1,2,3,4\}$, $b\in\{1,\dots,8\}$이고 $h=|b-4|\in\{0,1,2,3,4\}$이다. 원 $x^2+y^2=a^2$의 중심 $(0,0)$과 직선 $y=h$ 사이의 거리는 $h$이므로, 서로 다른 두 점에서 만날 조건은 $h<a$이고 이때 피타고라스 정리에 의해 $l=2\sqrt{a^2-h^2}$이다.
+\begin{itemize}[itemsep=0pt,leftmargin=18pt]
+\item $a=1$: $h=0$, $l=2$. \pts{4점}
+\item $a=2$: $h=0,1$, $l=4,\ 2\sqrt3$. \pts{4점}
+\item $a=3$: $h=0,1,2$, $l=6,\ 4\sqrt2,\ 2\sqrt5$. \pts{4점}
+\item $a=4$: $h=0,1,2,3$, $l=8,\ 2\sqrt{15},\ 4\sqrt3,\ 2\sqrt7$. \pts{4점}
+\end{itemize}
+$\sqrt{15}\le l\le\sqrt{20}\iff15\le l^2\le20$이고 위의 $l^2$ 값은 $4,16,12,36,32,20,64,60,48,28$이므로 조건을 만족하는 것은 $l=4$ ($a=2$, $h=0$)와 $l=2\sqrt5$ ($a=3$, $h=2$)뿐이다. $h=0$이면 $b=4$, $h=2$이면 $b=2$ 또는 $b=6$이므로 구하는 순서쌍은
+\[(a,b)=(2,4),\ (3,2),\ (3,6).\]
+\pts{4점}
+\end{answer}
+
+\clearpage
+\probhead{6-4}{로그 부등식을 만족하는 순서쌍 세기}{2023}{중앙대(자연계) 모의 [문제 1]}\label{sec:2023-p16}
+
+\redheading{기출문제}
+\univhead{중앙대학교(자연계) 모의}
+{경우의 수}
+{수리논술(3문항)}
+{120분}
+
+\textbf{[문제 1]} 다음 상황에 기초하여 문제에 답하시오.
+\begin{jesi}
+$\bullet$ 주머니 A에는 $2$부터 $4$까지의 자연수가 각각 하나씩 적힌 $3$개의 공이 들어 있고, 주머니 B에는 $4$부터 $32$까지의 자연수가 각각 하나씩 적힌 $29$개의 공이 들어 있다.\\
+$\bullet$ 주머니 A에서 임의로 한 개의 공을 꺼낼 때 적힌 수를 $a$라 하고, 주머니 B에서 임의로 한 개의 공을 꺼낼 때 적힌 수를 $b$라 하자.
+\end{jesi}
+이때
+\[-48+44\log_a(ab)-12\{\log_a(ab)\}^2+\{\log_a(ab)\}^3>0\]
+을 만족하는 순서쌍 $(a,b)$의 개수를 모두 구하시오. [20점]
+\solspace[11cm]
+
+\src{2023 수리논술나침반 XV, 36. 중앙대학교(자연계) 모의. [문제 2], [문제 3](수열·미적분)은 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item $\log_a(ab)=1+\log_ab$이므로 $X=\log_ab$로 치환하면 좌변 $=X^3-9X^2+23X-15=(X-1)(X-3)(X-5)$.
+\item 부호 판정: $(X-1)(X-3)(X-5)>0\iff 1<X<3$ 또는 $X>5$.
+\item $X$의 범위: $2\le a\le4\le b\le32$에서 $\log_ab\ge\log_aa=1$, $\log_ab\le\log_232=5$ $\Rightarrow$ $1\le X\le5$, 따라서 $1<X<3$만 가능.
+\item $a>1$이므로 $1<\log_ab<3\iff a<b<a^3$. $b\in[4,32]$와 교집합의 크기를 $a$별로 센다: $4,23,28$.
+\item 합의 법칙으로 $55$.
+\end{flow}
+
+\textbf{사용 개념}\quad 로그의 성질, 삼차부등식(인수분해·부호표), 로그함수의 증가성, 합의 법칙(경우 나누기).
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 치환 후 전개를 실수 없이: $-48+44(1+X)-12(1+X)^2+(1+X)^3=X^3-9X^2+23X-15$. 근 $1,3,5$는 $X=1$ 대입으로 하나 찾고 조립제법.
+\item $X>5$가 불가능함을 \textbf{범위로 논증}해야 한다($X=5$는 $a=2,b=32$일 때뿐이고 그때 좌변 $=0$).
+\item 밑 $a>1$이라 부등호 방향이 유지된다는 점을 한 줄 쓴다.
+\item 셀 때 경계: $a=2$이면 $2<b<8$이지만 $b\ge4$이므로 $b=4,5,6,7$; $a=4$이면 $4<b<64$와 $b\le32$로 $b=5,\dots,32$.
+\item 구술 확장: 두 공을 임의로 꺼낼 때 부등식이 성립할 확률은 $\frac{55}{3\times29}=\frac{55}{87}$.
+\end{itemize}
+
+\relconcepts{정리~1.1, 정의~\ref{def:mathp}, 정리~\ref{thm:aux-2023-16-log-p16}, 정리~\ref{thm:aux-2023-16-sign-p16}}
+
+\redheading{보조 개념}
+\begin{thm}{로그함수의 단조성}{aux-2023-16-log-p16}
+$a>1$이면 $y=\log_ax$는 증가함수이므로 $p<\log_ab<q\iff a^p<b<a^q$ ($b>0$). $0<a<1$이면 부등호 방향이 바뀐다.
+\end{thm}
+
+\begin{thm}{고차부등식의 해 — 부호 변화}{aux-2023-16-sign-p16}
+$f(X)=(X-\alpha_1)(X-\alpha_2)\cdots(X-\alpha_n)$ ($\alpha_1<\cdots<\alpha_n$)이면 $X>\alpha_n$에서 $f>0$이고, 근을 하나 지날 때마다 부호가 바뀐다.
+\end{thm}
+\begin{proof}
+$X$가 $\alpha_k$를 지날 때 인수 $X-\alpha_k$만 부호가 바뀌고 나머지 인수의 부호는 그대로이다.
+\end{proof}
+
+\redheading{더 알아보기}
+\begin{deeper}{격자점 세기와 로그 척도}
+$a<b<a^3$을 만족하는 $(a,b)$를 세는 것은 곡선 $b=a$와 $b=a^3$ 사이의 격자점 세기이다. $a$가 크면 그 수가 대략 $a^3-a$로 빠르게 늘어나지만, $b$의 상한($32$) 때문에 잘린다. 일반적으로 $\{(a,b):1\le\log_ab\le k,\ b\le N\}$의 개수는 $\sum_{a=2}^{N}\left(\min(N,a^k)-a\right)$이고, $N\to\infty$에서 주된 항은 $\frac{N^2}{2}$ (거의 모든 $a\le\sqrt[k]{N}$보다 큰 $a$에서 상한 $N$이 걸린다).
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 1] (20점)}
+$\log_a(ab)=1+\log_ab$이므로 $X=\log_ab$라 두면
+\[-48+44(1+X)-12(1+X)^2+(1+X)^3=X^3-9X^2+23X-15=(X-1)(X-3)(X-5).\] \pts{6점}
+
+따라서 주어진 부등식은 $(X-1)(X-3)(X-5)>0$, 즉 $1<X<3$ 또는 $X>5$이다. \pts{4점}
+
+$2\le a\le4\le b\le32$이고 $a>1$이므로 $X=\log_ab\ge\log_aa=1$, $X\le\log_2 32=5$이다. 따라서 $X>5$는 불가능하고 $1<X<3$이어야 한다. 밑 $a>1$이므로
+\[1<\log_ab<3\iff a<b<a^3.\] \pts{4점}
+
+$a=2$: $2<b<8$, $b\ge4$이므로 $b=4,5,6,7$의 $4$개.\\
+$a=3$: $3<b<27$이므로 $b=4,\dots,26$의 $23$개.\\
+$a=4$: $4<b<64$, $b\le32$이므로 $b=5,\dots,32$의 $28$개.\\
+합의 법칙에 의해 구하는 순서쌍의 개수는 $4+23+28=55$. \pts{6점}
+\end{answer}
+
+\clearpage
+\probhead{6-5}{전광판 게임과 이웃한 칸의 개수}{2025}{서울시립대(자연계) 수시 [문제 3]}\label{sec:2025-p12}
+
+\redheading{기출문제}
+\univhead{서울시립대학교(자연계) 수시}
+{경우의 수, 확률의 덧셈정리}
+{수학(4문제, 6문항)}
+{120분}
+
+\textbf{[문제 3]} (총 105점)
+
+그림과 같이 $n^2$개의 영역으로 이루어진 한 개의 전광판이 있다. 이 전광판에 연결된 버튼을 이용하여 서울이와 시립이가 다음과 같은 규칙으로 게임을 하려고 한다. (단, $n$은 $3$ 이상의 자연수이다.)
+
+\begin{minipage}{0.66\linewidth}
+\begin{jesi}
+(1) 게임을 시작할 때, 전광판의 모든 영역은 불이 꺼져있다.\\
+(2) 게임이 끝날 때까지 두 사람이 버튼을 번갈아 누른다.\\
+(3) 한 사람이 버튼을 누르면 불이 꺼져있는 영역 중 임의의 한 영역에 불이 켜지며, 이때 불이 켜진 영역은 버튼을 누른 사람의 소유가 된다.\\
+(4) 한 사람이 버튼을 눌렀을 때, 상대방이 소유한 영역과 한 모서리를 공유하는 영역에 불이 켜지면, 이때 버튼을 누른 사람이 승리하고 게임이 끝난다.
+\end{jesi}
+\end{minipage}\hfill
+\begin{minipage}{0.3\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.42]
+\draw (0,0) grid (6,6);
+\node[below] at (3,0) {\small $n$칸};
+\node[left] at (0,3) {\small $n$칸};
+\end{tikzpicture}
+\end{minipage}
+
+서울이부터 게임을 시작하여 진행할 때, 다음 물음에 답하여라.
+
+(a) 시립이가 버튼을 한 번 눌러서 승리할 확률을 구하여라. (40점)
+\solspace[7cm]
+
+(b) 서울이가 버튼을 두 번 눌러서 승리할 확률을 구하여라. (65점)
+\solspace[8cm]
+
+\src{2025 수리논술나침반 XVII, 26. 서울시립대학교(자연계) 수시. [문제 1](수열), [문제 2](정사영), [문제 4](정적분과 급수)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{핵심 관찰}\quad 한 칸과 모서리를 공유하는 칸의 수(이웃 수)는 위치에 따라 다르다.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|c|c}
+위치 & 칸의 수 & 이웃 수\\\hline
+꼭짓점 칸 & $4$ & $2$\\
+변(꼭짓점 제외) 칸 & $4(n-2)$ & $3$\\
+내부 칸 & $(n-2)^2$ & $4$
+\end{tabular}
+\end{center}
+\textbf{논리 흐름} — (a)
+\begin{flow}
+\item 표본공간: (서울이 첫 칸, 시립이 첫 칸)의 순서쌍 $n^2(n^2-1)$가지, 모두 같은 확률.
+\item 서울이 칸의 이웃 수가 $d$이면 시립이가 이기는 칸은 $d$개 $\Rightarrow$ 경우의 수 $\sum d=4\cdot2+4(n-2)\cdot3+(n-2)^2\cdot4=4n(n-1)$.
+\item 확률 $\dfrac{4n(n-1)}{n^2(n^2-1)}=\dfrac{4}{n(n+1)}$.
+\end{flow}
+\textbf{논리 흐름} — (b)
+\begin{flow}
+\item 서울이가 두 번째에 이기려면 시립이가 첫 번째에 이기지 않아야 한다 $\Rightarrow$ 시립이 칸 $r$을 기준으로 센다.
+\item $r$의 이웃 수를 $d$라 하면 서울이 첫 칸 $s$는 $r$도 아니고 $r$의 이웃도 아닌 $n^2-1-d$곳, 서울이 둘째 칸 $t$는 $r$의 이웃 $d$곳 (이웃 중 $s$는 없음).
+\item 경우의 수 $\sum_r(n^2-1-d)d=8(n^2-3)+12(n-2)(n^2-4)+4(n-2)^2(n^2-5)=4(n^4-n^3-5n^2+8n-2)$.
+\item 표본공간 $n^2(n^2-1)(n^2-2)$로 나눈다.
+\end{flow}
+
+\textbf{사용 개념}\quad 수학적 확률(순서쌍 표본공간), 경우 나누기와 합의 법칙, 곱의 법칙, 확률의 덧셈정리, 격자 그래프의 이웃 수(차수).
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``임의의 한 영역''이므로 각 단계의 선택이 남은 칸 중 균등하다. 순서쌍(또는 순서 있는 세 칸)의 표본공간을 명시하면 덧셈정리 적용이 자연스럽다.
+\item (b)는 ``누구를 기준으로 세는가''가 핵심이다. 서울이의 첫 칸 기준으로 세면 시립이 칸이 이웃이 아닌 경우마다 다시 이웃 수를 따져야 해 복잡하다. 시립이 칸 $r$ 기준이면 두 조건이 모두 $r$의 이웃 수 $d$로만 표현된다.
+\item $\sum d=4n(n-1)$은 ``이웃한 칸 쌍(변)의 수 $2n(n-1)$의 두 배''로 설명할 수 있다(악수 정리).
+\item 대학 예시답안 (b)에는 경우 번호 (ⅱ)가 두 번 쓰였다(세 번째는 (ⅲ)).
+\item 검산: $n=3,4,5$에서 전수 계산으로 (a) $\frac13,\frac15,\frac2{15}$, (b) $\frac{31}{126},\frac{71}{420},\frac{413}{3450}$을 확인했고 공식과 일치한다.
+\end{itemize}
+
+\relconcepts{정의~\ref{def:mathp}, 정리~\ref{thm:add}, 정리~1.1}
+
+\redheading{더 알아보기}
+\begin{deeper}{격자 그래프와 악수 정리}
+칸을 꼭짓점, 모서리를 공유하는 두 칸을 변으로 연결한 그래프를 $n\times n$ 격자 그래프라 한다. 변의 수는 가로 방향 $n(n-1)$, 세로 방향 $n(n-1)$으로 $2n(n-1)$개이고, 모든 꼭짓점의 차수(이웃 수)의 합은 변의 수의 $2$배이다(악수 정리). 따라서 (a)의 경우의 수 $\sum d=4n(n-1)$을 위치별로 나누지 않고 한 줄로 얻는다. 마찬가지로 (b)에서는 $\sum d^2$가 필요한데
+\[\sum d^2=4\cdot4+4(n-2)\cdot9+(n-2)^2\cdot16=16n^2-28n+8\]
+이므로 $\sum(n^2-1-d)d=(n^2-1)\cdot4n(n-1)-(16n^2-28n+8)$로도 계산할 수 있다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 3] (a) (40점, 대학 배점 기준)}
+서울이가 먼저 $n^2$개 중 한 칸, 시립이가 남은 $n^2-1$개 중 한 칸을 임의로 켜므로 두 사람이 켜는 칸의 순서쌍 $n^2(n^2-1)$가지는 모두 같은 확률로 일어난다. 한 칸과 모서리를 공유하는 칸의 수는 꼭짓점 칸($4$개)이 $2$, 꼭짓점이 아닌 변의 칸($4(n-2)$개)이 $3$, 내부 칸($(n-2)^2$개)이 $4$이다.
+
+시립이가 한 번 눌러 이기려면 서울이의 칸과 모서리를 공유하는 칸을 켜야 하므로, 서울이의 칸의 위치에 따라 경우의 수는
+\[4\times2+4(n-2)\times3+(n-2)^2\times4=4n^2-4n.\] \pts{20점}
+
+따라서 구하는 확률은
+\[\frac{4n(n-1)}{n^2(n^2-1)}=\frac{4}{n(n+1)}.\] \pts{20점}
+\end{answer}
+
+\begin{answer}{[문제 3] (b) (65점, 대학 배점 기준)}
+세 번의 선택 (서울이 첫 칸 $s$, 시립이 칸 $r$, 서울이 둘째 칸 $t$)의 순서 있는 경우 $n^2(n^2-1)(n^2-2)$가지는 같은 확률로 일어난다. 서울이가 두 번째에 이기려면 $r$이 $s$와 이웃하지 않아야 하고(시립이가 이기지 않음), $t$가 $r$과 이웃해야 한다.
+
+$r$과 이웃한 칸의 수를 $d$라 하면 $s$는 $r$도 아니고 $r$의 이웃도 아닌 $n^2-1-d$곳 중 하나이고, $t$는 $r$의 이웃 $d$곳 중 하나이다($s$는 $r$의 이웃이 아니므로 $d$곳 모두 비어 있다). $r$의 위치에 따라
+\begin{align*}
+\text{꼭짓점 칸}&:\ 4\times(n^2-3)\times2=8(n^2-3),\\
+\text{변의 칸}&:\ 4(n-2)\times(n^2-4)\times3=12(n-2)^2(n+2),\\
+\text{내부 칸}&:\ (n-2)^2\times(n^2-5)\times4=4(n-2)^2(n^2-5)
+\end{align*}
+이고, 이를 모두 더하면 $4(n^4-n^3-5n^2+8n-2)$이다. \pts{45점}
+
+따라서 확률의 덧셈정리에 의해 구하는 확률은
+\[\frac{4(n^4-n^3-5n^2+8n-2)}{n^2(n^2-1)(n^2-2)}.\] \pts{20점}
+\end{answer}
+
+\clearpage
+\probhead{6-6}{공비가 $2^k$인 등비수열을 이룰 확률}{2026}{서울시립대(자연계열) 모의 [문제 2]}\label{sec:2026-p14}
+
+\redheading{기출문제}
+\univhead{서울시립대학교(자연계열) 모의}
+{조합, 수학적 확률}
+{수학(4문항)}
+{120분}
+
+\begin{jesi}
+\textbf{[문제 2]} (95점)
+
+$1$부터 $2^n$까지의 자연수가 각각 하나씩 적힌 $2^n$개의 카드가 들어있는 상자가 있다. 이 상자에서 임의로 $3$장의 카드를 동시에 꺼냈을 때, 꺼낸 카드에 적힌 세 숫자가 공비가 $2^k$ 꼴($k$는 자연수)인 등비수열을 이룰 확률을 구하여라. (단, $n$은 $2$ 이상의 자연수이다.)
+\end{jesi}
+\solspace[14cm]
+
+\src{2026 수리논술나침반 XVIII, 22. 서울시립대학교(자연계열) 모의. [문제 1], [문제 3], [문제 4](적분·타원)는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{논리 흐름}
+\begin{flow}
+\item 전체: $\C{2^n}{3}=\frac{2^n(2^n-1)(2^n-2)}6$.
+\item 세 수를 작은 순으로 $a,\ 2^ka,\ 2^{2k}a$로 나타낸다(세 수의 \emph{집합}을 세므로 공비 $2^k>1$인 증가 순서 하나로 대표).
+\item $k$가 고정되면 $1\le a\le2^{n-2k}$, 즉 $2^{n-2k}$개. $k$의 범위는 $2k\le n$.
+\item $n=2m$: $\sum_{k=1}^m2^{n-2k}=\frac{2^n-1}3$, 확률 $\frac{1}{2^n(2^{n-1}-1)}$.
+\item $n=2m+1$: $\sum_{k=1}^m2^{n-2k}=\frac{2(2^{n-1}-1)}3$, 확률 $\frac{1}{2^{n-1}(2^n-1)}$.
+\end{flow}
+
+\textbf{사용 개념}\quad 조합, 수학적 확률, 등비수열, 등비수열의 합, 홀짝에 따른 경우 나누기.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item 카드를 ``동시에'' 꺼내므로 세 수는 순서 없는 집합이다. 공비 $2^k$와 $2^{-k}$인 수열이 같은 집합이라는 점, 그래서 증가하는 경우만 세면 된다는 점을 밝힌다.
+\item 한 집합이 서로 다른 $k$로 두 번 세어지지 않는다(공비는 집합에서 유일하게 결정: 가장 큰 수 / 가운데 수). 이 확인이 있으면 좋다.
+\item 최종 답을 $n$의 홀짝에 따라 정리할 때 약분을 끝까지 하자. 짝수: $\frac{(2^n-1)/3}{\C{2^n}3}=\frac{2}{2^n(2^n-2)}$.
+\item 검산: $n=2,\dots,8$에서 모든 세 장 조합을 전수 조사해 공식과 일치함을 확인했다 ($n=2$: $\frac14$, $n=3$: $\frac1{28}$). 대학 예시답안과 일치.
+\end{itemize}
+
+\relconcepts{정의~\ref{def:mathp}, 정리~8.6}
+
+\redheading{더 알아보기}
+\begin{deeper}{공비를 일반화하면}
+공비가 $2^k$ 꼴이 아니라 \emph{임의의 정수} $r\ge2$인 등비수열을 세면 경우의 수는 $\sum_{r\ge2}\left\lfloor\frac{N}{r^2}\right\rfloor$ ($N$장일 때)이다. 이 합은 대략 $N\left(\frac{\pi^2}{6}-1\right)\approx0.645N$이므로, 확률은 $\frac{0.645N}{N^3/6}\approx\frac{3.87}{N^2}$ 정도로 작아진다. 공비가 \emph{유리수}인 경우($\{4,6,9\}$ 같은 것)까지 넣으면 세기가 훨씬 어려워지며, 이는 $b^2=ac$의 정수해 세기 문제가 된다. 이 문제의 $2^k$ 제한은 등비급수 한 번으로 끝나도록 설계된 것이다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 2] (95점, 단계별 배점은 가정)}
+$2^n$장에서 $3$장을 동시에 꺼내는 경우의 수는
+\[\C{2^n}3=\frac{2^n(2^n-1)(2^n-2)}{6}\]
+이고 각 경우가 일어날 가능성은 같다. \pts{15점}
+
+꺼낸 세 수가 공비가 $2^k$ 꼴인 등비수열을 이루면, 작은 수부터 $a,\ 2^ka,\ 2^{2k}a$ ($k$는 자연수)로 쓸 수 있다. (공비가 $2^{-k}$인 순서로 읽어도 같은 세 수이므로 증가하는 경우만 센다. 또 공비 $2^k$는 가운데 수를 가장 작은 수로 나눈 값으로 하나로 정해지므로 같은 세 수가 두 번 세어지지 않는다.) $1\le a$, $2^{2k}a\le2^n$이므로 $1\le a\le2^{n-2k}$이고, $k$가 정해지면 경우는 $2^{n-2k}$가지이다. 또 $2k\le n$이어야 한다. \pts{30점}
+
+(ⅰ) $n=2m$ ($m\ge1$): $1\le k\le m$이므로 경우의 수는
+\[\sum_{k=1}^m2^{2m-2k}=\frac{4^m-1}{3}=\frac{2^n-1}{3},\]
+확률은 $\dfrac{(2^n-1)/3}{2^n(2^n-1)(2^n-2)/6}=\dfrac{2}{2^n(2^n-2)}=\dfrac{1}{2^n(2^{n-1}-1)}$. \pts{25점}
+
+(ⅱ) $n=2m+1$ ($m\ge1$): $1\le k\le m$이므로 경우의 수는
+\[\sum_{k=1}^m2^{2m+1-2k}=\frac{2(4^m-1)}{3}=\frac{2(2^{n-1}-1)}{3},\]
+확률은 $\dfrac{4(2^{n-1}-1)}{2^n(2^n-1)(2^n-2)}=\dfrac{4(2^{n-1}-1)}{2^n(2^n-1)\cdot2(2^{n-1}-1)}=\dfrac{1}{2^{n-1}(2^n-1)}$. \pts{25점}
+\end{answer}
+
+\clearpage
+\probhead{6-7}{조건이 있는 원순열과 확률}{2026}{중앙대(자연계열1) 수시 [문제 1]}\label{sec:2026-p17}
+
+\redheading{기출문제}
+\univhead{중앙대학교(자연계열1) 수시}
+{원순열, 수학적 확률}
+{수학 (4문항)}
+{120분}
+
+\begin{jesi}
+\textbf{[문제 1]} 다음 규칙에 따라 시행을 한다. 풀이와 함께 물음에 답하시오.
+
+$\bullet$ $1$학년 학생 $1$명, $2$학년 학생 $2$명, $3$학년 학생 $2$명, $4$학년 학생 $3$명이 $8$개의 자리가 있는 원탁에 둘러앉는다.\\
+$\bullet$ $2$학년 학생끼리는 서로 이웃하지 않는다.\\
+$\bullet$ 두 $2$학년 학생은 같은 학생과 서로 이웃하지 않는다.\\
+$\bullet$ $3$학년 학생은 $1$학년 학생과 서로 이웃하지 않는다.\\
+$\bullet$ 회전하여 일치하는 것은 같은 것으로 본다.
+
+위 시행에서 $2$학년 학생이 $1$학년 학생과 서로 이웃할 확률을 구하시오. [20점]
+\end{jesi}
+\solspace[14cm]
+
+\src{2026 수리논술나침반 XVIII, 36. 중앙대학교(자연계열1) 수시. [문제 2]$\sim$[문제 4]는 생략}
+
+\clearpage
+
+\redheading{문제 분석}
+\textbf{해석}\quad ``위 시행''은 규칙을 모두 만족하는 앉는 방법 중 하나가 같은 확률로 일어나는 것으로 본다. 학생은 모두 서로 다른 사람이다.
+
+\textbf{논리 흐름}
+\begin{flow}
+\item $1$학년이 한 명뿐이므로 그 자리를 기준으로 회전을 없앤다. 시계 방향으로 나머지 자리를 $1,\dots,7$이라 하면 원순열이 일렬 배치로 바뀐다.
+\item 조건 2, 3을 합치면: 두 $2$학년 사이(원의 양쪽 호)에 각각 \emph{두 명 이상}. 원 위의 거리(자리 번호 $0\sim7$의 원형 차)가 $3$, $4$, $5$.
+\item 가능한 자리쌍 $(i,j)$: $(1,4),(1,5),(1,6),(2,5),(2,6),(2,7),(3,6),(3,7),(4,7)$의 $9$가지.
+\item $1$학년과 이웃($1$ 또는 $7$ 포함): $6$쌍. 이때 $1$학년의 다른 이웃은 $3$학년이 될 수 없으니 $4$학년($3$명 중 $1$명), 나머지 $4$자리에 $4$명: $6\cdot2\cdot3\cdot4!=864$.
+\item 이웃하지 않음: $3$쌍. $1$학년의 양옆 두 자리 모두 $4$학년(${}_3\mathrm P_2=6$), 나머지 $3$자리에 $3$명: $3\cdot2\cdot6\cdot3!=216$.
+\item 확률 $\frac{864}{864+216}=\frac45$.
+\end{flow}
+
+\textbf{사용 개념}\quad 원순열(기준 고정), 순열, 곱의 법칙, 수학적 확률, 조건의 동치 변형.
+
+\textbf{답안·구술 포인트}
+\begin{itemize}[itemsep=0pt,topsep=2pt,leftmargin=14pt]
+\item ``두 $2$학년은 같은 학생과 이웃하지 않는다''는 ``두 $2$학년 사이에 딱 한 명만 있으면 안 된다''는 뜻이다. 조건 2와 합쳐 ``양쪽 사이에 $2$명 이상''으로 바꾸는 것이 핵심이고, 채점 기준의 첫 $6$점이 여기에 걸려 있다.
+\item $1$학년의 이웃 자리가 \emph{어떤 학년이어야 하는지}를 경우마다 확인한다. $2$학년이 $1$학년과 이웃하는 경우, $1$학년의 두 이웃이 모두 $2$학년일 수는 없다(자리 $1$과 $7$의 거리는 $2$).
+\item 대학 예시답안의 오타: (2)의 ``$i,j\ (j<j)$''는 ``$i<j$''이다.
+\item 검산: $1$학년을 고정한 $7!=5040$가지 배치를 모두 조사하여 조건을 만족하는 $1080$가지 중 $864$가지임을 확인했다. 대학 예시답안과 일치.
+\end{itemize}
+
+\medskip
+\textbf{적용}\quad 이 문제는 $1$학년을 고정했으므로 일렬처럼 직접 나열하는 편이 안전하다. ($N=8$, $r=2$, $s=2$이면 $\frac84\C42=12$쌍이고, 그중 $1$학년 자리를 포함하지 않는 쌍이 $9$개다.)
+
+\relconcepts{정리~1.3, 정리~\ref{thm:aux-2026-17-gap-p17}}
+
+\redheading{보조 개념}
+\begin{thm}{이웃하지 않게 놓기 (원형)}{aux-2026-17-gap-p17}
+원형으로 놓인 $N$개의 자리에서 $r$개를 고르되 고른 자리 사이마다 적어도 $s$개의 빈자리가 있게 하는 방법의 수는 $\frac{N}{N-rs}\C{N-rs}{r}$이다 (특정 자리를 고정하지 않을 때).
+\end{thm}
+
+\redheading{더 알아보기}
+\begin{deeper}{조건부확률로 보는 대칭성}
+$2$학년 두 명의 자리만 보면 조건을 만족하는 자리쌍은 $9$개이지만, 자리쌍 하나에 딸린 나머지 학생의 배치 수가 같지 않다. 이웃형은 $2\cdot3\cdot4!=144$가지, 비이웃형은 $2\cdot6\cdot3!=72$가지이다. 그래서 단순히 ``$9$쌍 중 $6$쌍''인 $\frac23$이 아니라 $\frac{6\cdot144}{6\cdot144+3\cdot72}=\frac45$가 된다. 근원사건의 가능성이 같은지를 늘 점검해야 하는 이유다. 구술에서 ``$\frac23$이 왜 틀렸나''를 물을 수 있다.
+\end{deeper}
+
+\clearpage
+
+\redheading{예시 답안}
+\begin{answer}{[문제 1] (20점, 단계별 배점은 대학 채점 기준)}
+\textbf{(1)} $1$학년 학생은 $1$명이므로, 회전하여 같은 배치를 하나로 보기 위해 $1$학년 학생의 자리를 기준으로 고정한다. $1$학년 학생부터 시계 방향으로 나머지 자리를 $1,2,\dots,7$이라 하면 서로 다른 원형 배치는 이 $7$자리에 나머지 학생을 앉히는 방법과 일대일 대응한다. 조건을 만족하는 모든 배치가 같은 확률로 일어난다고 본다.
+
+\textbf{(2)} 두 $2$학년 학생의 자리를 $i<j$라 하자. 두 $2$학년은 이웃하지 않고 같은 학생과 이웃하지도 않으므로, 원을 따라 두 $2$학년 사이의 양쪽 호에 각각 $2$명 이상이 있어야 한다($1$학년 자리 $0$을 포함하여 원 위의 $8$자리로 본다). 즉 $j-i\ge3$이고 $8-(j-i)\ge3$, $3\le j-i\le5$이다. 이를 만족하는 쌍은
+\[(1,4),(1,5),(1,6),\ (2,5),(2,6),(2,7),\ (3,6),(3,7),\ (4,7)\]
+의 $9$가지이다. \pts{6점}
+
+\textbf{(3)} $2$학년이 $1$학년과 이웃하는 경우는 $i=1$ 또는 $j=7$인 $6$쌍이다. 이때 $2$학년 한 명만 $1$학년과 이웃하고($1$과 $7$은 함께 고를 수 없다), $1$학년의 다른 이웃 자리에는 $3$학년이 올 수 없으므로 $4$학년 $3$명 중 $1$명이 앉는다. 두 $2$학년의 자리 바꿈 $2$가지, 남은 $4$자리에 $4$학년 $2$명과 $3$학년 $2$명을 앉히는 $4!$가지이므로
+\[6\times2\times3\times4!=864.\] \pts{6점}
+
+\textbf{(4)} 이웃하지 않는 경우는 $(2,5),(2,6),(3,6)$의 $3$쌍이다. 이때 $1$학년의 양옆 자리 $1$, $7$에는 $3$학년이 올 수 없으므로 $4$학년 $2$명이 앉고(${}_3\mathrm P_2=6$가지), 남은 $3$자리에 $4$학년 $1$명과 $3$학년 $2$명을 앉힌다($3!$가지). 따라서
+\[3\times2\times6\times3!=216.\] \pts{6점}
+
+\textbf{(5)} 구하는 확률은 $\dfrac{864}{864+216}=\dfrac{864}{1080}=\dfrac45$이다. \pts{2점}
+\end{answer}
+
+\end{document}
